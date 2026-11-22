@@ -35,7 +35,7 @@
   html('.project-fact:nth-child(2) dt', 'My role');
   html('.project-fact:nth-child(2) dd', 'Planning, coding, outreach');
   html('.project-fact:nth-child(3) dt', 'Period');
-  html('.project-fact:nth-child(3) dd', 'Jun–Sep 2026');
+  html('.project-fact:nth-child(3) dd', 'Apr–Oct 2026');
   leadingText('.project-facts__link', 'View live service\n              ');
   attribute('.project-facts__link', 'aria-label', 'Open KOL Scout in a new tab');
   attribute('.demo-shell > img', 'alt', 'KOL Scout dashboard showing candidate activity, Japanese and Taiwanese influencer lists, and the Scout chat');
