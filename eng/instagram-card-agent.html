@@ -6,6 +6,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#090909" />
   <title>Instagram Card Agent | Dongho Park</title>
+  <meta name="description" content="An AI-assisted workflow for discovering Korean restaurants, creating Japanese Instagram carousels, reviewing translations, replacing images and validating every sample." />
+  <meta property="og:title" content="Instagram Card Agent | Dongho Park" />
+  <meta property="og:description" content="From restaurant discovery to reviewed Japanese Instagram carousels." />
+  <meta property="og:image" content="https://leopark-portfolio.vercel.app/assets/instagram-card-agent-1.webp" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
   <script>
@@ -1084,6 +1088,21 @@
       .theme-switch {grid-column:3;grid-row:1;min-width:72px;height:32px;font-size:11px;}
       .back-link {font-size:12px;}
     }
+    .case-study .review-media {display:grid;grid-template-columns:1.2fr .9fr;gap:18px;margin-top:31px;align-items:stretch;}
+    .case-study .review-media figure {min-width:0;}
+    .case-study .review-media .media-shell {height:310px;display:grid;place-items:center;}
+    .case-study .review-media img {display:block;width:100%;height:100%;object-fit:contain;}
+    .case-study .validation-strip {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:34px;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+    .case-study .validation-metric {min-width:0;display:flex;flex-direction:column;gap:8px;}
+    .case-study .validation-metric strong {font-size:clamp(25px,3vw,36px);line-height:1.1;letter-spacing:-.055em;font-weight:740;font-variant-numeric:tabular-nums;color:var(--text);}
+    .case-study .validation-metric span {font-size:12px;line-height:1.55;color:var(--muted);}
+    @media(max-width:640px) {
+      .case-study .review-media {grid-template-columns:1fr;gap:14px;}
+      .case-study .review-media .media-shell {height:auto;aspect-ratio:16/10;}
+      .case-study .validation-strip {gap:12px;margin-top:27px;padding:20px 0;}
+      .case-study .validation-metric strong {font-size:25px;}
+      .case-study .validation-metric span {font-size:10px;}
+    }
   </style>
   <link rel="stylesheet" href="/portfolio-fonts.css">
 </head>
@@ -1218,8 +1237,23 @@
             <figcaption>제작 결과 | 부산 서면 맛집 카드뉴스 표지</figcaption>
           </figure>
         </div>
+        <div class="review-media" aria-label="Language and image review tools">
+          <figure>
+            <div class="media-shell"><img src="/assets/instagram-card-agent-review.webp" width="760" height="460" loading="lazy" alt="Caption review showing Korean translation and Japanese original side by side" /></div>
+            <figcaption>Caption review | Compare the Korean translation with the Japanese original</figcaption>
+          </figure>
+          <figure>
+            <div class="media-shell"><img src="/assets/instagram-card-agent-image-edit.webp" width="520" height="330" loading="lazy" alt="Image replacement dialog for an individual carousel slide" /></div>
+            <figcaption>Per-slide editing | Replace one image without rebuilding the carousel</figcaption>
+          </figure>
+        </div>
         <div class="section-copy automation-note">
           <p class="body-copy">자동화의 기준은 기능의 수보다 <mark class="copy-highlight">실제로 줄일 수 있는 작업 시간</mark>에 두었다. 사용자는 소개할 가게를 고르고 게시를 결정하는 데 집중하고, 도구는 그 사이의 조사와 제작을 맡도록 설계했다. 하지만 전체 흐름을 연결한 뒤에도 사진이 맞지 않거나 일본어가 어색하면 결국 다시 손을 봐야 했다. 기능이 작동하는 것만으로는 제작의 부담이 충분히 줄어들지 않았던 것이다.</p>
+        </div>
+        <div class="validation-strip" aria-label="Sample coverage and QA results">
+          <div class="validation-metric"><strong>15</strong><span>Curated sample sets</span></div>
+          <div class="validation-metric"><strong>70</strong><span>Sample carousel slides</span></div>
+          <div class="validation-metric"><strong>231 / 231</strong><span>Automated QA checks passed</span></div>
         </div>
       </section>
 
@@ -1375,7 +1409,7 @@
   // Keep rich-text emphasis, outbound citations and original Korean content intact.
   const englishHTML = [
     ['.detail-nav .back-link:first-child', '← Projects'],
-    ['.subtitle', 'An automated tool for creating Japanese-language Instagram carousels featuring Korean restaurants'],
+    ['.subtitle', 'A workflow for discovering Korean restaurants and creating review-ready Japanese Instagram carousels'],
     ['.project-fact:nth-child(1) dt', 'Project'],
     ['.project-fact:nth-child(1) dd', 'Personal project'],
     ['.project-fact:nth-child(2) dt', 'My role'],
@@ -1383,7 +1417,7 @@
     ['.project-fact:nth-child(3) dt', 'Timeline'],
     ['.project-fact:nth-child(3) dd', 'Feb 2026 – Present (ongoing maintenance)'],
     ['.project-facts__link .project-facts__label', 'View live service'],
-    ['.hero-media figcaption', 'Service interface'],
+    ['.hero-media figcaption', 'Current service interface'],
 
     ['#chapter1', 'Why I came back to making Instagram carousels'],
     ['#chapter1 + .section-copy .body-copy:nth-child(1)',
@@ -1404,28 +1438,28 @@
     ['.evidence-list li:nth-child(3) p',
       '<span class="reason-arrow" aria-hidden="true">→</span>AI made it easier to <b>work across languages</b> and reach Japanese travelers.'],
 
-    ['#chapter3', 'From four selected restaurants to a finished carousel'],
+    ['#chapter3', 'From restaurant discovery to a review-ready carousel'],
     ['#chapter3 + .section-copy .body-copy',
-      'I organized the process from restaurant discovery to Instagram publishing into four steps. AI handles the research and content creation, while I select the restaurants, review the results and approve each post.'],
-    ['.user-flow__item:nth-child(1) .user-flow__title', 'Find restaurants'],
+      'The workflow now covers curated restaurant sets, carousel generation, language review, per-slide image replacement and caption approval. AI handles research and the first draft; I keep the final review and publishing decision in my hands.'],
+    ['.user-flow__item:nth-child(1) .user-flow__title', 'Discover places'],
     ['.user-flow__item:nth-child(1) .user-flow__description',
-      'Uses Naver and Kakao Maps APIs to find restaurants and filter out closed businesses.'],
-    ['.user-flow__item:nth-child(2) .user-flow__title', 'Review candidates'],
+      'Browse restaurant collections by neighborhood or category. Each collection brings together four places to feature.'],
+    ['.user-flow__item:nth-child(2) .user-flow__title', 'Select and generate'],
     ['.user-flow__item:nth-child(2) .user-flow__description',
-      'Displays four to six candidates at a time so I can choose which restaurants to feature.'],
-    ['.user-flow__item:nth-child(3) .user-flow__title', 'Create the carousel'],
+      'Choose one collection and generate a five-slide carousel: one cover plus four restaurant features.'],
+    ['.user-flow__item:nth-child(3) .user-flow__title', 'Review and refine'],
     ['.user-flow__item:nth-child(3) .user-flow__description',
-      'Generates Japanese-language carousel slides from the selected restaurants’ photos and details.'],
-    ['.user-flow__item:nth-child(4) .user-flow__title', 'Review and publish'],
+      'Switch between Japanese and Korean copy, replace an individual image, and compare both caption versions.'],
+    ['.user-flow__item:nth-child(4) .user-flow__title', 'Approve before publishing'],
     ['.user-flow__item:nth-child(4) .user-flow__description',
-      'Once I review and approve the slides, Make.com and the Meta API publish them to Instagram.'],
+      'Check every slide and the caption before publishing. The public demo is preview-only; live posting requires an authorized Instagram connection.'],
     ['.demo-status-title', 'Finding candidates → Reviewing places'],
     ['.demo-status-line', 'Searching by area and food keywords...'],
     ['.demo-ready', 'Review candidate list'],
-    ['.process-media figure:nth-child(1) figcaption', 'Restaurant search | Candidates by area and cuisine'],
-    ['.process-media figure:nth-child(2) figcaption', 'Created carousel | Cover featuring restaurants in Seomyeon, Busan'],
+    ['.process-media figure:nth-child(1) figcaption', 'Candidate discovery | Curated restaurant collections with photos and place names'],
+    ['.process-media figure:nth-child(2) figcaption', 'Generated output | Japanese-language carousel cover for Busan Seomyeon'],
     ['.automation-note .body-copy',
-      'For me, the value of automation lay in <mark class="copy-highlight">the time it actually saved</mark>, not the number of features. I wanted to focus on choosing restaurants and approving posts, while the tool handled research and production. But even when the workflow ran successfully, unsuitable photos and unnatural Japanese still required manual revisions. Working software did not automatically mean less work.'],
+      'For the public portfolio, I use pre-verified sample sets so visitors can try the review and editing flow without API credentials or usage charges. This keeps each example stable and repeatable. I measure automation by <mark class="copy-highlight">the work it actually removes</mark>, not by the number of features.'],
 
     ['#chapter4', 'Why my first agent attempts kept failing'],
     ['.problem-card:nth-child(1) h3', 'I had plenty of photos, but few were usable'],
@@ -1451,11 +1485,11 @@
       'When a draft lacked substance, I gathered restaurant information myself and asked AI to write from it. Comparing the results helped me see whether the issue came from the source material or the writing instructions. I <strong>turned the information and structures that worked consistently into <mark class="copy-highlight">reusable templates</mark></strong>, reducing what the AI had to figure out from scratch each time.'],
     ['.solution-item:nth-child(2) .decision-flow__step:nth-child(1)', 'Draft from researched sources'],
     ['.solution-item:nth-child(2) .decision-flow__step:nth-child(2)', 'Turn effective structures into templates'],
-    ['.solution-item:nth-child(3) .solution-text h3', 'I learned the system, then decided what to simplify'],
+    ['.solution-item:nth-child(3) .solution-text h3', 'I added repeatable QA, not just more checks'],
     ['.solution-item:nth-child(3) .solution-text p',
-      'Taking features apart and putting them back together helped me understand what each step did and where time was being spent. I used that understanding to identify redundant tasks and excessive checks. <strong><mark class="copy-highlight">I chose which steps to keep and which to cut</mark></strong>, then directed changes to balance speed and quality.'],
-    ['.solution-item:nth-child(3) .decision-flow__step:nth-child(1)', 'Find the slow steps'],
-    ['.solution-item:nth-child(3) .decision-flow__step:nth-child(2)', 'Reduce duplicate work and checks'],
+      'I verified the complete sample flow: opening each sample, moving through every slide, switching languages, loading images and reviewing captions. The same <strong>231 automated checks passed in both local and deployed preview environments</strong>. I kept the curated public-demo flow independent of API calls.'],
+    ['.solution-item:nth-child(3) .decision-flow__step:nth-child(1)', 'Run every sample end to end'],
+    ['.solution-item:nth-child(3) .decision-flow__step:nth-child(2)', 'Retest language, images and captions'],
 
     ['#chapter7', 'What I learned through trial and error'],
     ['.lesson-entry:nth-child(1) .lesson-label strong', 'Tool choices'],
@@ -1466,10 +1500,10 @@
     ['.lesson-entry:nth-child(2) h3', 'When “just fix it” failed, I broke the problem down'],
     ['.lesson-entry:nth-child(2) p',
       'When I isolated and updated one problem area instead of changing everything at once, it became easier to see what caused the failure and whether the fix worked. I realized this way of breaking a difficult problem into smaller tests applies well beyond vibe coding.'],
-    ['.lesson-entry:nth-child(3) .lesson-label strong', 'Hands-on testing'],
-    ['.lesson-entry:nth-child(3) h3', 'Testing it myself made the difference'],
+    ['.lesson-entry:nth-child(3) .lesson-label strong', 'Regression testing'],
+    ['.lesson-entry:nth-child(3) h3', 'A fix is complete only when the full flow still works'],
     ['.lesson-entry:nth-child(3) p',
-      'I tested each updated feature and checked that previously working features still behaved as expected. Repeatedly investigating failures taught me where to look and what to retest. I continue to improve my QA skills with each iteration.'],
+      'After each update, I reran the same sample paths: slide navigation, language switching, image loading, caption review and mobile layout. This made QA part of the product workflow rather than a final step.'],
     ['.pm-takeaway h3', 'Being a PM meant defining exactly what needed to change'],
     ['.pm-takeaway p:nth-of-type(1)',
       'My role was to turn the issues I found while using the product into actionable changes. Saying “the photos look wrong” was too vague. I had to specify which photos were needed, where the problem began and how to verify that the fix worked. <strong>Defining the problem, limiting the scope and validating the result</strong> shaped the development direction.'],
@@ -1481,7 +1515,7 @@
       '<em>More precisely, the clearer I am about what I want, the more likely I am to get a useful result.</em>'],
     ['.project-reflection p:nth-child(3)',
       '<em>Of course, the same prompt can produce different results, so some luck is involved. The best way to rely on it less is to know what I want, test the output myself and check what actually works.</em>'],
-    ['.gallery-caption', 'Examples of finished Instagram carousel slides'],
+    ['.gallery-caption', 'Current sample output: Japanese carousel slides'],
     ['.result-gallery figure:nth-child(1) figcaption', '01 Cover'],
     ['.result-gallery figure:nth-child(2) figcaption', '02 Restaurant feature'],
     ['.result-gallery figure:nth-child(3) figcaption', '03 Restaurant feature'],
@@ -1494,11 +1528,11 @@
     ['.detail-nav', 'aria-label', 'Main navigation'],
     ['.project-facts', 'aria-label', 'Project details'],
     ['.project-facts__link', 'aria-label', 'Open the live service in a new tab'],
-    ['.hero-visual > img', 'alt', 'Screenshot of the Instagram Card Agent service'],
+    ['.hero-visual > img', 'alt', 'Current Instagram Card Agent interface with restaurant candidates and a Japanese carousel preview'],
     ['.user-flow', 'aria-label', 'Four steps for creating Instagram carousel posts'],
     ['.candidate-demo', 'aria-label', 'Looping animation of restaurant candidate search results'],
-    ['.candidate-demo > img', 'alt', 'Screenshot of restaurant candidates returned by the search'],
-    ['.process-media figure:nth-child(2) img', 'alt', 'Cover slide for a carousel about restaurants in Seomyeon, Busan'],
+    ['.candidate-demo > img', 'alt', 'Current restaurant candidate list with curated neighborhood collections'],
+    ['.process-media figure:nth-child(2) img', 'alt', 'Japanese-language carousel cover featuring restaurants in Busan Seomyeon'],
     ['.problem-card:nth-child(1) .problem-icon', 'aria-label', 'Photo mismatch'],
     ['.problem-card:nth-child(2) .problem-icon', 'aria-label', 'Japanese copy quality issue'],
     ['.problem-card:nth-child(3) .problem-icon', 'aria-label', 'Repeated validation failures'],

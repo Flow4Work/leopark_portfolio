@@ -31,9 +31,9 @@ window.PORTFOLIO_WEB_SERVICES = [
     name: "Instagram Card Agent",
     initials: "IG",
     href: "/instagram-card-agent",
-    type: "AI 콘텐츠 자동화",
-    description: "일본어 맛집 카드뉴스 제작",
-    previewLabel: "인스타그램 카드뉴스 자동 제작",
+    type: "AI Content Automation",
+    description: "Restaurant discovery and Japanese carousel production",
+    previewLabel: "From local discovery to reviewed Instagram carousels",
     webImage: "./assets/instagram-card-agent-1.webp",
     demoSlides: [
       "./assets/instagram-card-agent-slide-1.webp",
