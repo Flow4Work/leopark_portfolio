@@ -341,6 +341,7 @@
       const mobileServices = Array.isArray(window.PORTFOLIO_MOBILE_SERVICES) ? window.PORTFOLIO_MOBILE_SERVICES.slice(0, 4) : [];
       const deferredDemos = [];
       const animatedPreviews = [];
+      const replayMount = document.querySelector(".footer");
       function preparePreview(service) {
         const card = document.getElementById('project-' + service.id);
         const preview = card?.querySelector('.work-preview');
@@ -367,6 +368,7 @@
         if (!source || !preview.attachShadow) return;
         // The visual replay has its own document and does not form part of the project description.
         const layer = document.createElement('span');
+        layer.style.cssText = 'position:absolute;overflow:hidden;pointer-events:none;z-index:1';
         layer.setAttribute('aria-hidden', 'true');
         layer.setAttribute('data-nosnippet', '');
         const shadow = layer.attachShadow({mode:'closed'});
@@ -382,10 +384,34 @@
           // Keep the original mobile replays available as soon as the lazy frame enters view.
           demo.src = source;
         }
-        preview.append(layer);
-        deferredDemos.push({frame:demo, preview, source, kind, visible:false, loaded:kind === 'mobile', playing:null, timer:0});
+        replayMount.append(layer);
+        deferredDemos.push({frame:demo, layer, preview, source, kind, visible:false, loaded:kind === 'mobile', playing:null, timer:0});
       }
       [...webServices, ...mobileServices].forEach(preparePreview);
+      function placeReplays() {
+        for (const {layer, preview} of deferredDemos) {
+          const rect = preview.getBoundingClientRect();
+          const parent = layer.offsetParent;
+          const origin = parent.getBoundingClientRect();
+          const style = getComputedStyle(preview);
+          const border = parseFloat(style.borderTopWidth) || 0;
+          Object.assign(layer.style, {
+            left: rect.left - origin.left - parent.clientLeft + border + 'px',
+            top: rect.top - origin.top - parent.clientTop + border + 'px',
+            width: rect.width - 2 * border + 'px',
+            height: rect.height - 2 * border + 'px',
+            borderRadius: Math.max(0, parseFloat(style.borderTopLeftRadius) - border) + 'px'
+          });
+        }
+      }
+      window.addEventListener('resize', placeReplays, {passive:true});
+      if ('ResizeObserver' in window) {
+        const replayLayout = new ResizeObserver(placeReplays);
+        replayLayout.observe(document.querySelector('main.portfolio'));
+        deferredDemos.forEach(({preview}) => replayLayout.observe(preview));
+      }
+      document.fonts?.ready.then(placeReplays);
+      placeReplays();
 
       // Keep heavy iframe demos dormant during scroll; static card images remain visible.
       const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
