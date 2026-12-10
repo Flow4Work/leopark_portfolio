@@ -58,11 +58,18 @@ module.exports=async function handler(req,res){
  if(entry&&now-entry.at<60000){if(++entry.count>60){res.statusCode=429;return res.end()}}else recent.set(ip,{at:now,count:1});
  while(recent.size>1000)recent.delete(recent.keys().next().value);
  // The collector's signed relay expects an address for deduplication and rate limiting.
- // Give it a private IPv6 value keyed by day, and use only Vercel's country/city headers.
+ // Use a daily pseudonym for analytics. Country, city and Korean district
+ // inputs come from Vercel, without forwarding the original address or coordinates.
  const day=new Date(now).toISOString().slice(0,10);
  const networkKey=createHmac('sha256',secret).update('portfolio-network\n'+day+'\n'+ip).digest('hex').slice(0,28);
  const visitor={'x-vercel-forwarded-for':'fd00:'+networkKey.match(/.{4}/g).join(':')};
  for(const key of GEO_HEADERS){const value=req.headers[key];if(typeof value==='string'&&value.length<=200)visitor[key]=value}
+ if(visitor['x-vercel-ip-country']==='KR'){
+  const region=req.headers['x-vercel-ip-country-region'];
+  const postalCode=req.headers['x-vercel-ip-postal-code'];
+  if(typeof region==='string'&&/^\d{2}$/.test(region))visitor['x-vercel-ip-country-region']=region;
+  if(typeof postalCode==='string'&&/^\d{5}$/.test(postalCode)&&postalCode!=='03141')visitor['x-vercel-ip-postal-code']=postalCode;
+ }
  const body=JSON.stringify({event,visitor}),timestamp=String(now);
  const signature=createHmac('sha256',secret).update(timestamp+'\n'+body).digest('hex');
  const deliveryKey=ip+'|'+event.id;
