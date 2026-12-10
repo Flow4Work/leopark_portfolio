@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nosnippet">
+</head>
+<body>
+    <link rel="stylesheet" href="/portfolio-fonts.css">
+    <style>
+      *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:#fff;font-family:Arial,sans-serif}body{display:flex;align-items:center;justify-content:center}
+    .tap-demo{position:relative;isolation:isolate;container-type:inline-size;width:100%;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#000}
+    .tap-votes{position:absolute;z-index:2;left:26.4%;top:24.25%;width:47.2%;height:3.8%;display:flex;align-items:center;justify-content:center;gap:.4cqw;background:#000;border-radius:.7cqw;color:#fff;font-size:5.6cqw;line-height:1;pointer-events:none;font-variant-numeric:tabular-nums}
+    .tap-votes .vote-digit{display:grid;place-items:center;flex:1;min-width:0;height:100%;background:#ff3f86;border-radius:1.1cqw}
+    .tap-votes .vote-comma{align-self:flex-end;font-size:5cqw;line-height:.8}
+    .tap-gain{position:absolute;z-index:2;top:29%;left:33%;width:34%;margin:0;text-align:center;background:#000;color:#ff3f86;font-size:6.4cqw;line-height:1.15;pointer-events:none}
+    .tap-gain[hidden]{display:none}
+    .tap-votes.is-updated{animation:vote-score-bump .22s ease-out}
+    .tap-gain.is-updated{animation:vote-gain-rise .32s ease-out}
+    @keyframes vote-score-bump{0%{transform:scale(1)}45%{transform:scale(1.07)}100%{transform:scale(1)}}
+    @keyframes vote-gain-rise{from{transform:translateY(25%);opacity:.35}to{transform:translateY(0);opacity:1}}
+    .tap-demo-base{display:block;width:100%;height:auto}
+    .tap-hit-area{position:absolute;z-index:1;left:0;right:0;top:14.3%;bottom:13.1%;width:100%;padding:0;margin:0;border:0;background:transparent;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+    .tap-hit-area:focus-visible{outline:2px solid #8cbbff;outline-offset:-3px}
+    .tap-points-panel{position:absolute;z-index:2;left:18.9%;top:77.7%;width:60.5%;height:6.1%;display:flex;align-items:center;justify-content:space-between;gap:4%;padding:0 6.6%;border-radius:1.6cqw;background:#171c20;color:#d4d4d8;pointer-events:none}
+    .tap-points-panel>span{font-size:3.2cqw;line-height:1;font-weight:650;white-space:nowrap;letter-spacing:-.03em}
+    .tap-points{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:3.9cqw;line-height:1;font-style:italic;font-weight:500;letter-spacing:-.04em;white-space:nowrap}
+    .tap-effects,.tap-bursts{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+    .tap-effects{z-index:3}
+    .tap-hand{position:absolute;left:calc(var(--tap-x,50%) - 11.3%);top:calc(var(--tap-y,48%) - 1.9%);width:29%;height:auto;overflow:visible;fill:#080808;stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 3px #0008);transform-origin:39% 8%;opacity:0;transition:left .3s ease,top .3s ease,opacity .15s;animation:none}
+    .tap-demo.is-playing:not(.is-manual) .tap-hand{opacity:1}
+    .tap-hand.is-tapping{animation:region-finger-tap .32s ease both}
+    .tap-ring{position:absolute;width:15%;aspect-ratio:1;border:2px solid #fff;border-radius:50%;animation:region-tap-ring .55s ease-out both}
+    .tap-heart{position:absolute;width:11%;height:auto;fill:#ff4b90;stroke:#ff9dc4;stroke-width:.65;filter:drop-shadow(0 1px 2px #0005);animation:region-heart-rise 1.05s ease-out both}
+    .tap-demo-toggle{position:absolute;right:8px;bottom:8px;z-index:4;display:grid;place-items:center;width:25px;height:25px;padding:5px;border:1px solid #ffffff40;border-radius:50%;background:#121212df;color:#fff;cursor:pointer}
+    .tap-demo-toggle svg{width:13px;height:13px;display:block;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .tap-demo-toggle .tap-play-icon{display:none;fill:currentColor;stroke-width:0}
+    .tap-demo.is-paused .tap-pause-icon{display:none}
+    .tap-demo.is-paused .tap-play-icon{display:block}
+    .tap-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+    @keyframes region-finger-tap{0%,100%{transform:translate(5%,5%) scale(1)}40%{transform:translate(0,0) scale(.92)}}
+    @keyframes region-tap-ring{from{opacity:.75;transform:translate(-50%,-50%) scale(.3)}to{opacity:0;transform:translate(-50%,-50%) scale(1.35)}}
+    @keyframes region-heart-rise{0%{opacity:0;transform:translate(-50%,-15%) scale(.5)}12%{opacity:1}75%{opacity:.8}100%{opacity:0;transform:translate(calc(-50% + var(--drift)),var(--rise)) scale(1.1)}}
+
+      .tap-demo{width:100vw;max-width:none;flex:none;border:0;border-radius:0;transform:translateY(14px)}
+      .tap-demo-toggle{display:none}
+      @media(prefers-reduced-motion:reduce){.tap-effects{display:none}.tap-demo *{animation:none!important;transition:none!important}}
+    </style>
+    <div class="tap-demo">
+            <img class="tap-demo-base" src="/assets/home-tonament-preview.webp" width="820" height="1774" alt="메시 사진과 주변 격자 영역을 탭해 투표하는 화면" loading="lazy">
+            <output class="tap-votes" aria-label="Messi 투표 수" aria-live="off">53,453,667</output>
+            <output class="tap-gain" aria-label="추가 투표 수" aria-live="off" hidden>+0</output>
+            <button class="tap-hit-area" type="button" aria-label="사진이나 격자 영역을 탭해 투표하기"></button>
+            <div class="tap-points-panel"><span>Points Left</span><output class="tap-points" aria-label="남은 포인트" aria-live="off">24,000</output></div>
+            <div class="tap-effects" aria-hidden="true"><div class="tap-bursts"></div><svg class="tap-hand" viewBox="0 0 90 105"><path d="M28 53V13a7 7 0 0 1 14 0v29a6 6 0 0 1 12 0v4a6 6 0 0 1 12 0v7a6 6 0 0 1 12 0v18c0 12-7 17-10 26H37L12 69a8 8 0 0 1 11-11l5 6Z"/><path d="M42 43v18m12-15v18m12-11v14"/></svg></div>
+            <span class="tap-status" role="status" aria-live="polite"></span>
+            <button class="tap-demo-toggle" type="button" aria-label="자동 탭 시연 일시정지" aria-pressed="false" title="자동재생 일시정지"><svg class="tap-pause-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10M11 3v10"/></svg><svg class="tap-play-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m5 3 8 5-8 5Z"/></svg></button>
+          </div>
+    <script>(() => {
+  const demo=document.querySelector('.tap-demo');
+  if(!demo)return;
+  const hit=demo.querySelector('.tap-hit-area');
+  const toggle=demo.querySelector('.tap-demo-toggle');
+  const output=demo.querySelector('.tap-points');
+  const score=demo.querySelector('.tap-votes');
+  const gain=demo.querySelector('.tap-gain');
+  const initialVotes=53453667;
+  let taps=0;
+  const digits=[];
+  score.replaceChildren();
+  for(const character of '53,453,667'){
+    const digit=document.createElement('span');
+    digit.className=character===','?'vote-comma':'vote-digit';
+    digit.textContent=character;digit.setAttribute('aria-hidden','true');
+    score.append(digit);digits.push(digit);
+  }
+  const status=demo.querySelector('.tap-status');
+  const hand=demo.querySelector('.tap-hand');
+  const bursts=demo.querySelector('.tap-bursts');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const format=new Intl.NumberFormat('en-US');
+  const positions=[[.5,.48],[.22,.37],[.77,.52],[.5,.6],[.14,.65],[.84,.32]];
+  let points=24000;
+  let inView=false;
+  let paused=false;
+  let suspended=false;
+  let timer=0;
+  let tapTimer=0;
+  let manualUntil=0;
+  let positionIndex=0;
+  const canPlay=()=>inView&&!paused&&!suspended&&!document.hidden&&!reduced.matches&&points>0;
+  const stop=()=>{clearTimeout(timer);clearTimeout(tapTimer)};
+  const paint=()=>{
+    output.textContent=format.format(points);
+    demo.dataset.points=String(points);
+    const votes=initialVotes+taps;
+    demo.dataset.votes=String(votes);demo.dataset.taps=String(taps);
+    [...format.format(votes)].forEach((character,index)=>{digits[index].textContent=character});
+    score.setAttribute('aria-label',`Messi 투표 수 ${format.format(votes)}`);
+    gain.hidden=taps===0;gain.textContent=`+${format.format(taps)}`;
+    hit.setAttribute('aria-label',`사진이나 격자 영역을 탭해 투표하기. 남은 포인트 ${format.format(points)}`);
+    hit.disabled=points===0;
+  };
+  const addBurst=(x,y)=>{
+    if(reduced.matches)return;
+    while(bursts.children.length>28)bursts.firstElementChild.remove();
+    const ring=document.createElement('span');
+    ring.className='tap-ring';
+    ring.style.left=`${x*100}%`;ring.style.top=`${y*100}%`;
+    bursts.append(ring);
+    ring.addEventListener('animationend',()=>ring.remove(),{once:true});
+    const paths=[['-160%','-590%'],['35%','-760%'],['200%','-610%']];
+    for(const [drift,rise] of paths){
+      const heart=document.createElementNS('http://www.w3.org/2000/svg','svg');
+      heart.setAttribute('class','tap-heart');heart.setAttribute('viewBox','0 0 24 24');
+      heart.style.left=`${x*100}%`;heart.style.top=`${y*100}%`;
+      heart.style.setProperty('--drift',drift);heart.style.setProperty('--rise',rise);
+      const shape=document.createElementNS('http://www.w3.org/2000/svg','path');
+      shape.setAttribute('d','M12 21 3.1 12.4C-2 7.4 5.5.1 12 6.5 18.5.1 26 7.4 20.9 12.4Z');
+      heart.append(shape);bursts.append(heart);
+      heart.addEventListener('animationend',()=>heart.remove(),{once:true});
+    }
+  };
+  const tap=(x,y,manual=false)=>{
+    if(points===0)return;
+    points-=1;taps+=1;paint();addBurst(x,y);
+    if(!reduced.matches){
+      for(const element of [score,gain]){
+        element.classList.remove('is-updated');void element.getBoundingClientRect();element.classList.add('is-updated');
+      }
+    }
+    demo.dataset.lastTapX=x.toFixed(4);demo.dataset.lastTapY=y.toFixed(4);
+    if(manual)status.textContent=`남은 포인트 ${format.format(points)}`;
+  };
+  const tick=()=>{
+    if(!canPlay())return;
+    if(Date.now()<manualUntil){timer=setTimeout(tick,manualUntil-Date.now());return}
+    demo.classList.remove('is-manual');
+    const [x,y]=positions[positionIndex++%positions.length];
+    demo.style.setProperty('--tap-x',`${x*100}%`);demo.style.setProperty('--tap-y',`${y*100}%`);
+    tapTimer=setTimeout(()=>{
+      if(!canPlay())return;
+      hand.classList.remove('is-tapping');void hand.getBoundingClientRect();hand.classList.add('is-tapping');
+      tap(x,y);
+      if(canPlay())timer=setTimeout(tick,950);
+      else sync();
+    },320);
+  };
+  const sync=()=>{
+    stop();
+    const playing=canPlay();
+    demo.classList.toggle('is-playing',playing);
+    demo.classList.toggle('is-paused',paused);
+    toggle.setAttribute('aria-pressed',String(paused));
+    toggle.setAttribute('aria-label',paused?'자동 탭 시연 재생':'자동 탭 시연 일시정지');
+    toggle.title=paused?'자동재생':'자동재생 일시정지';
+    if(playing)timer=setTimeout(tick,Math.max(350,manualUntil-Date.now()));
+  };
+  hit.addEventListener('click',event=>{
+    const bounds=demo.getBoundingClientRect();
+    // Keyboard activation taps the portrait; pointer activation preserves the exact location.
+    const x=event.detail===0?.5:(event.clientX-bounds.left)/bounds.width;
+    const y=event.detail===0?.48:(event.clientY-bounds.top)/bounds.height;
+    // The two controls and point balance are UI panels, rather than the surrounding tap surface.
+    if((y>=.69&&y<=.77&&x>=.34&&x<=.67)||(y>=.775&&y<=.845&&x>=.185&&x<=.8))return;
+    manualUntil=Date.now()+4000;
+    demo.classList.add('is-manual');
+    tap(x,y,true);sync();
+  });
+  toggle.addEventListener('click',()=>{paused=!paused;sync()});
+  reduced.addEventListener('change',()=>{bursts.replaceChildren();sync()});
+  document.addEventListener('visibilitychange',sync);
+  window.addEventListener('message',event=>{
+    if(event.origin!==location.origin)return;
+    if(event.data==='home:pause'){suspended=true;sync()}
+    if(event.data==='home:play'){suspended=false;sync()}
+  });
+  paint();
+  if('IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;sync()},{threshold:.15});
+    observer.observe(demo);
+  }else{inView=true;sync()}
+})();</script>
+</body>
+</html>

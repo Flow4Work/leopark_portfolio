@@ -39,7 +39,6 @@
   leadingText('.project-facts__link', 'View live service\n              ');
   attribute('.project-facts__link', 'aria-label', 'Open KOL Scout in a new tab');
   attribute('.demo-shell > img', 'alt', 'KOL Scout dashboard showing candidate activity, Japanese and Taiwanese influencer lists, and the Scout chat');
-  attribute('#scout-motion', 'title', 'V3 influencer seeding agent demonstration');
   html('.hero-media figcaption', 'V3 influencer seeding agent interface');
 
   html('#background', 'Trying influencer outreach as paid work');

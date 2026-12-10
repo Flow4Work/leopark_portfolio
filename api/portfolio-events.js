@@ -1,5 +1,19 @@
 const {createHmac}=require('node:crypto');
-const GEO_HEADERS=['x-vercel-forwarded-for','x-vercel-ip-country','x-vercel-ip-country-region','x-vercel-ip-city','x-vercel-ip-postal-code','x-vercel-ip-latitude','x-vercel-ip-longitude'];
+const GEO_HEADERS=['x-vercel-ip-country','x-vercel-ip-city'];
+const uuid=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
+const pages=/^\/(?:eng(?:\/|$))?(?:law-project|kol-scout|instagram-card-agent|kokochizu|tonament|chiklink|ownerbe)?\/?$/;
+
+function clientCategories(headers){
+ const ua=String(headers['user-agent']||'');
+ const os=/iPhone|iPad|iPod/.test(ua)?'iOS':/Android/.test(ua)?'Android':/Windows/.test(ua)?'Windows':/Macintosh/.test(ua)?'macOS':/Linux/.test(ua)?'Linux':'Other';
+ const browser=/Edg(?:e|A|iOS)?\//.test(ua)?'Edge':/Firefox\/|FxiOS\//.test(ua)?'Firefox':/Chrome\/|CriOS\//.test(ua)?'Chrome':/Safari\//.test(ua)?'Safari':'Other';
+ const device=/iPad|Tablet|Android(?!.*Mobile)/.test(ua)?'Tablet':/Mobile|iPhone|iPod/.test(ua)?'Mobile':os==='Other'?'Other':'Desktop';
+ return {os,browser,device};
+}
+function referrerHost(value){
+ if(typeof value!=='string'||value.length>253)return '';
+ return /^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9-]{2,63}$/i.test(value)?value.toLowerCase():'';
+}
 const recent=new Map();
 // Coalesce a navigation beacon with the fetch already delivering that same event.
 // This is a bounded optimization; the collector's unique ID remains authoritative.
@@ -22,17 +36,33 @@ module.exports=async function handler(req,res){
  }catch{res.statusCode=400;return res.end()}
  let event;
  try{
-  event=JSON.parse(raw);const uuid=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
-  if(!['visit','view_step'].includes(event.action)||!uuid.test(event.id)||!uuid.test(event.visitorId)||typeof event.page!=='string'||!event.page.startsWith('/')||typeof event.detail!=='string')throw Error();
+  const input=JSON.parse(raw);
+  if(!['visit','view_step','dwell'].includes(input.action)||typeof input.id!=='string'||!uuid.test(input.id)||typeof input.visitorId!=='string'||!uuid.test(input.visitorId)||typeof input.page!=='string'||!pages.test(input.page))throw Error();
+  const {id,visitorId,page,action}=input;
+  event={id,visitorId,page,action,detail:''};
+  if(action==='visit'){
+   event.detail=JSON.stringify({type:'visit',referrer:referrerHost(input.referrer),...clientCategories(req.headers)});
+  }else if(action==='dwell'){
+   if(!Number.isInteger(input.seconds)||input.seconds<1||input.seconds>1800)throw Error();
+   // The existing collector stores location events separately from visit and click totals.
+   event.action='location';
+   event.detail=JSON.stringify({type:'dwell',seconds:input.seconds});
+  }else{
+   if(typeof input.detail!=='string'||input.detail.length>150||!/^[\p{L}\p{N} .:↗-]+$/u.test(input.detail))throw Error();
+   event.detail=input.detail;
+  }
  }catch{res.statusCode=400;return res.end()}
  const ip=req.headers['x-vercel-forwarded-for'];
  if(typeof ip!=='string'||ip.length>100){res.statusCode=503;return res.end()}
  const now=Date.now(),entry=recent.get(ip);
  if(entry&&now-entry.at<60000){if(++entry.count>60){res.statusCode=429;return res.end()}}else recent.set(ip,{at:now,count:1});
  while(recent.size>1000)recent.delete(recent.keys().next().value);
- // Only Vercel's authoritative headers are signed. Browser-supplied visitor headers
- // are never forwarded; the receiving LAW project verifies this signature first.
- const visitor={};for(const key of GEO_HEADERS){const value=req.headers[key];if(typeof value==='string'&&value.length<=200)visitor[key]=value}
+ // The collector's signed relay expects an address for deduplication and rate limiting.
+ // Give it a private IPv6 value keyed by day, and use only Vercel's country/city headers.
+ const day=new Date(now).toISOString().slice(0,10);
+ const networkKey=createHmac('sha256',secret).update('portfolio-network\n'+day+'\n'+ip).digest('hex').slice(0,28);
+ const visitor={'x-vercel-forwarded-for':'fd00:'+networkKey.match(/.{4}/g).join(':')};
+ for(const key of GEO_HEADERS){const value=req.headers[key];if(typeof value==='string'&&value.length<=200)visitor[key]=value}
  const body=JSON.stringify({event,visitor}),timestamp=String(now);
  const signature=createHmac('sha256',secret).update(timestamp+'\n'+body).digest('hex');
  const deliveryKey=ip+'|'+event.id;

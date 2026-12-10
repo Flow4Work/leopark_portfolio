@@ -25,7 +25,7 @@ function checkReference(raw, base, file) {
   const url = new URL(raw.replaceAll('&amp;', '&'), base);
   if (url.origin !== origin) return;
   // This embedded demo uses client-side page switches, not real portfolio routes.
-  if (file === 'assets/chiklink-demo.html' && ['/my-qr', '/frens', '/frens-2', '/tasks'].includes(url.pathname)) return;
+  if (['assets/chiklink-demo.html','assets/chiklink-home-preview.html'].includes(file) && ['/my-qr', '/frens', '/frens-2', '/tasks'].includes(url.pathname)) return;
   checked++;
   if (!existsRoute(url)) failures.push(`${file}: ${raw} resolves to missing ${url.pathname}`);
 }
@@ -95,7 +95,7 @@ if (!englishHome.includes('<html lang="en"') || !englishHome.includes("const lan
 if (/languageButton|language-switch|portfolio-language/.test(englishHome)) {
   failures.push('English home must not contain the legacy language switch.');
 }
-if (!englishHome.includes('/eng/portfolio-data.js') || !englishHome.includes("'/eng' + service.href")) {
+if (!englishHome.includes('/eng/portfolio-data.js') || !englishRoutes.every(name => englishHome.includes('href="/eng/' + name + '"'))) {
   failures.push('English home must keep its own project data and English detail routes.');
 }
 for (const name of englishRoutes) {

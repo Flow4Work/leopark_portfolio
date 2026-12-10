@@ -5,8 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090909">
-  <meta name="description" content="QR 초대와 방문 보상으로 외부 서비스 홍보를 연결한 ChikLink. 링크 응모·매일 오전 9시 선정·초대 보상 설계와 PM·BD 운영 경험.">
-  <title>ChikLink | Dongho Park</title>
+  <meta name="description" content="ChikLink is a Telegram mini app that connects QR invitations, visit rewards, and daily link promotions. A product case study covering launch, GA-led improvements, partnerships, and results.">
+  <title>ChikLink | Leo Park Portfolio</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
   <script>try{if(localStorage.getItem('portfolio-theme')==='light')document.documentElement.dataset.theme='light';if(localStorage.getItem('portfolio-language')==='en')document.documentElement.lang='en'}catch(e){}</script>
@@ -271,6 +271,7 @@
     @media(max-width:360px){.brand-name{font-size:11px}.language-switch{min-width:52px}.theme-switch{min-width:58px}}
   </style>
   <link rel="stylesheet" href="/portfolio-fonts.css">
+  <script src="/portfolio-activity.js" defer></script>
 </head>
 <body>
   <div class="sticky-site-nav">
@@ -279,12 +280,12 @@
       <a class="brand-name" href="/eng">PORTFOLIO</a>
     </div>
     <div class="header-actions">
-      <nav class="header-nav" aria-label="상단 메뉴">
-        <a class="header-link" href="/eng">프로젝트</a>
+      <nav class="header-nav" aria-label="Main navigation">
+        <a class="header-link" href="/eng">Projects</a>
       </nav>
-            <button class="theme-switch" type="button" id="theme-switch" aria-label="화이트 모드로 전환" aria-pressed="false">
-        <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42" /></svg>
-        <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1 9 9 0 1 0 20.9 13.2Z" /></svg>
+            <button class="theme-switch" type="button" id="theme-switch" aria-label="Switch to light mode" aria-pressed="false">
+        <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1 9 9 0 1 0 20.9 13.2Z"></path></svg>
         <span id="theme-label">LIGHT</span>
       </button>
     </div>
@@ -294,69 +295,69 @@
     <header class="project-hero chiklink-hero">
       <p class="eyebrow">MOBILE PROJECT · 03</p>
       <h1>ChikLink</h1>
-      <p class="subtitle">QR 초대와 방문 보상 기반의 링크 홍보 미니앱</p>
+      <p class="subtitle">A Telegram mini app combining QR invitations, link promotion, and visit rewards</p>
       <div class="chiklink-overview">
         <dl class="chiklink-role">
-          <dt>담당 역할</dt>
+          <dt>Role</dt>
           <dd class="chiklink-role__title">PO</dd>
           <dd class="chiklink-role__period"><time datetime="2025-02">2025.02</time> — <time datetime="2025-05">2025.05</time></dd>
         </dl>
-        <ul class="chiklink-responsibilities" aria-label="담당 업무">
-          <li><strong>기획·출시</strong><p>QR 초대·방문 보상·링크 응모 설계, 디자인·개발 진행</p></li>
-          <li><strong>분석·개선</strong><p>GA 분석과 A/B 테스트를 통한 참여 동선 개선</p></li>
-          <li><strong>제휴·운영</strong><p>광고주 발굴, 광고 집행과 수익 관리</p></li>
+        <ul class="chiklink-responsibilities" aria-label="Responsibilities">
+          <li><strong>Planning &amp; Launch</strong><p>Designed QR invites, visit rewards, and link submissions</p></li>
+          <li><strong>Analysis &amp; Testing</strong><p>Used Google Analytics and A/B testing to refine participation flows</p></li>
+          <li><strong>Partnerships &amp; Ops</strong><p>Secured advertisers, ran campaigns, and managed revenue</p></li>
         </ul>
       </div>
     </header>
     <div class="project-sections">
-      <section class="project-section" aria-labelledby="background"><p class="section-no">01 배경</p><h2 id="background">초대 기반의 사용자 유입</h2>
-      <p class="body-copy">2024년 텔레그램에서는 간단한 참여로 포인트를 모으는 미니앱이 유행했다. <a href="/eng/tonament">Tonament</a>도 이러한 흐름 속에서 만든 투표형 미니앱이었다. 다음 미니앱을 고민하던 중 눈에 들어온 것은, 블록체인 업계 사람들이 텔레그램으로 연락처를 교환하는 모습이었다.</p>
+      <section class="project-section" aria-labelledby="background"><p class="section-no">01 Background</p><h2 id="background">User acquisition through invitations</h2>
+      <p class="body-copy">In 2024, Telegram mini apps that rewarded simple actions with points were gaining popularity. <a href="/eng/tonament">Tonament</a> was a voting mini app we built around that trend. As I considered our next mini app, I noticed something else: people in the blockchain industry often exchanged contact details through Telegram.</p>
       <figure class="chiklink-context-photo">
-        <img src="/assets/chiklink-conference-networking.jpg" width="1600" height="1066" alt="텔레그램 미니앱 행사에서 참석자들이 QR 안내판 옆에서 네트워킹하는 모습" loading="lazy" decoding="async">
-        <figcaption>서로 텔레그램 QR로 연락처를 공유하는 모습 <span class="photo-source">출처: <a href="https://luma.com/dappsday" target="_blank" rel="noopener noreferrer">Luma</a></span></figcaption>
+        <img src="/assets/chiklink-conference-networking.jpg" width="1600" height="1066" alt="Conference attendees networking near a QR sign at a Telegram mini-app event" loading="lazy" decoding="async">
+        <figcaption>Attendees exchanging contact details through Telegram QR codes <span class="photo-source">Source: <a href="https://luma.com/dappsday" target="_blank" rel="noopener noreferrer">Luma</a></span></figcaption>
       </figure>
-      <p class="body-copy">세계 각지에서 열리는 컨퍼런스에서는 명함 대신 텔레그램 QR을 스캔해 연락처를 교환하는 일이 흔했다. <strong>미니앱의 유행과 텔레그램을 통한 연락처 교환</strong>이 같은 공간에서 일어나고 있었다. 이 두 흐름을 결합해, 연락처를 주고받는 행동에 친구 초대와 포인트 보상을 붙인 서비스가 ChikLink였다.</p>
-      <p class="body-copy">새로운 미니앱을 만들기 위해 처음부터 팀을 꾸릴 필요는 없었다. 이미 Tonament를 함께 개발하며 경험을 쌓은 팀원들이 있었기 때문이다. 이를 바탕으로 ChikLink를 제안하고 기획과 개발을 주도해, <strong>1주일 만에 출시까지 마쳤다.</strong></p>
+      <p class="body-copy">At conferences around the world, people often exchanged contact details by scanning Telegram QR codes rather than swapping business cards. <strong>Mini apps were growing in popularity just as Telegram-based networking was becoming routine.</strong> ChikLink brought these behaviors together by rewarding people for inviting friends while exchanging contact details.</p>
+      <p class="body-copy">We did not need to build a new team from scratch. The team had already gained experience developing Tonament together. I proposed ChikLink, led product planning and coordinated development, and <strong>launched it in one week.</strong></p>
       </section>
       <section class="project-section" aria-labelledby="invitation">
-        <p class="section-no">02 초대 경험</p>
-        <h2 id="invitation">QR 공유에서 친구 초대까지</h2>
-        <p class="body-copy">당시 미니앱 이용자들은 포인트가 나중에 토큰으로 전환돼 현금화될 수 있다고 기대했다. 포인트를 모으기 위해 반복적으로 참여하고 친구를 초대하는 방식에도 익숙했다.</p>
-        <p class="body-copy">ChikLink는 이러한 <strong>참여 동기</strong>와 <strong>기존의 연락처 교환 문화</strong>를 <strong>연결</strong>했다. 미니앱에 가입하면 자신의 텔레그램 연락처 QR이 자동으로 생성된다. QR로 친구를 초대하면 포인트를 얻는다. 새로운 행동을 요구하지 않고 연락처를 교환하는 과정에서 이용자 유입이 발생하도록 설계했다.</p>
-        <div class="chik-gallery chik-gallery--three ckp-gallery"><figure class="ckp-demo chik-live-demo chik-static-preview" data-initial="qr"><h3 class="chik-screen-label">개인 QR 공유</h3><div class="ckp-shell" role="img" aria-label="개인 QR과 Leo Park 프로필, 누적 친구 32명과 오늘 초대 0명을 보여 주는 화면"><div class="chik-live-viewport"><iframe class="chik-live-frame" tabindex="-1" aria-hidden="true" inert title="ChikLink 개인 QR 공유" data-start="/assets/chiklink-demo.html?view=%2Fmy-qr" loading="lazy"></iframe></div></div><figcaption class="chik-state-caption">실제 나의 텔레그램 연락처로 이동하는 QR</figcaption></figure><figure class="ckp-demo chik-live-demo chik-static-preview" data-initial="invite"><h3 class="chik-screen-label">친구가 없을 때</h3><div class="ckp-shell" role="img" aria-label="친구 0명 상태에서 CHIK 캐릭터와 첫 초대 보상을 안내하는 화면"><div class="chik-live-viewport"><iframe class="chik-live-frame" tabindex="-1" aria-hidden="true" inert title="ChikLink 첫 초대 안내" data-start="/assets/chiklink-demo.html?view=%2Ffrens-2" loading="lazy"></iframe></div></div><figcaption class="chik-state-caption">첫 친구 초대를 안내하는 화면</figcaption></figure><figure class="ckp-demo chik-live-demo chik-static-preview" data-initial="friends"><h3 class="chik-screen-label">친구가 생긴 후</h3><div class="ckp-shell" role="img" aria-label="친구가 생긴 후 이름별 목록과 초대 보상 내역을 보여 주는 화면"><div class="chik-live-viewport"><iframe class="chik-live-frame" tabindex="-1" aria-hidden="true" inert title="ChikLink 친구별 보상 확인" data-start="/assets/chiklink-demo.html?view=%2Ffrens" loading="lazy"></iframe></div></div><figcaption class="chik-state-caption">초대한 친구 목록과 보상 내역</figcaption></figure></div>
+        <p class="section-no">02 Inviting Friends</p>
+        <h2 id="invitation">From sharing a QR code to inviting friends</h2>
+        <p class="body-copy">At the time, many mini-app users expected that points might eventually be converted into tradable tokens. Returning to earn points and inviting friends for additional rewards had become familiar behaviors.</p>
+        <p class="body-copy">ChikLink <strong>connected these incentives</strong> with <strong>the familiar practice of exchanging contacts</strong>. The app automatically generated a QR code for each user’s Telegram profile. When someone joined through that code, the inviter earned points. This allowed us to build user acquisition into an existing behavior rather than introducing a new one.</p>
+        <div class="chik-gallery chik-gallery--three ckp-gallery"><figure class="ckp-demo chik-live-demo chik-static-preview" data-initial="qr"><h3 class="chik-screen-label">My QR Code</h3><div class="ckp-shell" role="img" aria-label="Personal QR and Leo Park profile, with 32 total friends and zero invitations today"><div class="chik-live-viewport" data-nosnippet><iframe class="chik-live-frame" tabindex="-1" aria-hidden="true" inert="" title="ChikLink personal QR code" data-start="/assets/chiklink-demo.html?view=%2Fmy-qr" loading="lazy"></iframe></div></div><figcaption class="chik-state-caption">QR code for my Telegram profile</figcaption></figure><figure class="ckp-demo chik-live-demo chik-static-preview" data-initial="invite"><h3 class="chik-screen-label">Before the First Invite</h3><div class="ckp-shell" role="img" aria-label="CHIK character inviting the first friend when the friend count is zero"><div class="chik-live-viewport" data-nosnippet><iframe class="chik-live-frame" tabindex="-1" aria-hidden="true" inert="" title="ChikLink first-invitation guide" data-start="/assets/chiklink-demo.html?view=%2Ffrens-2" loading="lazy"></iframe></div></div><figcaption class="chik-state-caption">Prompt to invite your first friend</figcaption></figure><figure class="ckp-demo chik-live-demo chik-static-preview" data-initial="friends"><h3 class="chik-screen-label">After Inviting Friends</h3><div class="ckp-shell" role="img" aria-label="List of invited friends and their rewards"><div class="chik-live-viewport" data-nosnippet><iframe class="chik-live-frame" tabindex="-1" aria-hidden="true" inert="" title="ChikLink friend rewards" data-start="/assets/chiklink-demo.html?view=%2Ffrens" loading="lazy"></iframe></div></div><figcaption class="chik-state-caption">Invited friends and rewards</figcaption></figure></div>
       </section>
       <section class="project-section chik-submission-section" aria-labelledby="link-submission">
-        <p class="section-no">03 링크 응모</p>
+        <p class="section-no">03 Link Submissions</p>
         <div class="feature-story chiklink-submit">
           <div class="feature-copy chik-story-copy">
-            <h2 id="link-submission">다시 찾게 만드는 링크 추첨</h2>
-            <p class="body-copy">단순한 QR 공유만으로는 이용자가 매일 앱을 다시 찾을 이유를 만들기 어려웠다.<br>이에 초기 기획부터 DRAW에 <mark>링크 응모</mark>를 더했다. 자신의 서비스나 콘텐츠를 등록하면, 추첨을 통해 모든 이용자에게 소개될 기회를 얻는 방식이다.</p>
+            <h2 id="link-submission">A daily link draw designed to bring users back</h2>
+            <p class="body-copy">QR sharing alone gave users little reason to return every day.<br>To address this, we built <mark>link submissions</mark> into DRAW from the outset. Users could submit a link to their own service or content for a chance to have it featured to the entire user base through a daily draw.</p>
             <div class="chik-entry-flow">
-              <h3 class="chik-copy-label">유저 플로우</h3>
-              <ol class="chik-keyword-flow" aria-label="제출 버튼, 팝업, 제출 순서의 링크 응모 과정">
-                <li style="--flow-delay:0.00s"><div class="chik-flow-stage"><div class="chik-flow-box"><strong>제출 버튼</strong></div><span class="chik-flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 28" fill="none"><path class="chik-flow-track" d="M12 2v22"/><path class="chik-flow-trace" d="M12 2v22"/><path class="chik-flow-chevron" d="m7.5 19.5 4.5 4.5 4.5-4.5"/></svg></span></div><p class="chik-flow-description">Enter the draw로 응모 시작</p></li>
-                <li style="--flow-delay:0.35s"><div class="chik-flow-stage"><div class="chik-flow-box"><strong>팝업</strong></div><span class="chik-flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 28" fill="none"><path class="chik-flow-track" d="M12 2v22"/><path class="chik-flow-trace" d="M12 2v22"/><path class="chik-flow-chevron" d="m7.5 19.5 4.5 4.5 4.5-4.5"/></svg></span></div><p class="chik-flow-description">홍보하고자 하는 나의 링크를 응모</p></li>
-                <li style="--flow-delay:0.70s"><div class="chik-flow-stage"><div class="chik-flow-box"><strong>제출</strong></div></div><p class="chik-flow-description">다음 날 오전 9시에 당첨자 발표</p></li>
+              <h3 class="chik-copy-label">User flow</h3>
+              <ol class="chik-keyword-flow" aria-label="User flow for link submissions">
+                <li style="--flow-delay:0.00s"><div class="chik-flow-stage"><div class="chik-flow-box"><strong>Submit button</strong></div><span class="chik-flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 28" fill="none"><path class="chik-flow-track" d="M12 2v22"></path><path class="chik-flow-trace" d="M12 2v22"></path><path class="chik-flow-chevron" d="m7.5 19.5 4.5 4.5 4.5-4.5"></path></svg></span></div><p class="chik-flow-description">Start with “Enter the draw”</p></li>
+                <li style="--flow-delay:0.35s"><div class="chik-flow-stage"><div class="chik-flow-box"><strong>Popup</strong></div><span class="chik-flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 28" fill="none"><path class="chik-flow-track" d="M12 2v22"></path><path class="chik-flow-trace" d="M12 2v22"></path><path class="chik-flow-chevron" d="m7.5 19.5 4.5 4.5 4.5-4.5"></path></svg></span></div><p class="chik-flow-description">Submit the link you want to promote</p></li>
+                <li style="--flow-delay:0.70s"><div class="chik-flow-stage"><div class="chik-flow-box"><strong>Submit</strong></div></div><p class="chik-flow-description">Winner announced at 9 a.m. the following day</p></li>
               </ol>
-              <p class="chik-draw-rules"><span>당첨된 링크는 하루 동안 모든 이용자에게 공개된다.</span><span>응모된 URL은 서비스에서 자동 검수해 유효하지 않거나 부적절한 링크를 추첨 대상에서 제외했다.</span></p>
+              <p class="chik-draw-rules"><span>The selected link was featured to all users for 24 hours.</span><span>URLs were automatically screened, with invalid or inappropriate submissions excluded from the draw.</span></p>
             </div>
           </div>
-          <figure class="ckp-demo chik-live-demo chik-submit-demo" data-initial="submit"><div class="ckp-shell"><div class="chik-live-viewport"><iframe class="chik-live-frame" title="ChikLink Draw 링크 응모 체험" aria-describedby="chik-entry-hint" data-start="/assets/chiklink-demo.html?view=%2F" loading="lazy"></iframe></div></div><figcaption class="ckp-footer" id="chik-entry-hint">화면 속 ‘Enter the draw’를 눌러 응모해 보세요.</figcaption></figure>
+          <figure class="ckp-demo chik-live-demo chik-submit-demo" data-initial="submit"><div class="ckp-shell"><div class="chik-live-viewport" data-nosnippet><iframe class="chik-live-frame" title="Try the ChikLink Draw link submission" aria-describedby="chik-entry-hint" data-start="/assets/chiklink-demo.html?view=%2F" loading="lazy"></iframe></div></div><figcaption class="ckp-footer" id="chik-entry-hint">Tap “Enter the draw” on the screen to try submitting a link.</figcaption></figure>
         </div>
         <div class="feature-story chiklink-visit chiklink-winning">
           <div class="feature-copy chik-story-copy">
-            <h3 id="winning-link">오늘의 당첨 링크</h3>
+            <h3 id="winning-link">Today’s winning link</h3>
             <div class="chik-entry-flow">
-              <h4 class="chik-copy-label">유저 플로우</h4>
-              <ol class="chik-keyword-flow" aria-label="알 선택, 팝업, 링크 방문 순서의 당첨 링크 방문 과정">
-                <li style="--flow-delay:0.00s"><div class="chik-flow-stage"><div class="chik-flow-box"><strong>알 선택</strong></div><span class="chik-flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 28" fill="none"><path class="chik-flow-track" d="M12 2v22"/><path class="chik-flow-trace" d="M12 2v22"/><path class="chik-flow-chevron" d="m7.5 19.5 4.5 4.5 4.5-4.5"/></svg></span></div><p class="chik-flow-description">알을 눌러 당첨 링크 확인</p></li>
-                <li style="--flow-delay:0.35s"><div class="chik-flow-stage"><div class="chik-flow-box"><strong>팝업</strong></div><span class="chik-flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 28" fill="none"><path class="chik-flow-track" d="M12 2v22"/><path class="chik-flow-trace" d="M12 2v22"/><path class="chik-flow-chevron" d="m7.5 19.5 4.5 4.5 4.5-4.5"/></svg></span></div><p class="chik-flow-description">당첨 링크와 보상 확인</p></li>
-                <li style="--flow-delay:0.70s"><div class="chik-flow-stage"><div class="chik-flow-box"><strong>링크 방문</strong></div></div><p class="chik-flow-description">당첨 링크를 방문하고 보상을 획득</p></li>
+              <h4 class="chik-copy-label">User flow</h4>
+              <ol class="chik-keyword-flow" aria-label="User flow for visiting a winning link">
+                <li style="--flow-delay:0.00s"><div class="chik-flow-stage"><div class="chik-flow-box"><strong>Select an egg</strong></div><span class="chik-flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 28" fill="none"><path class="chik-flow-track" d="M12 2v22"></path><path class="chik-flow-trace" d="M12 2v22"></path><path class="chik-flow-chevron" d="m7.5 19.5 4.5 4.5 4.5-4.5"></path></svg></span></div><p class="chik-flow-description">Tap an egg to reveal the winning link</p></li>
+                <li style="--flow-delay:0.35s"><div class="chik-flow-stage"><div class="chik-flow-box"><strong>Popup</strong></div><span class="chik-flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 28" fill="none"><path class="chik-flow-track" d="M12 2v22"></path><path class="chik-flow-trace" d="M12 2v22"></path><path class="chik-flow-chevron" d="m7.5 19.5 4.5 4.5 4.5-4.5"></path></svg></span></div><p class="chik-flow-description">See the winning link and reward</p></li>
+                <li style="--flow-delay:0.70s"><div class="chik-flow-stage"><div class="chik-flow-box"><strong>Visit link</strong></div></div><p class="chik-flow-description">Visit the link to claim the reward</p></li>
               </ol>
-              <p class="chik-draw-rules">이용자는 보상을, 당첨자는 실제 방문 유입을 얻는다.</p>
+              <p class="chik-draw-rules">Visitors earned rewards, while the winning link gained exposure and visits.</p>
             </div>
           </div>
-          <figure class="ckp-demo chik-live-demo" data-initial="draw"><div class="ckp-shell"><div class="chik-live-viewport"><iframe class="chik-live-frame" title="ChikLink Draw 당첨 링크 확인 체험" data-start="/assets/chiklink-demo.html?view=%2F" loading="lazy"></iframe></div></div><figcaption class="ckp-footer"><span>알을 눌러 당첨 링크를 확인해 보세요</span><button class="chik-demo-reset" type="button" aria-label="당첨 링크 체험 처음부터"><span>처음부터</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a7 7 0 1 1 1.5 6.5M3 3v5h5"/></svg></button></figcaption></figure>
+          <figure class="ckp-demo chik-live-demo" data-initial="draw"><div class="ckp-shell"><div class="chik-live-viewport" data-nosnippet><iframe class="chik-live-frame" title="Try revealing the ChikLink Draw winning link" data-start="/assets/chiklink-demo.html?view=%2F" loading="lazy"></iframe></div></div><figcaption class="ckp-footer"><span>Tap an egg to reveal the winning link</span><button class="chik-demo-reset" type="button" aria-label="Restart the winning link demo"><span>Start over</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a7 7 0 1 1 1.5 6.5M3 3v5h5"></path></svg></button></figcaption></figure>
         </div>
       </section>
 
@@ -365,39 +366,39 @@
       
 
       <section class="project-section chik-operations chik-ga" aria-labelledby="operation">
-        <p class="section-no">04 참여 흐름 개선</p>
-        <h2 id="operation">GA를 활용한 참여 동선 개선</h2>
-        <p class="body-copy chik-ga-intro">출시 후 GA로 초대·응모까지의 참여 흐름을 살피고,<br>이탈 구간과 유입 출처별 반응을 개선·운영의 판단 기준으로 삼았다.</p>
-        <ul class="chik-ga-items" aria-label="GA 기능별 분석과 활용">
+        <p class="section-no">04 Improving Engagement</p>
+        <h2 id="operation">Improving the user journey with Google Analytics</h2>
+        <p class="body-copy chik-ga-intro">After launch, I used Google Analytics to examine how users moved from the home screen to invitations and link submissions.<br>Drop-off points and traffic sources helped us prioritize improvements.</p>
+        <ul class="chik-ga-items" aria-label="Google Analytics features and use cases">
           <li class="chik-ga-item">
-            <h3 class="chik-ga-keyword">참여 동선 점검</h3>
-            <p class="chik-ga-description"><span>GA의 경로 탐색을 활용해 첫 화면에서 초대와 링크 응모까지 이어지는 화면 이동 순서를 살폈다.</span><span>참여 전에 이동이 끊기는 구간을 확인하고, <strong>동선 개선의 우선순위</strong>를 정했다.</span></p>
+            <h3 class="chik-ga-keyword">Mapping the journey</h3>
+            <p class="chik-ga-description"><span>GA Path Exploration showed how people navigated from the home screen to invitations and link submissions.</span><span>Identifying where they dropped off helped me <strong>prioritize changes to the user journey.</strong></span></p>
           </li>
           <li class="chik-ga-item">
-            <h3 class="chik-ga-keyword">응모 과정 개선</h3>
-            <p class="chik-ga-description"><span>GA의 유입경로 탐색으로 응모 화면 진입부터 링크 제출까지 단계별 참여와 이탈을 비교했다.</span><span>이를 바탕으로 <strong>링크 입력 항목을 줄이고</strong>, 입력 방법과 오류 메시지를 보완해 응모 과정을 다듬었다.</span></p>
+            <h3 class="chik-ga-keyword">Simplifying submissions</h3>
+            <p class="chik-ga-description"><span>GA Funnel Exploration helped me compare completion and drop-off at each step, from opening the submission screen to submitting a link.</span><span>I then <strong>reduced the number of input fields</strong> and clarified the instructions and error messages.</span></p>
           </li>
           <li class="chik-ga-item">
-            <h3 class="chik-ga-keyword">유입 효과 비교</h3>
-            <p class="chik-ga-description"><span>GA의 트래픽 획득 보고서를 활용해 유입 출처별 방문 규모와 초대·응모 참여를 비교했다.</span><span>방문 수와 함께 <strong>실제 참여로 이어지는 유입</strong>을 살피며, 유입 경로별 효과를 판단하는 기준으로 삼았다.</span></p>
+            <h3 class="chik-ga-keyword">Comparing traffic sources</h3>
+            <p class="chik-ga-description"><span>GA Traffic Acquisition reports let me compare traffic volume and invitation or submission activity by source.</span><span>I evaluated channels based not only on visits but also on <strong>whether those visits led to participation.</strong></span></p>
           </li>
         </ul>
       </section>
 
       <section class="project-section chik-operations" aria-labelledby="results">
-        <p class="section-no">05 운영 성과와 회고</p>
-        <h2 id="results">누적 15만 명과 월평균 $3,000</h2>
-        <p class="body-copy">ChikLink는 누적 이용자 <strong>15만 명</strong>, 월평균 광고 수익 <strong>$3,000</strong>을 기록했다. 초대·응모 동선을 개선하는 한편, 광고주 발굴부터 광고 집행과 수익 관리까지 맡으며 서비스를 운영했다.</p>
-        <p class="body-copy">외부 협업 기회도 생겼다. 필리핀 블록체인 위크와 Consensus Hong Kong, 여러 밋업에서 ChikLink를 소개하며 다양한 협업 제안을 받았다. 이 가운데 한두 건은 실제 협업으로 이어지면서, 다른 프로젝트와 서비스를 함께 활용할 기회도 만들었다.</p>
-        <p class="body-copy">다만 운영을 지속하지는 못했다. 회사의 메인넷과 신규 DApp 사업 추진에 미니앱 시장의 둔화까지 겹치면서, ChikLink 운영에 필요한 여력을 확보하기 어려워졌다. 이용자와 수익, 외부 협업 기회를 확보했지만 후속 운영을 이어가지 못한 채 다른 사업으로 업무를 전환했다.</p>
+        <p class="section-no">05 Results &amp; Reflections</p>
+        <h2 id="results">150,000 users and $3,000 in average monthly ad revenue</h2>
+        <p class="body-copy">ChikLink reached <strong>150,000 users in total</strong> and generated an average of <strong>$3,000 in monthly advertising revenue</strong>. Alongside improving invitation and submission flows, I handled advertiser outreach, campaign execution, and revenue management.</p>
+        <p class="body-copy">ChikLink also attracted partnership interest. I presented it at Philippine Blockchain Week, Consensus Hong Kong, and several meetups, where we received collaboration proposals. A couple of these led to partnerships and opportunities to connect ChikLink with other services.</p>
+        <p class="body-copy">We were ultimately unable to continue operating ChikLink. As the mini-app market slowed, the company also shifted resources toward its mainnet and new DApp initiatives. Despite gaining users, revenue, and partnership opportunities, we had to redirect our efforts to other projects.</p>
         <div class="design-story" aria-labelledby="reflection">
-          <h3 id="reflection">유입 이후의 참여까지 GA를 활용한 분석</h3>
-          <p class="body-copy">출시 후에는 이용자가 어디에서 참여를 멈추는지 살폈다. GA의 경로 탐색으로 첫 화면 이후의 이동을 확인하고, 유입경로 탐색으로 응모 화면 진입부터 제출까지의 이탈 구간을 좁혔다. 이를 바탕으로 <strong>링크 입력 항목을 줄이고</strong>, 입력 방법과 오류 안내를 보완했다.</p>
-          <p class="body-copy">이 경험에서 얻은 것은 <mark><strong>데이터를 보고 화면을 고치는 기획 방식</strong></mark>이었다. ‘응모가 적다’는 결과를 ‘어느 단계에서 멈추며, 그 화면에서 무엇을 바꿀 것인가’라는 구체적인 문제로 바꿀 수 있었다. 이후에는 기능을 기획할 때도 사용자가 완료해야 할 행동과 확인할 지표를 함께 정하고, 출시 후 개선까지 연결하려 한다.</p>
+          <h3 id="reflection">Learning from the user journey, not just acquisition</h3>
+          <p class="body-copy">After launch, I examined where users dropped off. GA Path Exploration revealed their routes after the home screen, while Funnel Exploration highlighted friction between opening the submission form and completing it. I used these findings to <strong>simplify the input fields</strong> and improve the guidance and error messages.</p>
+          <p class="body-copy">This experience taught me to <mark><strong>turn data into specific product changes.</strong></mark> Instead of simply noting that submission volume was low, I could identify where users stopped and what needed to change on that screen. Since then, I have tried to define both the action a user should complete and the metric that will show whether a feature works, so improvements continue after launch.</p>
         </div>
       </section>
     </div>
-    <nav data-project-navigation="chiklink" aria-label="다른 프로젝트"></nav>
+    <nav data-project-navigation="chiklink" aria-label="Other projects"><a href="/eng/ownerbe">OwnerBe ↗</a><a class="project-list-link" href="/eng">All projects ↗</a><span class="portfolio-copyright">© Leo Park 2026</span></nav>
   </main>
 
   <script src="/portfolio-data.js"></script>
@@ -465,6 +466,5 @@
       show(startURL.searchParams.get('view')||'/',startURL.searchParams.get('panel')||'');
     });
   </script>
-  <script src="/eng/portfolio-activity.js" defer></script>
 </body>
 </html>

@@ -23,7 +23,7 @@ window.PORTFOLIO_WEB_SERVICES = [
     description: "일본·대만 KOL 발굴과 협업 운영",
     previewLabel: "KOL 발굴부터 협업 운영까지",
     webImage: "./assets/kol-scout-v3-screen.png",
-    previewDemo: "./assets/scout-demo.html",
+    previewDemo: "/assets/scout-demo.html",
     icon: "./assets/home-kol-icon.webp"
   },
   {
@@ -66,7 +66,7 @@ window.PORTFOLIO_MOBILE_SERVICES = [
     description: "투표하고 보상받는 게임",
     previewLabel: "투표하고 보상받는 게임",
     mobileImage: "./assets/home-tonament-preview.webp",
-    previewTemplate: "tonament-tap-preview",
+    homeDemo: "/assets/tonament-home-preview.html",
     icon: "./assets/chiklink-logo.webp"
   },
   {
@@ -78,7 +78,7 @@ window.PORTFOLIO_MOBILE_SERVICES = [
     description: "친구 초대와 링크 홍보",
     previewLabel: "친구 초대와 링크 홍보",
     mobileImage: "./assets/home-chiklink-draw-reference.png",
-    previewTemplate: "chiklink-draw-preview",
+    homeDemo: "/assets/chiklink-home-preview.html",
     previewTitle: "ChikLink 알이 흔들리는 DRAW 화면 미리보기",
     icon: "./assets/tonament-logo.webp"
   },
@@ -118,6 +118,7 @@ window.PORTFOLIO_MOBILE_SERVICES = [
   `;
   document.head.append(style);
   mounts.forEach(nav => {
+    if (location.pathname.startsWith('/eng/') && nav.firstElementChild) return;
     const index = projects.findIndex(project => project.id === nav.dataset.projectNavigation);
     if (index < 0) return;
     const next = projects[index + 1];
@@ -140,14 +141,4 @@ window.PORTFOLIO_MOBILE_SERVICES = [
     copyright.textContent = '© Leo Park 2026';
     nav.append(copyright);
   });
-})();
-
-// 활동 기록 비컨: 페이지가 스크립트를 다시 쓰더라도 추적이 유지되도록 함께 불러옵니다.
-(() => {
-  if (window.__portfolioActivityRequested) return;
-  window.__portfolioActivityRequested = true;
-  const script = document.createElement('script');
-  script.src = '/portfolio-activity.js?v=20261105';
-  script.defer = true;
-  document.head.append(script);
 })();
