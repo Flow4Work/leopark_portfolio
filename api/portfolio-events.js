@@ -1,5 +1,6 @@
 const {createHmac}=require('node:crypto');
-const GEO_HEADERS=['x-vercel-ip-country','x-vercel-ip-city'];
+const {isIP}=require('node:net');
+const GEO_HEADERS=['x-vercel-ip-country','x-vercel-ip-country-region','x-vercel-ip-city','x-vercel-ip-postal-code','x-vercel-ip-latitude','x-vercel-ip-longitude'];
 const uuid=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
 const pages=/^\/(?:eng(?:\/|$))?(?:law-project|kol-scout|instagram-card-agent|kokochizu|tonament|chiklink|ownerbe)?\/?$/;
 
@@ -52,24 +53,15 @@ module.exports=async function handler(req,res){
    event.detail=input.detail;
   }
  }catch{res.statusCode=400;return res.end()}
- const ip=req.headers['x-vercel-forwarded-for'];
- if(typeof ip!=='string'||ip.length>100){res.statusCode=503;return res.end()}
+ const address=req.headers['x-vercel-forwarded-for'];
+ const ip=typeof address==='string'?address.split(',')[0].trim().replace(/^::ffff:/i,''):'';
+ if(!isIP(ip)){res.statusCode=503;return res.end()}
  const now=Date.now(),entry=recent.get(ip);
  if(entry&&now-entry.at<60000){if(++entry.count>60){res.statusCode=429;return res.end()}}else recent.set(ip,{at:now,count:1});
  while(recent.size>1000)recent.delete(recent.keys().next().value);
- // The collector's signed relay expects an address for deduplication and rate limiting.
- // Use a daily pseudonym for analytics. Country, city and Korean district
- // inputs come from Vercel, without forwarding the original address or coordinates.
- const day=new Date(now).toISOString().slice(0,10);
- const networkKey=createHmac('sha256',secret).update('portfolio-network\n'+day+'\n'+ip).digest('hex').slice(0,28);
- const visitor={'x-vercel-forwarded-for':'fd00:'+networkKey.match(/.{4}/g).join(':')};
+ // The private collector accepts these platform headers through the signed relay.
+ const visitor={'x-vercel-forwarded-for':ip};
  for(const key of GEO_HEADERS){const value=req.headers[key];if(typeof value==='string'&&value.length<=200)visitor[key]=value}
- if(visitor['x-vercel-ip-country']==='KR'){
-  const region=req.headers['x-vercel-ip-country-region'];
-  const postalCode=req.headers['x-vercel-ip-postal-code'];
-  if(typeof region==='string'&&/^\d{2}$/.test(region))visitor['x-vercel-ip-country-region']=region;
-  if(typeof postalCode==='string'&&/^\d{5}$/.test(postalCode)&&postalCode!=='03141')visitor['x-vercel-ip-postal-code']=postalCode;
- }
  const body=JSON.stringify({event,visitor}),timestamp=String(now);
  const signature=createHmac('sha256',secret).update(timestamp+'\n'+body).digest('hex');
  const deliveryKey=ip+'|'+event.id;

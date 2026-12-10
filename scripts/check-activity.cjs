@@ -36,9 +36,9 @@ async function check(){
  for(let i=0;i<10;i++)limitedLifecycle.online();await new Promise(resolve=>setImmediate(resolve));assert.equal(attempts,3);
  const beforeFetch=global.fetch,beforeKey=process.env.LEGAL_PORTFOLIO_RELAY_SECRET;
  process.env.LEGAL_PORTFOLIO_RELAY_SECRET=key;const handler=require('../api/portfolio-events.js');let forwarded=0;
- global.fetch=async(url,options)=>{forwarded++;assert.equal(url,'https://law-lake-theta.vercel.app/api/portfolio-activity');const at=options.headers['x-law-relay-time'];assert.equal(options.headers['x-law-relay-signature'],crypto.createHmac('sha256',key).update(at+'\n'+options.body).digest('hex'));const data=JSON.parse(options.body);assert.match(data.visitor['x-vercel-forwarded-for'],/^fd00:(?:[a-f0-9]{4}:){6}[a-f0-9]{4}$/);assert.equal(data.visitor['x-visitor-ip'],undefined);assert.equal(data.visitor['x-vercel-ip-country'],'KR');assert.equal(data.visitor['x-vercel-ip-country-region'],'11');assert.equal(data.visitor['x-vercel-ip-postal-code'],'06090');assert.equal(data.visitor['x-vercel-ip-latitude'],undefined);assert.deepEqual(JSON.parse(data.event.detail),{type:'visit',referrer:'example.net',os:'Windows',browser:'Edge',device:'Desktop'});return {status:204}};
- const send=async({origin='https://leopark-portfolio.vercel.app',body=JSON.stringify(first),parsed=false,method='POST',postal='06090'}={})=>{
-  const request=Readable.from([body]);request.method=method;request.headers={origin,host:'leopark-portfolio.vercel.app','x-vercel-forwarded-for':'203.0.113.8','x-vercel-ip-country':'KR','x-vercel-ip-country-region':'11','x-vercel-ip-postal-code':postal,'x-vercel-ip-latitude':'37.5','x-visitor-ip':'forged','user-agent':'Mozilla/5.0 (Windows NT 10.0) Chrome/131.0.0 Edg/131.0.0'};if(parsed)request.body=body;
+ global.fetch=async(url,options)=>{forwarded++;assert.equal(url,'https://law-lake-theta.vercel.app/api/portfolio-activity');const at=options.headers['x-law-relay-time'];assert.equal(options.headers['x-law-relay-signature'],crypto.createHmac('sha256',key).update(at+'\n'+options.body).digest('hex'));const data=JSON.parse(options.body);assert.equal(data.visitor['x-vercel-forwarded-for'],'203.0.113.8');assert.equal(data.visitor['x-visitor-ip'],undefined);assert.equal(data.visitor['x-vercel-ip-country'],'KR');assert.equal(data.visitor['x-vercel-ip-country-region'],'11');assert.equal(data.visitor['x-vercel-ip-postal-code'],'06090');assert.equal(data.visitor['x-vercel-ip-latitude'],'37.5');assert.deepEqual(JSON.parse(data.event.detail),{type:'visit',referrer:'example.net',os:'Windows',browser:'Edge',device:'Desktop'});return {status:204}};
+ const send=async({origin='https://leopark-portfolio.vercel.app',body=JSON.stringify(first),parsed=false,method='POST',postal='06090',ip='203.0.113.8'}={})=>{
+  const request=Readable.from([body]);request.method=method;request.headers={origin,host:'leopark-portfolio.vercel.app','x-vercel-forwarded-for':ip,'x-vercel-ip-country':'KR','x-vercel-ip-country-region':'11','x-vercel-ip-postal-code':postal,'x-vercel-ip-latitude':'37.5','x-visitor-ip':'forged','user-agent':'Mozilla/5.0 (Windows NT 10.0) Chrome/131.0.0 Edg/131.0.0'};if(parsed)request.body=body;
   const response={headers:{},setHeader(k,v){this.headers[k]=v},end(){}};await handler(request,response);return response;
  };
  try{
@@ -47,13 +47,13 @@ async function check(){
   assert.equal((await send({origin:'https://bad.example'})).statusCode,403);assert.equal((await send({method:'GET'})).statusCode,405);
   assert.equal((await send({body:'{bad'})).statusCode,400);assert.equal((await send({body:'x'.repeat(2001)})).statusCode,413);assert.equal(forwarded,1);
   let dwell;
-  global.fetch=async(url,options)=>{const packet=JSON.parse(options.body);dwell=packet.event;assert.equal(packet.visitor['x-vercel-ip-postal-code'],undefined);return {status:204}};
-  assert.equal((await send({postal:'03141',body:JSON.stringify({...first,id:crypto.randomUUID(),action:'dwell',seconds:12})})).statusCode,204);
+  global.fetch=async(url,options)=>{const packet=JSON.parse(options.body);dwell=packet.event;assert.equal(packet.visitor['x-vercel-ip-postal-code'],'03141');assert.equal(packet.visitor['x-vercel-forwarded-for'],'2001:db8::2');return {status:204}};
+  assert.equal((await send({postal:'03141',ip:'2001:db8::2',body:JSON.stringify({...first,id:crypto.randomUUID(),action:'dwell',seconds:12})})).statusCode,204);
   assert.equal(dwell.action,'location');assert.deepEqual(JSON.parse(dwell.detail),{type:'dwell',seconds:12});
   const retryEvent=JSON.stringify({...first,id:crypto.randomUUID()});let upstreamAttempts=0;
   global.fetch=async()=>({status:++upstreamAttempts===1?503:204});
   assert.equal((await send({body:retryEvent})).statusCode,503);assert.equal((await send({body:retryEvent})).statusCode,204);assert.equal(upstreamAttempts,2);
  }finally{global.fetch=beforeFetch;if(beforeKey===undefined)delete process.env.LEGAL_PORTFOLIO_RELAY_SECRET;else process.env.LEGAL_PORTFOLIO_RELAY_SECRET=beforeKey}
- console.log('PASS: first-party visit, click and dwell requests, retries, signed relay without raw visitor IP, and request validation');
+ console.log('PASS: first-party visit, click and dwell requests, retries, signed relay for private IPv4 and IPv6 records, and request validation');
 }
 check().catch(error=>{console.error(error);process.exitCode=1});
