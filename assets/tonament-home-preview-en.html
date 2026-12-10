@@ -3,7 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nosnippet">
 </head>
 <body>
     <link rel="stylesheet" href="/portfolio-fonts.css">
@@ -50,7 +49,7 @@
             <img class="tap-demo-base" src="/assets/home-tonament-preview.webp" width="820" height="1774" alt="Tap Messi’s photo or the surrounding grid to vote" loading="lazy">
             <output class="tap-votes" aria-label="Messi votes" aria-live="off">53,453,667</output>
             <output class="tap-gain" aria-label="Additional votes" aria-live="off" hidden>+0</output>
-            <button class="tap-hit-area" type="button" aria-label="사진이나 격자 영역을 탭해 투표하기"></button>
+            <button class="tap-hit-area" type="button" aria-label="Tap the photo or grid to vote"></button>
             <div class="tap-points-panel"><span>Points Left</span><output class="tap-points" aria-label="Points left" aria-live="off">24,000</output></div>
             <div class="tap-effects" aria-hidden="true"><div class="tap-bursts"></div><svg class="tap-hand" viewBox="0 0 90 105"><path d="M28 53V13a7 7 0 0 1 14 0v29a6 6 0 0 1 12 0v4a6 6 0 0 1 12 0v7a6 6 0 0 1 12 0v18c0 12-7 17-10 26H37L12 69a8 8 0 0 1 11-11l5 6Z"/><path d="M42 43v18m12-15v18m12-11v14"/></svg></div>
             <span class="tap-status" role="status" aria-live="polite"></span>
@@ -98,7 +97,7 @@
     [...format.format(votes)].forEach((character,index)=>{digits[index].textContent=character});
     score.setAttribute('aria-label',`Messi votes ${format.format(votes)}`);
     gain.hidden=taps===0;gain.textContent=`+${format.format(taps)}`;
-    hit.setAttribute('aria-label',`사진이나 격자 영역을 탭해 투표하기. Points left ${format.format(points)}`);
+    hit.setAttribute('aria-label',`Tap the photo or grid to vote. Points left ${format.format(points)}`);
     hit.disabled=points===0;
   };
   const addBurst=(x,y)=>{
@@ -153,7 +152,7 @@
     demo.classList.toggle('is-paused',paused);
     toggle.setAttribute('aria-pressed',String(paused));
     toggle.setAttribute('aria-label',paused?'Play automatic tapping demo':'Pause automatic tapping demo');
-    toggle.title=paused?'자동재생':'Pause autoplay';
+    toggle.title=paused?'Start autoplay':'Pause autoplay';
     if(playing)timer=setTimeout(tick,Math.max(350,manualUntil-Date.now()));
   };
   hit.addEventListener('click',event=>{

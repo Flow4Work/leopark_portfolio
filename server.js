@@ -54,6 +54,8 @@ http.createServer((req, res) => {
       'Content-Type': mimeTypes[path.extname(file).toLowerCase()] || 'application/octet-stream',
       'Cache-Control': 'no-store',
       'X-Content-Type-Options': 'nosniff',
+      ...(/^\/assets\/(?:chiklink-demo|chiklink-home-preview|tonament-home-preview(?:-en)?|law-desktop-demo|scout-demo|scout-legacy|scout-real\/index)\.html$/.test(urlPath)
+        ? { 'X-Robots-Tag': 'noindex, nosnippet' } : {}),
     });
     res.end(content);
   });

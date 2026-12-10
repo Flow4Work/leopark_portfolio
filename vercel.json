@@ -4,6 +4,16 @@
   "buildCommand": "node scripts/check-site.mjs",
   "outputDirectory": ".",
   "cleanUrls": true,
+  "headers": [
+    {
+      "source": "/assets/:demo(chiklink-demo|chiklink-home-preview|tonament-home-preview|tonament-home-preview-en|law-desktop-demo|scout-demo|scout-legacy|scout-real)(\\.html)?",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nosnippet" }]
+    },
+    {
+      "source": "/assets/scout-real/index(\\.html)?",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nosnippet" }]
+    }
+  ],
   "redirects": [
     {
       "source": "/profile",
