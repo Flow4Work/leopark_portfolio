@@ -65,9 +65,9 @@ if (!lawPage.includes('<h1>Law Map</h1>') || /law\s+project/i.test(lawPage) || /
 }
 // Prevent future deployment regressions in the English-only route.
 const englishHome = fs.readFileSync(path.join(root, 'eng', 'index.html'), 'utf8');
-// Root is an English redirect; the home follows the OS until a user chooses a theme.
+// Root is Korean; English retains its independent theme and routes.
 const rootHome=fs.readFileSync(path.join(root,'index.html'),'utf8');
-if(!rootHome.includes("location.replace('/eng/'")) failures.push('Root must redirect to English home');
+if(!/<html lang="ko"/.test(rootHome)) failures.push('Root must remain Korean');
 const boot=[...englishHome.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(m=>m[1]).find(s=>s.includes("portfolio-theme-mode")&&s.includes("Resolve the theme"));
 if(!boot) failures.push('English home theme boot missing');
 else for(const [mode,stored,dark,expected] of [[null,null,false,'light'],[null,null,true,'dark'],[null,'dark',false,'dark'],['light','dark',true,'light'],['dark','light',false,'dark'],['system','light',true,'dark']]){
@@ -87,6 +87,7 @@ for (const name of englishRoutes) {
     failures.push('Missing English route rewrite: ' + name);
   }
 }
+if(config.redirects.some(route => route.source === '/' && route.destination.startsWith('/eng'))) failures.push('Root must not redirect to English');
 if (!config.rewrites.some(route => route.source === '/eng')) failures.push('Missing /eng home rewrite.');
 
 if (failures.length) {

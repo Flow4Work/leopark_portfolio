@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const root = __dirname;
-const port = 3200;
+const port = Number(process.env.PORT || 3200);
 const mimeTypes = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8',
@@ -45,7 +45,8 @@ http.createServer((req, res) => {
     /^\/assets\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.(?:png|jpe?g|webp|gif|svg|avif|woff2)$/i.test(urlPath);
   const mobilePage = /^\/(?:law-project|kokochizu|tonament|chiklink|ownerbe)\.html$/.test(urlPath) || /^\/mobile-project\.(?:css|js)$/.test(urlPath);
   const englishRoute = /^\/eng\/(?:index|law-project|kol-scout|instagram-card-agent|kokochizu|tonament|chiklink|ownerbe)\.html$/.test(urlPath) || /^\/eng\/(?:portfolio-data|portfolio-activity|chiklink-i18n)\.js$/.test(urlPath);
-  if (!allowed && !mobilePage && !englishRoute) { res.writeHead(404); res.end('Not Found'); return; }
+  const koreanResources = /^\/ko-(?:portfolio-data|portfolio-fonts|law-project|chiklink-i18n|kokochizu-i18n|kol-scout-i18n|tonament-i18n)\.(?:js|css)$/.test(urlPath) || urlPath === '/assets/ko-scout-demo.html' || /^\/assets\/ko-scout-real\/(?:index\.html|styles\.css|app\.js|snapshot\.js|replay\.js)$/.test(urlPath);
+  if (!allowed && !mobilePage && !englishRoute && !koreanResources) { res.writeHead(404); res.end('Not Found'); return; }
 
   const file = path.join(root, urlPath.slice(1));
   fs.readFile(file, (err, content) => {
@@ -54,7 +55,7 @@ http.createServer((req, res) => {
       'Content-Type': mimeTypes[path.extname(file).toLowerCase()] || 'application/octet-stream',
       'Cache-Control': 'no-store',
       'X-Content-Type-Options': 'nosniff',
-      ...(/^\/assets\/(?:chiklink-demo|chiklink-home-preview|tonament-home-preview(?:-en)?|law-desktop-demo|scout-demo|scout-legacy|scout-real\/index)\.html$/.test(urlPath)
+      ...(/^\/assets\/(?:chiklink-demo|chiklink-home-preview|tonament-home-preview(?:-en)?|law-desktop-demo|scout-demo|scout-legacy|scout-real\/index|ko-scout-demo|ko-scout-real\/index)\.html$/.test(urlPath)
         ? { 'X-Robots-Tag': 'noindex, nosnippet' } : {}),
     });
     res.end(content);
