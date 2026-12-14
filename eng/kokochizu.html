@@ -5,601 +5,614 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090909">
-  <meta name="description" content="How I designed and built Kokochizu, a restaurant discovery map for international visitors to Korea, and Daijobu, a reservation assistance service.">
-  <title>Kokochizu | Dongho Park</title>
+  <meta name="description" content="Restaurant discovery, multilingual menus and booking help in Seoul">
+  <title>Kokochizu | Dongho Park Portfolio</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
-  <script>try{if(localStorage.getItem('portfolio-theme')==='light')document.documentElement.dataset.theme='light';if(localStorage.getItem('portfolio-language')==='en')document.documentElement.lang='en'}catch(e){}</script>
+  <script>try{if(localStorage.getItem('portfolio-theme')!=='dark')document.documentElement.dataset.theme='light';if(localStorage.getItem('portfolio-language')==='en')document.documentElement.lang='en'}catch(e){}</script>
   <link rel="stylesheet" href="/mobile-project.css">
 
-  <style>
-    .language-switch{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:76px;height:34px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:var(--control);color:var(--muted);font-size:11px;font-weight:450;cursor:pointer;white-space:nowrap}
-    .language-switch:hover{background:var(--control-hover)}
-    .language-switch .language-divider{opacity:.4}
-    .language-switch .language-ko{color:var(--text);font-weight:650}
-    html[lang="en"] .language-switch .language-ko{color:var(--muted);font-weight:450}
-    html[lang="en"] .language-switch .language-en{color:var(--text);font-weight:650}
-    html[lang="en"] .project-facts__action{flex-wrap:wrap;gap:8px}
-    html[lang="en"] .project-facts__link{white-space:normal;text-align:center}
-    @media(max-width:640px){.header-actions{gap:9px}.header-nav{gap:12px}.language-switch{min-width:55px;height:32px;padding:0 6px;gap:4px;font-size:10px}.theme-switch{min-width:70px;padding-inline:8px}}
-    @media(max-width:370px){.topbar{padding-inline:12px;gap:7px}.brand-name{font-size:12px}.header-actions{gap:6px}.header-nav{gap:8px}.header-link{font-size:11px}.theme-switch{min-width:63px;height:30px;padding-inline:5px;gap:5px;font-size:11px}.theme-switch svg{width:13px;height:13px}.language-switch{min-width:50px;height:30px;padding-inline:5px}}
-    @media(max-width:640px){html[lang="en"] .network-node--booking .network-node__title{white-space:normal;font-size:clamp(11px,3.4vw,14px);line-height:1.2}html[lang="en"] .network-node--booking .network-node__copy{gap:3px}}
-    .project-hero{margin-bottom:58px}
-    .project-sections{gap:60px}
-    .project-section{border:0;padding:0}
-    .section-no{margin:0 0 12px;color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.015em}
-    .project-section h2{margin:0 0 18px;font-size:clamp(27px,2.8vw,32px);font-weight:700;line-height:1.4;letter-spacing:-.044em;word-break:keep-all;text-wrap:pretty}
-    .body-copy{margin:0 0 15px;color:#d4d4d8;font-size:16px;line-height:1.8;letter-spacing:-.017em;word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty}
-    :root[data-theme="light"] .body-copy{color:#313131}
-    .body-copy:last-child{margin-bottom:0}
-    .body-copy strong{color:var(--text);font-weight:650}
-    .body-copy a,.text-link{color:#77aaff;text-decoration:none}
-    :root[data-theme="light"] .body-copy a,:root[data-theme="light"] .text-link{color:#145bc5}
-    .body-copy a:hover,.text-link:hover{text-decoration:underline;text-underline-offset:4px}
-    /* Shared mark style is defined in /portfolio-fonts.css. */
-    figure{margin:0}
-    .original-media{margin:27px 0 0}
-    .original-media img{display:block;width:100%;height:auto;border-radius:9px}
-    figcaption,.source-note{margin:11px 0 0;color:var(--muted);font-size:12px;line-height:1.75;letter-spacing:-.01em;word-break:keep-all}
-    figcaption{text-align:center}
-    .research-art{margin:28px 0 0;padding:28px 20px 22px;background:#fff;border-radius:9px;color:#1c1c1f}
-    .research-composite{display:block;width:100%;height:auto}
-    .research-mobile{display:none}
-    .research-art .source-note{margin-top:22px;color:#717171;text-align:center;font-size:11px}
-    .project-facts__action{gap:8px}
-    .project-hero .project-facts{grid-template-columns:130px 185px minmax(165px,1fr) auto;column-gap:18px}
-    @media(max-width:900px){.project-hero .project-facts{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:22px 24px}.project-facts__action{padding-left:0;border-left:0;justify-content:flex-start}}
-    @media(max-width:560px){.project-hero .project-facts{grid-template-columns:minmax(0,1fr);gap:0}}
-    .lesson-journal{margin:25px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
-    .lesson-journal li{display:grid;grid-template-columns:128px minmax(0,1fr);gap:24px;padding:23px 0;border-bottom:1px solid var(--line)}
-    .lesson-label{color:var(--muted);font-size:13px;line-height:1.8;padding-top:3px}
-    .lesson-journal h3{margin:0 0 9px;font-size:19px;line-height:1.5;letter-spacing:-.03em;word-break:keep-all;font-weight:650}
-    .lesson-journal .body-copy{font-size:15px}
-    .text-link{display:inline-block;font-size:13px;line-height:1.7;font-weight:600}
-    @media(max-width:800px){.research-art{padding-inline:16px}}
-    @media(max-width:640px){.project-hero{margin-bottom:42px}.project-sections{gap:42px}.project-section h2{font-size:25px}.body-copy{font-size:14px;line-height:1.82}.research-art{padding:26px 20px}.research-composite{display:none}.research-mobile{display:grid;gap:30px}.research-mobile-item{width:100%;max-width:340px;margin:auto}.research-mobile-item h3{margin:0 0 15px;text-align:center;font-size:16px;line-height:1.5;font-weight:650}.research-crop{position:relative;overflow:hidden;width:100%}.research-crop img{position:absolute;display:block;height:auto;max-width:none}.research-crop--bars{aspect-ratio:486/435}.research-crop--bars img{width:370.37037%;left:0;top:-3.44828%}.research-crop--naver{aspect-ratio:438/375}.research-crop--naver img{width:410.95890%;left:-161.87215%;top:-24%}.research-crop--google{aspect-ratio:462/315}.research-crop--google img{width:389.61039%;left:-289.61039%;top:-37.14286%}.lesson-journal li{grid-template-columns:1fr;gap:8px;padding:21px 0}.lesson-label{font-size:12px;padding:0}.lesson-journal h3{font-size:18px}.lesson-journal .body-copy{font-size:14px}.original-media{margin-top:22px}}
 
-    .brand-note{display:flex;align-items:center;gap:26px;margin:24px 0;padding:24px 26px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
-    .brand-note__logo{display:block;flex:none;width:120px;height:120px;object-fit:contain;border-radius:20px}
-    .brand-note__copy{min-width:0}
-    .brand-note h3{margin:0 0 8px;font-size:16px;font-weight:650;line-height:1.5;letter-spacing:-.025em}
-    .brand-note h3 span{margin-left:8px;color:var(--muted);font-size:12px;font-weight:500;letter-spacing:0}
-    .brand-note p{margin:0;color:var(--soft);font-size:14px;line-height:1.75;word-break:keep-all}
-    .feature-story{display:grid;grid-template-columns:minmax(0,1fr) 286px;gap:48px;align-items:center;padding:34px 0;border-top:1px solid var(--line);margin-top:30px}
-    .feature-story + .feature-story{margin-top:0;border-top:0}
-    .project-section[aria-labelledby="mvp"] > .feature-story{border-top:0}
-    @media(min-width:641px){.project-section[aria-labelledby="mvp"] > .feature-story:first-of-type{align-items:start;margin-top:10px}}
-    .feature-label{margin:0 0 12px;font-size:12px;font-weight:600;color:var(--muted)}
-    .feature-copy h3{margin:0 0 19px;font-size:24px;line-height:1.5;font-weight:650;letter-spacing:-.04em;word-break:keep-all;text-wrap:pretty}
-    .mobile-demo{width:100%;max-width:300px;margin:0 auto}
-    .mobile-demo__screen{overflow:hidden;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 14px 40px rgba(0,0,0,.08)}
-    .mobile-demo img{display:block;width:100%;height:auto;aspect-ratio:390/844}
-    .mobile-demo figcaption{margin-top:14px}
-    @media(max-width:760px){.feature-story{grid-template-columns:minmax(0,1fr) 240px;gap:28px}.feature-copy h3{font-size:22px}}
-    @media(max-width:640px){.brand-note{padding:20px 18px;gap:18px}.brand-note__logo{width:86px;height:86px;border-radius:15px}.brand-note h3 span{display:block;margin:4px 0 0}.brand-note p{font-size:13px}.feature-story{grid-template-columns:1fr;gap:25px;padding:27px 0;margin-top:26px}.feature-copy h3{font-size:21px;margin-bottom:15px}.mobile-demo{max-width:290px}}
+  <link rel="stylesheet" href="/portfolio-fonts.css"><style>
+.language-switch.detail-language{display:inline-flex;align-items:center;justify-content:center;gap:0;min-width:0;width:max-content;height:30px;padding:2px;border:1px solid var(--line,#444);border-radius:7px;background:transparent;box-sizing:border-box;flex-shrink:0;white-space:nowrap}.detail-language a{display:flex;align-items:center;justify-content:center;line-height:24px;padding:0 8px;border-radius:4px;font-size:11px;font-weight:500;text-decoration:none;color:var(--muted,#888)}.detail-language a[aria-current="true"]{color:var(--text,#eee);background:var(--line,#444);font-weight:650}.detail-language a:focus-visible{outline:2px solid currentColor;outline-offset:2px}@media(max-width:460px){.language-switch.detail-language{height:30px}.detail-language a{font-size:10px;padding:0 5px}}/* Shared project overview, isolated from the editorial article. */
+.sticky-site-nav .site-header{max-width:1088px;height:80px;padding:0 32px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.sticky-site-nav .header-brand{font-size:14px;font-weight:750;letter-spacing:-.3px}
+.sticky-site-nav .header-right{gap:25px}.sticky-site-nav .detail-nav{gap:22px}.sticky-site-nav .back-link{font-size:13px;font-weight:600}
+.sticky-site-nav .theme-switch{height:34px;min-width:88px;padding:0 13px;gap:8px;font-size:12px;font-weight:600}
+.sticky-site-nav .language-switch{height:34px;min-width:61px;padding:0 10px;font-size:11px}
+.project-top{--pt-grid:#393939;--pt-cross:#888;--pt-dash:repeating-linear-gradient(90deg,var(--pt-grid) 0 5px,transparent 5px 10px);--pt-dash-v:repeating-linear-gradient(0deg,var(--pt-grid) 0 5px,transparent 5px 10px);position:relative;width:min(1038px,calc(100vw - 50px));max-width:none;margin:-35px 0 0;left:50%;transform:translateX(-50%);background:var(--pt-dash-v) left top/1px 100% no-repeat,var(--pt-dash-v) right top/1px 100% no-repeat;color:var(--text)}
+html[data-theme="light"] .project-top{--pt-grid:#d9d9d9;--pt-cross:#737373}
+.project-top .project-heading,.project-top .hero-media{max-width:none;margin:0}
+.project-top .pt-hero,.project-top .pt-stats,.project-top .pt-demo,.project-top .pt-facts,.project-top .hero-media{position:relative}
+.project-top .pt-hero::before,.project-top .pt-stats::before,.project-top .pt-demo::before,.project-top .pt-facts::before,.project-top .hero-media::before,.project-top::after{content:"";position:absolute;top:0;left:50%;width:100vw;height:1px;transform:translateX(-50%);background:var(--pt-dash);pointer-events:none;z-index:1}
+.project-top::after{top:auto;bottom:0}
+.project-top .pt-hero{min-height:300px;display:flex;align-items:center;isolation:isolate}
+.project-top .pt-copy{position:relative;z-index:2;width:68%;padding:44px 38px}
+.project-top .pt-hero h1{font-size:clamp(38px,4.4vw,56px);font-weight:680;letter-spacing:-.055em;line-height:1.1;margin:0;word-break:normal}
+.project-top .pt-hero .subtitle{font-size:15px;line-height:1.6;max-width:none;margin:14px 0 0;color:var(--muted);font-weight:400;letter-spacing:-.012em;text-wrap:pretty}
+.project-top .pt-art{position:absolute;right:clamp(24px,5%,56px);top:50%;transform:translateY(-50%);width:clamp(175px,23%,245px);height:auto;pointer-events:none;overflow:visible;color:var(--muted)}
+.project-top .pt-art .sheet{fill:var(--bg);stroke:currentColor;stroke-width:1}.project-top .pt-art .ink{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.5}.project-top .pt-art .paper{fill:var(--surface)}
+.project-top .pt-art .pt-layer{animation:pt-build 4s ease-in-out infinite;animation-delay:var(--delay,0s);transform-box:fill-box;transform-origin:center}
+@keyframes pt-build{0%,5%{opacity:.15;transform:translateY(9px)}20%,88%{opacity:1;transform:translateY(0)}100%{opacity:.15;transform:translateY(9px)}}
+.project-top .pt-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));min-height:154px}
+.project-top .pt-stat{position:relative;min-width:0;padding:25px 24px 24px;min-height:154px}
+.project-top .pt-stat+.pt-stat,.project-top .pt-fact+.pt-fact{background:var(--pt-dash-v) left top/1px 100% no-repeat}
+.project-top .pt-stat::before,.project-top .pt-stat:last-child::after,.project-top .pt-fact::before,.project-top .pt-fact:last-child::after,.project-top .pt-demo::after{content:"";position:absolute;width:12px;height:12px;top:0;left:0;transform:translate(-50%,-50%);background:linear-gradient(var(--pt-cross),var(--pt-cross)) center/100% 2px no-repeat,linear-gradient(var(--pt-cross),var(--pt-cross)) center/2px 100% no-repeat;z-index:3;pointer-events:none}
+.project-top .pt-stat:last-child::after,.project-top .pt-fact:last-child::after{left:auto;right:0;transform:translate(50%,-50%)}
+.project-top .pt-demo::after{top:auto;bottom:0;transform:translate(-50%,50%)}
+.project-top .pt-stat-top{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:22px;color:var(--muted);font-size:12px;line-height:1.4}
+.project-top .pt-stat-top svg{width:22px;height:22px;flex:0 0 22px;color:var(--muted);stroke-width:1.5;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.project-top .pt-value{font-size:30px;font-weight:450;letter-spacing:-.05em;line-height:1.2;margin:5px 0 6px;font-variant-numeric:tabular-nums}
+.project-top .pt-stat p{font-size:12px;line-height:1.5;color:var(--muted);margin:0;max-width:210px}
+.project-top .pt-demo{min-height:88px;padding:22px 38px;display:flex;align-items:center;justify-content:space-between;gap:16px;color:var(--text);text-decoration:none;font-size:16px;font-weight:500;line-height:1.5;letter-spacing:-.015em}
+.project-top .pt-demo:hover{background:color-mix(in srgb,var(--text) 3%,transparent)}.project-top .pt-cta{white-space:nowrap;flex-shrink:0}.project-top .pt-demo:focus-visible{outline-offset:-4px}
+.project-top .hero-media{padding:24px 38px;margin:0}
+.project-top .hero-media .pt-screen{position:relative;aspect-ratio:32/15;overflow:hidden;border:1px solid var(--pt-grid);border-radius:7px;background:#f4f4f4}
+.project-top .pt-screen>img{display:block;width:100%;height:100%;object-fit:contain}
+.project-top .pt-screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.project-top .pt-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:0}
+.project-top .pt-fact{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px;padding:20px 24px 21px;min-height:86px}
+.project-top .pt-fact:first-child{padding-left:38px}.project-top .pt-fact dt{font-size:12px;line-height:1.4;font-weight:500;color:var(--muted);margin:0}.project-top .pt-fact dd{font-size:14px;font-weight:570;line-height:1.5;overflow-wrap:anywhere;margin:0}
+@media(max-width:1000px){.project-top .pt-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.project-top .pt-stat:nth-child(3){background:var(--pt-dash) left top/100% 1px no-repeat}.project-top .pt-stat:nth-child(4){background:var(--pt-dash-v) left top/1px 100% no-repeat,var(--pt-dash) left top/100% 1px no-repeat}.project-top .pt-stat:nth-child(n+3)::before,.project-top .pt-stat:last-child::after{display:none}}
+@media(max-width:760px){.project-top{margin-top:-28px}.project-top .pt-hero{min-height:250px}.project-top .pt-copy{width:100%;padding:36px 24px}.project-top .pt-art{display:none}.project-top .pt-demo{min-height:76px;padding:18px 24px;gap:10px}.project-top .hero-media{padding:18px 0}.project-top .pt-fact,.project-top .pt-fact:first-child{padding:17px 16px;min-height:80px}}
+@media(max-width:640px){.sticky-site-nav .site-header{height:68px;padding:0 19px;gap:10px}.sticky-site-nav .header-right{gap:9px}.sticky-site-nav .detail-nav{gap:11px}.sticky-site-nav .back-link{font-size:12px}.sticky-site-nav .theme-switch{min-width:74px;padding:0 9px}.sticky-site-nav .language-switch{min-width:54px;padding:0 7px}}
+@media(max-width:560px){.project-top .pt-facts{grid-template-columns:1fr}.project-top .pt-fact,.project-top .pt-fact:first-child{display:grid;grid-template-columns:80px minmax(0,1fr);align-items:baseline;gap:12px;min-height:0;padding:14px 16px}.project-top .pt-fact+.pt-fact{background:var(--pt-dash) left top/100% 1px no-repeat}.project-top .pt-fact:nth-child(n+2)::before,.project-top .pt-fact:last-child::after{display:none}}
+@media(max-width:480px){.project-top{width:calc(100vw - 34px)}.project-top .pt-hero{min-height:220px}.project-top .pt-copy{padding:30px 16px}.project-top .pt-hero h1{font-size:38px}.project-top .pt-hero .subtitle{font-size:14px;margin-top:14px}.project-top .pt-stat{min-height:129px;padding:15px 12px}.project-top .pt-stat-top{font-size:11px;gap:3px}.project-top .pt-value{font-size:27px}.project-top .pt-stat p{font-size:11px}.project-top .pt-demo{min-height:116px;padding:16px;flex-wrap:wrap;gap:12px}.project-top .pt-cta{margin-left:auto}}
+@media(max-width:380px){.project-top .pt-stats{grid-template-columns:1fr}.project-top .pt-stat+.pt-stat{background:var(--pt-dash) left top/100% 1px no-repeat}.project-top .pt-stat:nth-child(n+2)::before{display:none}}
+@media(prefers-reduced-motion:reduce){.project-top .pt-art .pt-layer{animation:none}.project-top .pt-screen iframe{display:none}}
 
-    .field-limit{margin:24px 0 0;padding:2px 0 2px 20px;border-left:2px solid var(--line)}
-    .field-limit .body-copy{font-size:15px;color:var(--soft)}
-    .subsection-title{margin:34px 0 16px;font-size:23px;line-height:1.5;font-weight:650;letter-spacing:-.035em;word-break:keep-all}
-    @media(max-width:640px){.field-limit .body-copy{font-size:14px}.field-limit{padding-left:15px}.subsection-title{font-size:21px}}
-    .field-limit--interview-note{margin:24px 0 0;padding:2px 0 2px 20px;border-left:2px solid var(--line)}
-    .field-limit--interview-note .body-copy{font-size:16px;line-height:1.8;color:var(--soft)}
-    .field-limit--interview-note .body-copy + .body-copy{margin-top:12px}
+/* Match reference navigation controls; keep the existing language event handler. */
+.sticky-site-nav .theme-switch{border-radius:100px;background:var(--control);border:1px solid var(--line)}
+.sticky-site-nav button#language-switch{display:inline-flex;gap:0;min-width:0;width:max-content;height:30px;padding:2px;border:1px solid var(--line);border-radius:7px;background:transparent;white-space:nowrap}
+.sticky-site-nav #language-switch .language-divider{display:none}.sticky-site-nav #language-switch .language-ko,.sticky-site-nav #language-switch .language-en{display:flex;align-items:center;justify-content:center;line-height:24px;padding:0 8px;border-radius:4px;font-size:11px;font-weight:500;color:var(--muted)}
+html[lang="en"] .sticky-site-nav #language-switch .language-en,html[lang="ko"] .sticky-site-nav #language-switch .language-ko{color:var(--text);background:var(--line);font-weight:650}
+@media(max-width:460px){.sticky-site-nav #language-switch .language-ko,.sticky-site-nav #language-switch .language-en{font-size:10px;padding:0 5px}}
+.project-top .hero-media{padding-bottom:25px}@media(max-width:760px){.project-top .hero-media{padding-bottom:19px}}
 
-    /* Textured service surfaces; a shared timeline carries activity between them. */
-    .service-network{--network-ink:#d0d5df;margin:30px 0 24px}
-    :root[data-theme="light"] .service-network{--network-ink:#262b33}
-    .service-network__heading{margin:0 0 10px;font-size:13px;line-height:1.5;font-weight:600;letter-spacing:-.02em}
-    .network-stage{position:relative;aspect-ratio:1169/500;isolation:isolate}
-    .network-art{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-    .network-art--mobile{display:none}
-    .network-line{fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.6}
-    .network-line{vector-effect:non-scaling-stroke}
-    .network-arrow{stroke:none}
-    .network-label{fill:var(--text);font-size:20px;font-weight:500;text-anchor:middle;letter-spacing:-.02em}
-    .network-energy{fill:none;stroke-width:3.2;stroke-linecap:round;opacity:0;pointer-events:none}
-    .network-signal{opacity:0;pointer-events:none}
-    .network-signal__halo{opacity:.18}
-    .network-signal__core{fill:#fff;opacity:.9}
-    .network-node{--node-color:#ff8900;position:absolute;left:15.0556%;top:60%;width:20.5304%;aspect-ratio:1;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;border-radius:50%;background:transparent!important;color:#fff;text-align:center;text-decoration:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;touch-action:manipulation;outline:none;box-shadow:0 21px 36px -22px rgba(244,133,17,.36)}
-    .network-node--agent{--node-color:#a9adaa;left:49.9572%;box-shadow:0 21px 36px -22px rgba(137,143,146,.31)}
-    .network-node--booking{--node-color:#0678ff;left:82.8058%;box-shadow:0 21px 36px -22px rgba(20,123,255,.34)}
-    .network-node::after{content:"";position:absolute;inset:1.7%;border:1.5px solid var(--node-color);border-radius:50%;opacity:var(--node-pulse,0);transform:scale(calc(1 + var(--node-pulse,0)*.11));box-shadow:0 0 24px -8px var(--node-color);pointer-events:none}
-    .network-node::before{content:"";position:absolute;inset:1.5%;border:1.5px solid rgba(255,255,255,.8);border-radius:50%;opacity:0;pointer-events:none;transition:opacity .2s ease}
-    .network-node:hover::before{opacity:.7}
-    .network-node:focus-visible{outline:2px solid var(--node-color);outline-offset:5px}
-    .network-node:active{background:transparent!important;opacity:.96}
-    .network-surface{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;border-radius:50%}
-    .network-node__copy{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12%;pointer-events:none}
-    .network-node__title{margin:0;color:#fff;font-size:clamp(19px,1.9vw,26px);font-weight:700;line-height:1.25;letter-spacing:-.04em;white-space:nowrap;text-shadow:0 1px 5px rgba(54,44,25,.12)}
-    .network-node__name{color:rgba(255,255,255,.94);font-size:clamp(11px,1.05vw,14px);font-weight:500;line-height:1.5;letter-spacing:-.015em;white-space:nowrap}
-    .network-node--agent .network-node__title{font-size:clamp(19px,1.7vw,23px);font-weight:650;letter-spacing:-.025em}
-    .network-node--agent .network-node__name{font-size:clamp(10px,1vw,13px);font-weight:450;line-height:1.55}
-    .service-network + .feature-story{border-top:0;margin-top:38px;align-items:start}
-    @media(max-width:900px) and (min-width:641px){.network-node__copy{gap:5px}.network-node__title{font-size:20px}.network-node__name{font-size:11px}.network-node--agent .network-node__title{font-size:19px}.network-node--agent .network-node__name{font-size:10px}}
-    @media(max-width:640px){
-      .service-network{margin-top:26px}
-      .service-network__heading{font-size:12px;margin-bottom:16px}
-      .network-stage{aspect-ratio:360/385}
-      .network-art--desktop{display:none}
-      .network-art--mobile{display:block}
-      .network-label{font-size:12px;font-weight:500}
-      .network-line{stroke-width:1.45}
-      .network-energy{stroke-width:2.1}
-      .network-node{left:18.8889%;top:63.6364%;width:31.1111%;box-shadow:0 17px 27px -18px rgba(244,133,17,.4)}
-      .network-node--agent{left:50%;top:18.1818%;width:35.5556%;box-shadow:0 17px 27px -18px rgba(137,143,146,.34)}
-      .network-node--booking{left:81.1111%;box-shadow:0 17px 27px -18px rgba(20,123,255,.39)}
-      .network-node__copy{gap:6px}
-      .network-node__title{font-size:clamp(19px,5vw,25px)}
-      .network-node__name{font-size:clamp(11px,2.9vw,14px)}
-      .network-node--agent .network-node__title{font-size:clamp(19px,4.9vw,24px)}
-      .network-node--agent .network-node__name{font-size:clamp(10px,2.75vw,13px);line-height:1.5}
-    }
-    @media(prefers-reduced-motion:reduce){.network-energy,.network-signal,.network-node::after{opacity:0!important}.network-node::before{transition:none}}
+html[lang="ko"] .project-top .pt-stat p{word-break:keep-all}
 
-    .map-observations{margin:20px 0 0;padding-left:20px;border-left:2px solid var(--line)}
-    .map-observations .body-copy{font-size:15px}
-    .interview-findings{margin:23px 0 26px;padding-left:24px}
-    .interview-findings li{padding-left:5px;margin:0 0 20px;line-height:1.75}
-    .interview-findings li:last-child{margin-bottom:0}
-    .interview-findings li::marker{color:var(--muted);font-size:15px;font-variant-numeric:tabular-nums}
-    .interview-findings strong{font-size:18px;font-weight:650;letter-spacing:-.025em}
-    .interview-findings p{margin:6px 0 0;color:var(--soft);font-size:15px;line-height:1.8;word-break:keep-all}
-    @media(max-width:640px){.map-observations{padding-left:15px}.map-observations .body-copy,.interview-findings p{font-size:14px}.interview-findings strong{font-size:17px}.interview-findings{padding-left:22px}.interview-findings li{padding-left:3px;margin-bottom:18px}}
-    .mobile-demo.region-list-demo img{aspect-ratio:390/782}
-  </style>
-  <link rel="stylesheet" href="/portfolio-fonts.css">
-  <script src="/portfolio-activity.js" defer></script>
-  <link rel="canonical" href="https://leopark-portfolio.vercel.app/eng/kokochizu">
-  <link rel="alternate" hreflang="ko" href="https://leopark-portfolio.vercel.app/kokochizu">
-  <link rel="alternate" hreflang="en" href="https://leopark-portfolio.vercel.app/eng/kokochizu">
-  <meta property="og:title" content="Kokochizu | Dongho Park">
-  <meta property="og:description" content="How I designed and built Kokochizu, a restaurant discovery map for international visitors to Korea, and Daijobu, a reservation assistance service.">
-  <meta property="og:url" content="https://leopark-portfolio.vercel.app/eng/kokochizu">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="en_US">
-</head>
-<body>
+
+body.pu-detail>main{width:calc(100% - 64px)!important;max-width:1040px!important;padding:0 1px 0!important;margin:0 auto!important}
+body.pu-detail .project-top{width:100%;left:auto;transform:none;margin:0;max-width:none;background:none}
+body.pu-detail .project-top .pt-copy{box-sizing:border-box}
+body.pu-detail .project-top .pt-hero{margin:0;padding:0}
+body.pu-detail .project-top .pt-stat,body.pu-detail .project-top .pt-fact,body.pu-detail .project-top .pt-demo{box-sizing:border-box}
+body.pu-detail .project-top .pt-art{width:clamp(175px,23%,245px)}
+body.pu-detail .project-top .pt-demo{scroll-margin-top:90px}
+@media(max-width:760px){body.pu-detail>main{width:calc(100% - 48px)!important}body.pu-detail>main>.project-sections{width:calc(100% - 40px)!important;gap:64px!important;padding-top:36px!important}body.pu-detail .project-top .hero-media{padding:18px 0 19px}.chik-preview{padding:8px;gap:10px}.chik-preview a{max-width:29%}.chik-preview img{border-radius:4px}.chik-challenges{grid-template-columns:1fr;gap:22px}.chik-part .chik-ga-item,.chik-outcome>div{grid-template-columns:1fr;gap:6px}.chik-part>h3{font-size:18px}.chik-part{margin-top:32px!important}body.pu-detail .project-section .body-copy{font-size:14px}.chik-challenges p,.chik-outcome p,.chik-part .chik-ga-description{font-size:14px}.sticky-site-nav .topbar{height:68px!important;padding:0 19px!important;gap:8px}.sticky-site-nav .header-actions{gap:9px}.sticky-site-nav .theme-switch{min-width:74px}.sticky-site-nav .header-nav .header-link{font-size:12px}body.pu-detail .feature-story{grid-template-columns:1fr;gap:20px}.feature-story .ckp-demo{width:min(286px,100%);justify-self:center}.chik-gallery{gap:12px!important}}
+@media(max-width:480px){body.pu-detail>main{width:calc(100% - 32px)!important}body.pu-detail>main>.project-sections{width:calc(100% - 32px)!important}.sticky-site-nav .topbar{padding:0 12px!important}.sticky-site-nav .header-actions{gap:5px}.sticky-site-nav .topbar .brand-name{font-size:12px}.sticky-site-nav .theme-switch{min-width:58px}.sticky-site-nav .header-nav .header-link{font-size:10px}.chik-gallery{grid-template-columns:1fr!important}.chik-gallery .ckp-demo{width:min(240px,100%);justify-self:center}.chik-preview{padding:5px;gap:5px}.chik-preview img{border-radius:3px}}html{overflow-x:clip;--paper:#090909;--ink:#f5f5f5;--copy:#bdbdbf;--accent:#78acff}
+html[data-theme=light]{--paper:#fff;--ink:#151516;--copy:#505054;--accent:#145bc5}
+body{overflow-x:clip}
+body main h1{font-size:clamp(38px,4.4vw,56px)!important;line-height:1.1!important;letter-spacing:-.055em!important}
+body main .subtitle{font-size:15px!important;line-height:1.6!important;color:var(--copy)!important}
+.scoreboard,.screens{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0}
+.scoreboard>div{padding:26px clamp(15px,2vw,25px);min-width:0}
+.scoreboard dt{display:flex;align-items:center;justify-content:space-between;font-size:12px;line-height:18px;color:var(--copy);gap:6px}
+.scoreboard svg{flex:none;width:32px;height:25px;fill:none;stroke:var(--accent);stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
+.scoreboard .soft{stroke:var(--copy)}
+.scoreboard dd{font-size:31px;line-height:1.25;font-weight:530;letter-spacing:-.048em;margin:6px 0 0;color:var(--ink)}
+.scoreboard small{display:block;margin-top:6px;color:var(--copy);font-size:12px;line-height:18px;font-weight:400;letter-spacing:0}
+.screens{gap:clamp(12px,2.5vw,34px);padding:36px clamp(16px,4vw,48px);align-items:center;box-sizing:border-box;margin:auto}
+.screens>*{display:block;min-width:0;background:none;padding:0;border:0;cursor:zoom-in}
+.screens :is(a[href^="#"],a.static-section-image){cursor:pointer}
+.screens img,.wire img{display:block;width:100%;height:auto;border-radius:5% / 2.4%}
+.reading{max-width:860px;margin:0 auto;padding:0 0 32px;color:var(--ink);text-align:left;word-break:normal}
+.reading section{margin:80px 0 0;padding:0}
+.reading :is(section,.story,figure){scroll-margin-top:105px}
+.reading h2,.reading h3,.reading h4,.reading p{margin:0;padding:0;text-wrap:pretty}
+.reading section>h2{font-size:clamp(25px,2.4vw,32px);font-weight:670;line-height:1.24;letter-spacing:-.042em;margin:9px 0 20px;text-wrap:balance}
+.reading :is(.story,.finding) h3,.reading h4{font-size:20px;line-height:28px;font-weight:650;letter-spacing:-.028em;margin-bottom:10px}
+.reading p{font-size:15px;line-height:26.25px;letter-spacing:-.009em;font-weight:400;color:var(--copy)}
+.reading p+p{margin-top:14px}
+.reading .kicker{font-size:12px;line-height:18px;letter-spacing:.06em;font-weight:550;color:var(--accent)}
+.reading a,.reading b{color:var(--accent)}
+.reading .story,.reading .finding{margin-top:40px}
+.reading table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;margin:26px 0 0}
+.reading :is(td,th){padding:15px 12px;text-align:right;font-weight:500}
+.reading th:first-child{text-align:left}
+.reading thead th{font-size:13px;color:var(--copy);border-bottom:1px solid var(--line,#80808055)}
+.reading tbody tr:last-child{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.reading tbody td:last-child{color:var(--accent);font-weight:650}
+@media(max-width:1000px){
+.scoreboard{grid-template-columns:repeat(2,minmax(0,1fr))}
+.reading{padding-inline:clamp(12px,3vw,28px)}
+}
+@media(max-width:700px){
+.screens{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:22px 12px}
+.scoreboard>div{padding:18px 12px}
+.scoreboard dt{font-size:11px;min-height:23px}
+.scoreboard svg{width:24px;height:21px}
+.scoreboard dd{font-size:26px}
+.scoreboard small{font-size:11px;line-height:16px}
+.reading section{margin-top:56px}
+.reading .finding,.play{grid-template-columns:1fr;gap:14px}
+.play figure{max-width:245px;margin:auto}
+.play{gap:30px}
+.reading .story,.reading .finding{margin-top:28px}
+.reading :is(td,th),.reading thead th{padding:12px 4px;font-size:12px}
+.duo{grid-template-columns:minmax(0,265px);justify-content:center}
+body main .subtitle{font-size:14px!important}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+body main .tn-demo span:last-child,body main .pt-demo :is(button,.pt-cta){white-space:nowrap;color:var(--accent)!important}
+body main .screens a img{aspect-ratio:428/926}
+body main .screens :is(a[href^="#"],a.static-section-image) img{aspect-ratio:374/808}
+body main .wire img{aspect-ratio:1242/806}
+@media(max-width:700px){
+body main :is(.pt-demo,.tn-demo){display:flex!important;flex-flow:row nowrap!important;align-items:center;justify-content:space-between;min-height:78px!important;padding:16px 14px!important;gap:12px;font-size:13px!important;line-height:1.5}
+body main :is(.pt-demo,.tn-demo) :is(span,button){font-size:13px!important}
+body main .scoreboard dt{font-size:12px}
+body main .scoreboard small{font-size:12px}
+body main .scoreboard svg{width:22px}
+}
+@media(max-width:400px){.reading :is(td,th),.reading thead th{font-size:11px;padding:10px 2px}}
+@media(max-width:360px){body main .scoreboard dt{align-items:start;min-height:36px}}
+html[data-theme=light] .screens{background:#eff2f6;padding:32px 38px;gap:26px}
+html[data-theme=light] .screens:has(.ob-slice){background:#edf1f7}
+html[data-theme=light] .screens:has(:is(a[href^="#"],a.static-section-image)){background:#f4f2ed}
+html[data-theme=light] .scoreboard dt{color:#555962}
+html[data-theme=light] .scoreboard small{color:#555962}
+.scoreboard small b{color:var(--ink);font-weight:580}
+.scoreboard dt img{height:24px;width:24px;object-fit:contain}
+.scoreboard dt svg{height:22px;width:29px}
+.scoreboard dt{min-height:24px}
+.scoreboard>div{padding-block:26px 28px}
+html[data-theme=light] .reading .kicker{color:#2159b0}
+html[data-theme=light] .reading p:not(.kicker){color:#42454c}
+html[data-theme=light] .reading .flow{background:#f2f4f8;padding:22px 18px}
+html[data-theme=light] .reading .flow h4{color:#242831}
+@media(max-width:700px){
+html[data-theme=light] .screens{padding:18px 14px;gap:16px}
+html[data-theme=light] .reading .flow{padding:14px 8px}
+.scoreboard dt img{width:21px;height:21px}
+.scoreboard>div{padding-block:16px}
+}
+@media(max-width:700px){
+.scoreboard>div{display:grid;grid-template-rows:subgrid;grid-row:span 2}
+.scoreboard dt{align-self:start}
+.scoreboard dd{align-self:start}
+body main .subtitle{text-wrap:balance}
+}
+main .reading .ks-impact{padding-top:42px;padding-bottom:48px;border:0!important}
+.ks-impact::before,.ks-impact::after{display:none!important}
+.ks-impact .ks-impact-content{display:block;min-width:0}
+.ks-impact .ks-impact-intro{margin:0;max-width:780px}
+.ks-impact .ks-impact-list{display:grid;grid-template-columns:minmax(0,1fr);gap:34px;margin-top:34px}
+.ks-impact .ks-impact-row{display:grid;grid-template-columns:minmax(145px,190px) minmax(0,1fr);gap:36px;align-items:start;min-width:0}
+.ks-impact .ks-impact-stat{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ks-impact .ks-impact-stat strong{font-size:38px;line-height:1.1;font-weight:650;letter-spacing:-.045em;font-variant-numeric:tabular-nums;color:var(--text)}
+.ks-impact .ks-impact-stat>span{font-size:13px;line-height:1.5;font-weight:500;color:var(--muted)}
+.ks-impact .ks-impact-detail{min-width:0;padding-top:2px}
+.ks-impact .ks-impact-detail h3{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:650;letter-spacing:-.025em;line-height:1.4;margin:0 0 8px;color:var(--text)}
+.ks-impact .ks-impact-detail .body-copy{margin:0;font-size:15px;line-height:1.75;max-width:680px}
+.ks-impact .ks-impact-flag{display:block;width:21px;height:14px;flex:none;border-radius:2px;overflow:hidden}
+@media(max-width:620px){main .reading .ks-impact{padding-top:30px;padding-bottom:32px}.ks-impact .ks-impact-list{gap:28px;margin-top:28px}.ks-impact .ks-impact-row{grid-template-columns:minmax(0,1fr);gap:12px}.ks-impact .ks-impact-stat strong{font-size:34px}.ks-impact .ks-impact-detail{padding-top:0}.ks-impact .ks-impact-detail .body-copy{font-size:14px}}
+main .reading .article-section[aria-labelledby="challenge"] .scout-challenge-editorial{margin-top:20px}main .reading .scout-challenge-list{list-style:none;margin:0;padding:0;display:grid;gap:19px;max-width:780px}main .reading .scout-challenge-list li{position:relative;padding:0 0 0 18px;margin:0;min-width:0;border:0;background:none}main .reading .scout-challenge-list li::before{content:"";position:absolute;left:0;top:10px;width:5px;height:5px;border-radius:50%;background:var(--text)}main .reading .scout-challenge-list strong{display:block;font-size:16px;line-height:1.5;font-weight:600;letter-spacing:-.02em;color:var(--text);margin:0 0 3px}main .reading .scout-challenge-list p{font-size:15px;line-height:1.75;font-weight:400;letter-spacing:-.012em;color:var(--editorial-body);margin:0;overflow-wrap:break-word} @media(max-width:600px){main .reading .scout-challenge-list{gap:18px}main .reading .scout-challenge-list li{padding-left:15px}main .reading .scout-challenge-list p{font-size:15px;line-height:1.7}}
+/* Outcome metric rows: top-align primary text; share supporting text baseline. */
+@media(min-width:621px){
+main .ks-impact .ks-impact-list{gap:28px;margin-top:34px}
+main .ks-impact .ks-impact-row{grid-template-columns:minmax(145px,190px) minmax(0,1fr);grid-template-rows:auto auto;column-gap:36px;row-gap:0;align-items:stretch}
+main .ks-impact .ks-impact-stat,main .ks-impact .ks-impact-detail{display:grid;grid-template-rows:subgrid;grid-row:span 2;align-items:start;row-gap:0;padding:0}
+main .ks-impact .ks-impact-stat strong{align-self:start;line-height:1.1}
+main .ks-impact .ks-impact-detail h3{align-self:start;margin:0;padding-top:2px}
+main .ks-impact .ks-impact-stat>span,main .ks-impact .ks-impact-detail .body-copy{align-self:first baseline;margin:0}
+}
+
+main .reading{--text:var(--ink);--editorial-body:var(--copy);--muted:#999da5;box-sizing:border-box;padding:0 0 54px;margin-inline:auto;width:calc(100% - 76px);max-width:860px}
+html[data-theme=light] .reading{--ink:#1c1c1f;--editorial-body:#313131;--muted:#74777d}
+main .reading section,main .reading section.ks-impact{padding:48px 0;margin:0}
+main .reading section:first-child{padding-top:54px}
+main .reading .section-no{display:block;color:var(--muted);font-size:12px;font-weight:600;line-height:normal;letter-spacing:.015em;margin:0 0 12px;text-transform:uppercase}
+main .reading section>h2{font-size:32px;line-height:1.4;font-weight:700;letter-spacing:-.044em;margin:0 0 18px;color:var(--ink);text-wrap:pretty}
+main .reading .story{margin:32px 0 0}
+main .reading h2+.story{margin-top:0}
+main .reading .story>h3{display:flex;align-items:baseline;gap:12px;margin:0 0 10px;font-size:20px;line-height:1.4;letter-spacing:-.025em;font-weight:650}
+main .reading .story>h3>span{color:var(--muted);font-size:12px;font-weight:550;letter-spacing:.035em;flex:none}
+html body main .reading section p:not(.kicker){color:var(--editorial-body);font-size:15px;line-height:1.75;letter-spacing:-.012em}
+html body main .reading section p:is(.lead,.ks-impact-intro){font-size:16px;line-height:1.8;letter-spacing:-.017em}
+main .reading .ks-impact .ks-impact-detail h3{color:var(--ink);font-size:17px;font-weight:650;letter-spacing:-.025em;line-height:1.4;margin:0 0 8px}
+main .reading .ks-impact .ks-impact-stat strong{color:var(--ink)}
+main .reading .scout-challenge-list{margin-top:20px}
+main .reading .actions{display:grid;gap:10px;padding:0 0 0 20px;font-size:15px;line-height:1.75;letter-spacing:-.012em;margin:16px 0 0;color:var(--editorial-body)}
+main .reading .actions b{font-weight:600;color:var(--ink)}
+main .reading :is(.flow,.wire){box-sizing:border-box}
+main .reading table{font-size:14px}
+main .reading table tbody tr:last-child{background:none}
+main .reading table tbody td:last-child{color:var(--ink);font-weight:650}
+main .reading table thead th{background:color-mix(in srgb,var(--ink) 4%,transparent);border:0;font-weight:550}
+main .reading table :is(th,td){padding:12px 16px}
+main .scoreboard>div{box-sizing:border-box;padding:25px 24px 24px;min-height:154px}
+main .scoreboard dt{min-height:22px}
+main .scoreboard dd{font-size:30px;font-weight:450;line-height:36px;letter-spacing:-.05em;margin:5px 0 0}
+main .scoreboard small{line-height:18px}
+main .scoreboard small b{font-weight:600}
+main .scoreboard dt img{width:22px;height:22px}
+main .scoreboard{position:relative}
+html[data-theme=light] main .scoreboard :is(dt,small){color:#68696d}
+html body main :is(.pt-demo,.tn-demo),html body main :is(.pt-demo,.tn-demo) :is(span,button){font-size:15px;font-weight:500;line-height:1.5;color:var(--ink)!important;letter-spacing:-.02em}
+body main .screens{box-sizing:border-box}
+html[data-theme=light] main .screens{margin:24px 38px;width:calc(100% - 76px);border-radius:7px;padding:22px 36px;gap:34px}
+body main .scoreboard svg{width:26px}
+main .reading .story p a{text-underline-offset:3px}
+body main :is(.footer,nav[data-project-navigation]){display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;max-width:860px;min-height:0;margin:0 auto;padding:36px 0;font-size:13px;line-height:1.6;font-weight:600}
+body main .footer a:first-child{justify-self:start}
+body main .footer a:last-child{justify-self:end}
+@media(max-width:1000px){
+main .scoreboard>div{padding:20px 24px;min-height:136px}
+main .reading{width:calc(100% - 48px)}
+html[data-theme=light] main .screens{margin:20px 24px;width:calc(100% - 48px);gap:20px;padding:20px}
+}
+@media(max-width:760px){
+main .reading{padding:0 0 36px;width:calc(100% - 32px)}
+main .reading section,main .reading section.ks-impact,main .reading section:first-child{padding:34px 0}
+main .reading section>h2{font-size:25px;line-height:1.4}
+main .reading .story>h3{font-size:18px;gap:9px}
+main .reading .round{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
+main .reading .story{margin-top:28px}
+main .reading .chik-context-photo img{aspect-ratio:1.5}
+main .reading .duo{gap:22px}
+html body main .reading section p:is(.lead,.ks-impact-intro),html body main .reading .ks-impact p.body-copy{font-size:14px;line-height:1.82}
+main .reading table :is(td,th),main .reading table thead th{font-size:12px;padding:11px 4px}
+body main :is(.footer,nav[data-project-navigation]){padding:28px 16px;font-size:12px;gap:10px}
+}
+@media(max-width:700px){
+main .scoreboard>div{padding:15px 12px;min-height:0}
+main .scoreboard dd{font-size:25px;line-height:30px}
+main .scoreboard dt{font-size:11px;line-height:16px}
+main .scoreboard dd small{font-size:11px;line-height:16.5px}
+html[data-theme=light] main .screens{margin:16px 12px;width:calc(100% - 24px);padding:14px 12px;gap:14px}
+html body main :is(.pt-demo,.tn-demo),html body main :is(.pt-demo,.tn-demo) :is(span,button){font-size:13px;line-height:1.5}
+body main .scoreboard dt svg{width:21px}
+}
+@media(max-width:380px){main .reading table :is(td,th),main .reading table thead th{font-size:11px;padding:10px 2px}}
+html[data-theme=light] body main .reading section p:not(.kicker){color:#313131}
+main .reading .flow li h4{display:flex;align-items:center;justify-content:center;font-size:14px;line-height:1.4;min-height:28px;letter-spacing:-.015em;font-weight:550;margin:0 0 12px}
+main .scoreboard{--gridmark:#828282;--guide:#d9d9d9;--tick:linear-gradient(var(--gridmark),var(--gridmark)) center/100% 2px no-repeat,linear-gradient(var(--gridmark),var(--gridmark)) center/2px 100% no-repeat;--h-guide:repeating-linear-gradient(90deg,var(--guide) 0 5px,transparent 5px 10px);--v-guide:repeating-linear-gradient(var(--guide) 0 5px,transparent 5px 10px)}
+html:not([data-theme=light]) main .scoreboard{--guide:#393939}
+body main .scoreboard>div{position:relative}
+body main .scoreboard>div+div{background:var(--v-guide) left top/1px 100% no-repeat}
+body main .scoreboard>div:before,body main .scoreboard>div:last-child:after{content:"";position:absolute;top:0;left:0;transform:translate(-50%,-50%);background:var(--tick);width:12px;height:12px;pointer-events:none;z-index:4}
+body main .scoreboard>div:last-child:after{left:100%}
+body main .scoreboard::before,body main .scoreboard::after{content:"";position:absolute;left:50%;width:100vw;transform:translateX(-50%);height:1px;top:0;background:var(--h-guide);pointer-events:none}
+body main .scoreboard::after{top:100%}
+body main .project-top .pt-demo:before{display:none}
+body main .tn-demo{position:relative}
+body main .tn-demo span:last-child{color:var(--ink)!important}
+body main .screens{min-height:auto}
+html[data-theme=light] body main .screens{padding:19px 39px}
+body main .reading+nav[data-project-navigation]{margin:0 auto!important}
+@media(max-width:1000px){
+body main .scoreboard>div:nth-child(3){background:none}
+body main .scoreboard>div:nth-child(2):after{content:"";position:absolute;left:100%;top:0;width:12px;height:12px;transform:translate(-50%,-50%);background:var(--tick)}
+body main .scoreboard{background:var(--h-guide) center center/100% 1px no-repeat}
+html[data-theme=light] body main .screens{padding:18px 22px}
+}
+@media(max-width:700px){
+body main .scoreboard>div{padding:15px 12px;display:grid;grid-template-rows:subgrid;grid-row:span 2;min-height:0}
+body main .scoreboard{grid-template-rows:repeat(2,auto 1fr)}
+body main .scoreboard dt{align-self:center;min-height:32px}
+body main .scoreboard dd{align-self:start}
+body main .scoreboard dd small{font-size:11px}
+html[data-theme=light] body main .screens{padding:14px 12px}
+main .reading .flow li h4{font-size:12px;min-height:32px;margin-bottom:6px}
+main .reading .wire-set{grid-template-columns:repeat(3,75%);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px;scroll-padding:14px;scrollbar-width:thin}
+main .reading .wire-set button{scroll-snap-align:start}
+main .reading .ks-impact .ks-impact-stat strong{font-size:34px}
+main .reading .round h4{font-size:13px}
+}
+body main .project-top>.screens:before{display:none}
+body main .project-top>.pt-demo:before,body main .tonament-hero>.tn-demo:before{content:"";display:block;position:absolute;top:100%;left:50%;width:100vw;transform:translateX(-50%);height:1px;pointer-events:none;background:var(--pt-dash,var(--dash,repeating-linear-gradient(90deg,#d9d9d9 0 5px,transparent 5px 10px)))}
+body main .tonament-hero>.tn-demo{border-bottom:0}
+body main .tonament-hero>.tn-demo:after{content:"";position:absolute;width:12px;height:12px;bottom:0;left:0;transform:translate(-50%,50%);background:linear-gradient(#808080,#808080) center/100% 2px no-repeat,linear-gradient(#808080,#808080) center/2px 100% no-repeat;pointer-events:none}
+html[data-theme=light] body main :is(.pt-demo,.tn-demo) :is(.pt-cta,button,span:last-child){color:#1c1c1f!important}
+body main .reading+nav[data-project-navigation]>.project-list-link{grid-column:3;grid-row:1;justify-self:end}
+body main .reading+nav[data-project-navigation]>.portfolio-copyright{position:static;grid-column:2;grid-row:1;justify-self:center;transform:none;margin:0;width:auto}
+@media(max-width:560px){
+body main .reading+nav[data-project-navigation]{display:grid!important;grid-template-columns:1fr 1fr;gap:12px}
+body main .reading+nav[data-project-navigation]>.project-list-link{grid-column:2}
+body main .reading+nav[data-project-navigation]>.portfolio-copyright{grid-column:1/-1;grid-row:2}
+}
+.case-study .article-section.ig-flow-section{display:block;margin-top:40px}
+.case-study .ig-flow-section>h2{margin:0 0 16px}
+.ig-routing{--canvas:#fafafa;--node:#fff;--sub:#f3f3f4;--edge:#dcdde0;--wire:#bfc1c6;--ink:#252529;--mut:#73747b;--dot:#ececee;--blue:#6175c8;--blue-bg:#eef0fa;--amber:#ad782f;--amber-bg:#f7f0e4;--purple:#8560b9;--purple-bg:#f1ebf9;color:var(--ink);font-family:Inter,Pretendard,sans-serif;border:1px solid var(--edge);border-radius:14px;overflow:hidden;background:var(--canvas);text-align:left}
+html:not([data-theme="light"]) .ig-routing{--canvas:#141416;--node:#1c1c1f;--sub:#252528;--edge:#37373b;--wire:#57585d;--ink:#efeff1;--mut:#a7a7ae;--dot:#29292d;--blue:#9ba9fa;--blue-bg:#292d48;--amber:#e1ad6c;--amber-bg:#3a3024;--purple:#c1a1ef;--purple-bg:#332742}
+.ig-routing .ig-bar{display:flex;align-items:center;gap:10px;padding:15px 20px;background:var(--node);border-bottom:1px solid var(--edge);font-size:14px;font-weight:650;letter-spacing:-.025em}
+.ig-bar>svg{width:18px;height:18px;color:var(--mut);flex-shrink:0}
+.ig-bar .ig-chevron{width:12px;height:12px;opacity:.75}
+.ig-routing .ig-canvas{position:relative;isolation:isolate;padding:25px 26px 29px;background-image:radial-gradient(var(--dot) .7px,transparent .9px);background-size:8px 8px}
+.ig-routing .ig-wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;overflow:visible}
+.ig-routing .ig-wires path{fill:none;stroke:var(--wire);stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+.ig-routing .ig-node{position:relative;min-width:0;background:var(--node);border:1px solid var(--edge);border-radius:12px;padding:10px;box-shadow:0 2px 4px #00000006}
+.ig-routing .ig-trigger{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 13px;margin-left:8px;font-size:13px;font-weight:550}
+.ig-routing .ig-top{display:flex;align-items:center;gap:12px}
+.ig-routing .ig-top .ig-source{font-size:11px;color:var(--mut);line-height:1.4}
+.ig-routing .ig-generation,.ig-routing .ig-condition{width:min(100% - 62px,365px);margin-left:48px;margin-top:23px}
+.ig-routing .ig-title{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:550;line-height:1.4}
+.ig-routing .ig-icon{width:25px;height:25px;border-radius:50%;display:inline-flex;justify-content:center;align-items:center;flex:0 0 25px;color:var(--purple);background:var(--purple-bg)}
+.ig-routing .ig-icon svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ig-routing .ig-icon.blue{color:var(--blue);background:var(--blue-bg)}
+.ig-routing .ig-icon.amber{color:var(--amber);background:var(--amber-bg)}
+.ig-routing .ig-icon.brand{background:#fff;border:1px solid #e7e7ea}
+.ig-routing .ig-icon img{width:17px;height:17px;object-fit:contain;display:block;border:0;box-shadow:none;border-radius:3px}
+.ig-routing .ig-value{font-size:12.5px;line-height:1.5;letter-spacing:-.015em;background:var(--sub);margin-top:7px;padding:7px 9px;border-radius:6px;overflow-wrap:anywhere}
+.ig-routing .ig-step{position:absolute;left:-45px;top:15px;display:flex;align-items:center;gap:4px;background:var(--node);border:1px solid var(--edge);border-radius:6px;padding:3px 5px;color:var(--mut);font-size:11px;line-height:16px}
+.ig-routing .ig-step svg{width:10px;height:14px;fill:currentColor}
+.ig-routing .ig-branches{margin-top:25px;margin-left:74px;display:grid;gap:22px}
+.ig-routing .ig-branch{display:grid;grid-template-columns:65px minmax(0,1fr) 22px minmax(0,1fr);gap:9px;align-items:center}
+.ig-routing .ig-branch-label{position:relative;justify-self:start;font-size:11px;font-weight:500;color:var(--mut);background:var(--sub);border-radius:5px;padding:4px 7px;white-space:nowrap;z-index:1}
+.ig-routing .ig-branch .ig-publish{grid-column:4}
+.ig-routing .ig-branch .ig-action{grid-column:2}
+.ig-routing .ig-branch .ig-node{min-height:78px}
+.ig-routing .ig-hold .ig-value{color:var(--mut)}
+.ig-routing .ig-hold .ig-icon{opacity:.75}
+.ig-routing [lang]{display:inline}
+html[lang="en"] .ig-routing [lang="ko"],html:not([lang="en"]) .ig-routing [lang="en"]{display:none}
+@media(max-width:650px){
+ .ig-routing .ig-canvas{padding:19px 14px 22px}
+ .ig-routing .ig-bar{padding:13px 14px;font-size:13px}
+ .ig-routing .ig-top{align-items:flex-start;flex-direction:column;gap:6px}
+ .ig-routing .ig-top .ig-source{margin-left:62px;max-width:calc(100% - 62px)}
+ .ig-routing .ig-generation,.ig-routing .ig-condition{margin-left:34px;width:calc(100% - 34px);margin-top:20px}
+ .ig-routing .ig-step{left:-32px;padding:2px 4px;gap:2px}
+ .ig-routing .ig-branches{margin-left:44px;gap:17px;margin-top:20px}
+ .ig-routing .ig-branch{grid-template-columns:57px minmax(0,1fr);gap:10px;align-items:center}
+ .ig-routing .ig-branch .ig-publish{grid-column:2;margin-top:8px}
+ .ig-routing .ig-branch .ig-node{min-height:0}
+ .ig-routing .ig-branch-label{font-size:10px;padding:4px 5px}
+ .ig-routing .ig-title{font-size:12px}
+ .ig-routing .ig-value{font-size:12px;padding:6px 7px}
+ .ig-routing .ig-trigger{font-size:12px}
+}
+
+.ig-routing{font-family:inherit;--canvas:#fafafa;--edge:#e2e2e3;--wire:#c9c9cc;--dot:#e9e9eb;--sub:#f5f5f5;border-radius:15px}
+.ig-routing .ig-bar{padding:17px 22px;font-size:15px;font-weight:600}
+.ig-routing .ig-canvas{padding:44px 32px 42px;background-size:9px 9px}
+.ig-routing .ig-node{border-radius:11px;padding:10px;box-shadow:0 1px 2px #00000005}
+.ig-routing .ig-trigger{padding:8px 14px;border-radius:999px;margin-left:0;font-size:14px}
+.ig-routing .ig-top{margin-left:40px}
+.ig-routing .ig-source,.ig-routing .ig-step{display:none}
+.ig-routing .ig-generation,.ig-routing .ig-condition{width:min(calc(100% - 92px),390px);margin-left:92px;margin-top:28px}
+.ig-routing .ig-title{font-size:14px;gap:9px}
+.ig-routing .ig-icon{width:26px;height:26px;flex:0 0 26px}
+.ig-routing .ig-icon.brand{background:transparent;border:0}
+.ig-routing .ig-icon img{width:20px!important;height:20px!important;max-width:none!important;max-height:none!important;object-fit:contain;display:block;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+.ig-routing .ig-icon.brand svg{width:20px;height:20px;stroke:none;display:block;flex-shrink:0}
+.ig-routing .ig-value{font-size:13.5px;line-height:1.45;padding:8px 10px;overflow-wrap:break-word}
+.ig-routing .ig-branches{margin-top:28px;margin-left:118px;gap:26px}
+.ig-routing .ig-branch{grid-template-columns:65px minmax(0,1fr) 22px minmax(0,1fr);gap:10px}
+.ig-routing .ig-branch-label{font-size:12px;background:var(--canvas);padding:3px 6px}
+.ig-routing .ig-branch .ig-node{min-height:86px}
+@media(max-width:700px){
+.ig-routing .ig-canvas{padding:28px 14px}
+.ig-routing .ig-bar{padding:14px;font-size:14px}
+.ig-routing .ig-top{margin-left:0}
+.ig-routing .ig-generation,.ig-routing .ig-condition{margin-left:34px;width:calc(100% - 34px);margin-top:24px}
+.ig-routing .ig-branches{margin-left:45px;gap:22px;margin-top:25px}
+.ig-routing .ig-branch{grid-template-columns:49px minmax(0,1fr);gap:8px;align-items:center}
+.ig-routing .ig-branch .ig-publish{grid-column:2;margin-top:15px}
+.ig-routing .ig-branch .ig-node{min-height:0}
+.ig-routing .ig-branch-label{font-size:10px;padding:3px 4px}
+.ig-routing .ig-title{font-size:13px}
+.ig-routing .ig-value{font-size:12px;padding:7px 8px}
+.ig-routing .ig-trigger{font-size:13px}
+.ig-routing .ig-node{padding:8px}
+}
+.koko-art{--ka-base:#292929;--ka-top:#262626;--ka-shell:#1a1a1a;--ka-face:#191919;--ka-side:#393939;--ka-side2:#2b2b2b;--ka-edge:#727272;--ka-ink:#f0f0f0;--ka-muted:#737373;--ka-soft:#343434}html[data-theme="light"] .koko-art{--ka-base:#e7e7e7;--ka-top:#fafafa;--ka-shell:#f0f0f0;--ka-face:#fff;--ka-side:#d4d4d4;--ka-side2:#e5e5e5;--ka-edge:#a4a4a4;--ka-ink:#353535;--ka-muted:#a2a2a2;--ka-soft:#f4f4f4}.koko-art .koko-art-layer{animation:koko-build 440ms cubic-bezier(.2,.75,.25,1) both;animation-delay:var(--koko-delay,0ms)}@media(prefers-reduced-motion:reduce){.koko-art .koko-art-layer{animation:none!important;opacity:1;transform:none}}body.pu-detail main{box-sizing:border-box}
+body main .pt-demo a{font-size:inherit;color:inherit;text-decoration:none;font-weight:600;white-space:nowrap}
+body main .pt-demo a:hover{text-decoration:underline;text-underline-offset:4px}
+.destinations{display:flex;gap:22px;align-items:center}
+body main .scoreboard>div:first-child dt svg{stroke:#2672c2}
+body main .scoreboard>div:nth-child(2) dt svg{stroke:#c45434}
+body main .scoreboard>div:nth-child(4) dt svg{stroke:#248064}
+body main .scoreboard svg.flags{width:51px}
+body main .project-top .pt-art{position:absolute;right:5%;top:50%;transform:translateY(-50%);width:23%;height:auto}
+html[data-theme=light] body main .screens{background:#f3f2ef}
+main .screens img{display:block;aspect-ratio:390/844}
+main .screens a{cursor:pointer}
+main .reading table :is(th,td){text-align:left;vertical-align:top}
+main .reading table tbody td:last-child{font-weight:500}
+main .reading table:has(th:nth-child(4)) tr>:nth-last-child(-n+2){text-align:right;white-space:nowrap}
+main .reading .order-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:24px auto 0;width:min(100%,610px);gap:24px;background:#f3f2ef;padding:20px 26px 26px;border-radius:9px;box-sizing:border-box}
+main .reading .order-pair h4{font-size:14px;color:#292826;line-height:1.5;letter-spacing:-.02em;font-weight:600;text-align:center;margin:0 0 14px}
+.order-pair img{display:block;width:100%;height:auto;border-radius:8px}
+.ig-routing{margin:24px auto 0}
+.ig-routing .ig-icon svg{fill:none;stroke:currentColor}
+.walkthrough{position:relative;isolation:isolate;margin:24px 38px;background:#f8f9fa;overflow:hidden;border-radius:8px;outline:1px solid #e7e7e8}
+.viewfinder{width:100%;display:block;aspect-ratio:2.119;height:auto}
+.transport{position:absolute;bottom:14px;right:14px;display:flex;gap:5px}
+.transport button,.turn-controls button{appearance:none;display:grid;place-items:center;border:1px solid #dddfe4;background:white;color:#383a40;border-radius:8px;cursor:pointer;width:34px;height:34px;padding:0}
+.transport svg,.prompt-line svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.transport button:hover,.turn-controls button:hover{background:#f1f2f5}
+.conversation{background:color-mix(in srgb,var(--ink) 3%,var(--paper));padding:28px 36px;margin:22px 0 0;border-radius:10px;font-size:15px;line-height:1.55;letter-spacing:-.012em;color:var(--ink)}
+.intro-message,.answer-line{margin:0 0 0 auto;width:fit-content;max-width:72%;padding:10px 16px;border-radius:16px 16px 3px 16px;background:color-mix(in srgb,var(--ink) 6%,var(--paper))}
+.prompt-line{display:flex;align-items:baseline;gap:10px;margin:22px 0 18px}
+.prompt-line b{font-weight:550}
+.prompt-line svg{position:relative;top:3px;flex:none;color:#b33453}
+.dialog-turn{min-height:141px}
+.turn-controls{display:flex;justify-content:center;gap:6px}
+.turn-controls button{font:550 12px Inter,sans-serif;border-color:transparent;background:transparent;color:var(--editorial-body)}
+.turn-controls button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.kf-case .scout-beam04{--bg:var(--paper);--text:var(--ink);max-width:640px;margin:24px auto 32px}
+.scout-beam04 .focus-node .scout-beam-tile{width:42px;height:42px;border-radius:12px;color:#bd3455}
+.scout-beam04 .focus-node .scout-beam-label{color:var(--ink);font-weight:600}
+.scout-beam04 .scout-beam-pulse{stroke:#c82a50}
+.scout-beam04 .scout-beam-label{color:var(--editorial-body);font-size:12px}
+@media(max-width:1000px){.walkthrough{margin:20px 24px}.viewfinder{aspect-ratio:1.72}}
+@media(max-width:760px){
+body main .project-top .pt-art{display:none}
+main .reading .order-pair{padding:14px 10px;gap:10px}
+main .reading .order-pair h4{font-size:12px;min-height:36px;margin:0 0 6px;display:grid;align-items:center;text-wrap:balance}
+.viewfinder{aspect-ratio:1.27}
+.walkthrough{margin:18px 16px}
+.transport{right:6px;bottom:6px}
+.conversation{padding:18px;font-size:14px}
+.dialog-turn{min-height:204px}
+.intro-message,.answer-line{max-width:90%}
+.destinations{gap:15px}
+main .reading .scout-beam04 .scout-beam-label{font-size:10px}
+main .reading .scout-beam04 .focus-node .scout-beam-tile{width:32px;height:32px}
+}
+@media(max-width:620px){
+body main .project-top .pt-demo:has(.destinations){flex-wrap:wrap!important;gap:10px}
+body main .scoreboard svg.flags{width:34px;flex:none}
+main .reading table:has(th:nth-child(4)) tr>:last-child{white-space:normal;width:16%;text-align:right}
+main .reading table :is(td,th){overflow-wrap:normal;word-break:normal}
+main .reading table:has(th:nth-child(4)) tr>:nth-child(3){font-variant-numeric:tabular-nums}
+main .reading .ig-routing .ig-value{overflow-wrap:anywhere}
+}
+main .reading .order-pair{max-width:760px;gap:28px}
+.order-pair>div{min-width:0}
+main .reading .order-pair img{height:auto;aspect-ratio:1.18;object-fit:cover;object-position:50% 60%;border-radius:8px}
+main .reading .order-pair>div:first-child img{object-position:50% 60%}
+main .reading .order-pair>div:last-child img{object-position:50% 60%}
+main .reading .order-pair h4{min-height:0}
+main .reading .prompt-line b{color:var(--ink)}
+main .reading .conversation{max-width:680px;margin-inline:auto}
+main .reading .conversation .dialog-turn{min-height:144px}
+main .reading .scout-beam04{margin-bottom:42px}
+main .reading .scout-beam04 .focus-node .scout-beam-label{color:var(--ink)}
+main .reading .ig-routing .ig-wires>path[marker-end]{stroke:#979daf}
+@media(max-width:700px){
+main .reading .order-pair{grid-template-columns:1fr;padding:16px;gap:18px}
+main .reading .conversation .dialog-turn{min-height:210px}
+main .reading .order-pair h4{font-size:14px;margin-bottom:10px}
+main .reading .ig-routing .ig-trigger{white-space:normal}
+main .reading table:has(th:nth-child(4)) tr>:nth-child(2){width:32%}
+main .reading table:has(th:nth-child(4)) tr>:first-child{width:25%}
+main .reading .scout-beam04 .scout-beam-label{white-space:nowrap}
+main .reading .scout-beam04{height:280px}
+}
+@media(max-width:375px){
+main .reading .ig-routing .ig-canvas{padding:20px 10px}
+main .reading .ig-routing .ig-branches{margin-left:30px}
+main .reading .ig-routing .ig-generation,main .reading .ig-routing .ig-condition{margin-left:18px;width:calc(100% - 18px)}
+main .scoreboard dt{font-size:11px!important}
+main .reading table:has(th:nth-child(4)) :is(th,td){font-size:10px;overflow-wrap:anywhere}
+main .reading .scout-beam04 .scout-beam-label{font-size:9px}
+main .reading .scout-beam04 .focus-node .scout-beam-label{white-space:normal;min-width:38px}
+}
+body.pu-detail{min-width:0}
+@media(max-width:360px){
+body.pu-detail .sticky-site-nav .topbar{padding-inline:10px;gap:6px}
+body.pu-detail .sticky-site-nav .header-actions{gap:6px}
+body.pu-detail .sticky-site-nav .header-link{font-size:10px;white-space:nowrap}
+body.pu-detail .sticky-site-nav .theme-switch{width:34px;min-width:34px;padding:0;justify-content:center}
+body.pu-detail .sticky-site-nav #theme-label{display:none}
+body.pu-detail .scoreboard>div{padding-inline:9px}
+body.pu-detail main .pt-demo{flex-wrap:wrap!important}
+body.pu-detail .destinations{gap:12px}
+main .reading .scout-beam04 .scout-beam-label{font-size:8.8px}
+body.pu-detail main .reading{width:calc(100% - 24px)}
+body.pu-detail main .reading table :is(th,td){overflow-wrap:anywhere;font-size:11px}
+body.pu-detail main .reading .dialog-turn{min-height:249px}
+}
+</style><style id="static-project-image-rules">
+.static-project-image,.static-project-image *{cursor:default!important}
+.static-project-image{touch-action:pan-x pan-y;}
+</style>
+  <link rel="icon" type="image/png" href="/assets/kokochizu-favicon-v2.png">
+<script src="/portfolio-activity.js" defer></script></head>
+<body class="pu-detail">
   <div class="sticky-site-nav">
   <header class="topbar">
     <div class="brand">
-      <a class="brand-name" href="/eng">PORTFOLIO</a>
+      <a class="brand-name" href="/eng/?lang=en">PORTFOLIO</a>
     </div>
     <div class="header-actions">
       <nav class="header-nav" aria-label="Main navigation">
-        <a class="header-link" href="/eng">Project</a>
+        <a class="header-link" href="/eng/?lang=en">← All projects</a>
       </nav>
-            <button class="theme-switch" type="button" id="theme-switch" aria-label="Switch to light mode" aria-pressed="false">
-        <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg>
-        <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1 9 9 0 1 0 20.9 13.2Z"></path></svg>
+            
+      <button class="theme-switch" type="button" id="theme-switch" aria-label="Switch to light mode" aria-pressed="false">
+        <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42" /></svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1 9 9 0 1 0 20.9 13.2Z" /></svg>
         <span id="theme-label">LIGHT</span>
       </button>
     </div>
   </header>
   </div>
-  <main>
-    <header class="project-hero">
-      <p class="eyebrow">MOBILE PROJECT · 01</p>
-      <h1>Kokochizu</h1>
-      <p class="subtitle">A restaurant discovery map and reservation assistance service for visitors to Korea</p>
-      <dl class="project-facts" aria-label="Project details">
-        <div class="project-fact"><dt>Project</dt><dd>Personal project</dd></div>
-        <div class="project-fact"><dt>My role</dt><dd>Planning &amp; vibe coding</dd></div>
-        <div class="project-fact"><dt>Period</dt><dd>2026. 3</dd></div>
-        <div class="project-facts__action">
-          <a class="project-facts__link" data-activity-service="" href="https://mapforyou.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open Kokochizu in a new tab">View Kokochizu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
-          <a class="project-facts__link" data-activity-service="" href="https://booking-daijoubu.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open Daijobu in a new tab">View Daijobu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
-        </div>
-      </dl>
-    </header>
-    <div class="project-sections">
-      <section class="project-section" aria-labelledby="background">
-        <p class="section-no">01 Background</p>
-        <h2 id="background">Travelers' pain points in local businesses</h2>
-        <p class="body-copy">As I noted in <a href="/eng/instagram-card-agent">Instagram Card Agent</a>, my interests lay in local businesses, overseas markets, AI, and sales. I became curious about the experiences of people visiting Korea and started looking into what made it difficult for them to find and use neighborhood businesses.</p>
-        <figure class="original-media">
-          <img src="/assets/kokochizu-interests.png" width="2172" height="724" alt="Four spheres representing my areas of interest: local business, global markets, AI, and sales" loading="lazy">
-          <figcaption>The areas that interested me when I started the project</figcaption>
-        </figure>
-      </section>
+  <main><div class="project-top"><header class="project-heading pt-hero"><div class="pt-copy"><h1>Kokochizu</h1><p class="subtitle">Restaurant discovery, multilingual menus and booking help in Seoul</p></div><svg class="pt-art koko-art" viewBox="20 3 260 232" fill="none" aria-hidden="true" focusable="false"><defs><clipPath id="ka-map-clip"><rect x="2" y="14" width="43" height="50" rx="2"/></clipPath><clipPath id="ka-menu-clip"><rect x="2" y="10" width="35" height="23" rx="1.6"/></clipPath></defs><g><path d="M39.7 173.3L39.9 171.7L41.3 170.2L84.4 139.8L86.9 138.6L90.2 137.7L94 137.3L97.9 137.4L101.6 137.9L254.1 173.7L257.1 174.7L259.3 176.1L260.3 177.6L260.3 184.2L260.1 185.8L258.7 187.3L215.6 217.6L213.1 218.9L209.8 219.8L206 220.2L202.1 220.1L198.4 219.5L45.9 183.7L42.9 182.7L40.7 181.4L39.7 179.8Z" fill="var(--ka-base)"/><path d="M260.3 184.2L260.1 185.8L260.1 179.2L260.3 177.6ZM260.1 185.8L258.7 187.3L258.7 180.7L260.1 179.2ZM258.7 187.3L215.6 217.6L215.6 211.1L258.7 180.7ZM215.6 217.6L213.1 218.9L213.1 212.3L215.6 211.1ZM213.1 218.9L209.8 219.8L209.8 213.2L213.1 212.3Z" fill="var(--ka-base)"/><path d="M209.8 219.8L206 220.2L206 213.6L209.8 213.2Z" fill="var(--ka-top)"/><path d="M206 220.2L202.1 220.1L202.1 213.5L206 213.6ZM202.1 220.1L198.4 219.5L198.4 212.9L202.1 213.5Z" fill="var(--ka-side)"/><path d="M198.4 219.5L45.9 183.7L45.9 177.2L198.4 212.9ZM45.9 183.7L42.9 182.7L42.9 176.1L45.9 177.2ZM42.9 182.7L40.7 181.4L40.7 174.8L42.9 176.1ZM40.7 181.4L39.7 179.8L39.7 173.3L40.7 174.8Z" fill="var(--ka-side2)"/><path d="M254.1 173.7L257.1 174.7L259.3 176.1L260.3 177.6L260.1 179.2L258.7 180.7L215.6 211.1L213.1 212.3L209.8 213.2L206 213.6L202.1 213.5L198.4 212.9L45.9 177.2L42.9 176.1L40.7 174.8L39.7 173.3L39.9 171.7L41.3 170.2L84.4 139.8L86.9 138.6L90.2 137.7L94 137.3L97.9 137.4L101.6 137.9Z" fill="var(--ka-top)"/><path d="M39.7 173.3L39.9 171.7L41.3 170.2L84.4 139.8L86.9 138.6L90.2 137.7L94 137.3L97.9 137.4L101.6 137.9L254.1 173.7L257.1 174.7L259.3 176.1L260.3 177.6M260.3 184.2L260.1 185.8L258.7 187.3L215.6 217.6L213.1 218.9L209.8 219.8L206 220.2L202.1 220.1L198.4 219.5L45.9 183.7L42.9 182.7L40.7 181.4L39.7 179.8M260.3 177.6L260.3 184.2M39.7 173.3L39.7 179.8" fill="none" stroke="var(--ka-edge)" stroke-width=".65" stroke-linejoin="round"/></g><g><path d="M46.4 170.5L46.6 169.1L47.8 167.9L87.3 140L89.4 139L92.3 138.2L95.5 137.9L98.9 137.9L102 138.4L248.3 172.8L250.9 173.6L252.7 174.8L253.6 176.1L253.6 178.2L253.4 179.6L252.2 180.9L212.7 208.7L210.6 209.8L207.7 210.5L204.5 210.9L201.1 210.8L198 210.3L51.7 176L49.1 175.1L47.3 174L46.4 172.6Z" fill="var(--ka-base)"/><path d="M253.6 178.2L253.4 179.6L253.4 177.5L253.6 176.1ZM253.4 179.6L252.2 180.9L252.2 178.7L253.4 177.5ZM252.2 180.9L212.7 208.7L212.7 206.6L252.2 178.7ZM212.7 208.7L210.6 209.8L210.6 207.6L212.7 206.6ZM210.6 209.8L207.7 210.5L207.7 208.4L210.6 207.6Z" fill="var(--ka-base)"/><path d="M207.7 210.5L204.5 210.9L204.5 208.8L207.7 208.4Z" fill="var(--ka-top)"/><path d="M204.5 210.9L201.1 210.8L201.1 208.7L204.5 208.8ZM201.1 210.8L198 210.3L198 208.2L201.1 208.7Z" fill="var(--ka-side)"/><path d="M198 210.3L51.7 176L51.7 173.9L198 208.2ZM51.7 176L49.1 175.1L49.1 173L51.7 173.9ZM49.1 175.1L47.3 174L47.3 171.8L49.1 173ZM47.3 174L46.4 172.6L46.4 170.5L47.3 171.8Z" fill="var(--ka-side2)"/><path d="M248.3 172.8L250.9 173.6L252.7 174.8L253.6 176.1L253.4 177.5L252.2 178.7L212.7 206.6L210.6 207.6L207.7 208.4L204.5 208.8L201.1 208.7L198 208.2L51.7 173.9L49.1 173L47.3 171.8L46.4 170.5L46.6 169.1L47.8 167.9L87.3 140L89.4 139L92.3 138.2L95.5 137.9L98.9 137.9L102 138.4Z" fill="var(--ka-top)"/><path d="M46.4 170.5L46.6 169.1L47.8 167.9L87.3 140L89.4 139L92.3 138.2L95.5 137.9L98.9 137.9L102 138.4L248.3 172.8L250.9 173.6L252.7 174.8L253.6 176.1M253.6 178.2L253.4 179.6L252.2 180.9L212.7 208.7L210.6 209.8L207.7 210.5L204.5 210.9L201.1 210.8L198 210.3L51.7 176L49.1 175.1L47.3 174L46.4 172.6M253.6 176.1L253.6 178.2M46.4 170.5L46.4 172.6" fill="none" stroke="var(--ka-edge)" stroke-width=".65" stroke-linejoin="round"/></g><g><path d="M78 152.5L78.1 151.6L78.9 150.8L89.7 143.2L91.1 142.5L93 142L95.2 141.7L97.4 141.8L99.5 142.1L161.7 156.7L163.5 157.3L164.7 158.1L165.3 159L165.3 161.4L165.2 162.3L164.4 163.2L153.6 170.8L152.2 171.5L150.3 172L148.1 172.2L145.9 172.2L143.8 171.8L81.6 157.2L79.8 156.7L78.6 155.9L78 155Z" fill="var(--ka-base)"/><path d="M165.3 161.4L165.2 162.3L165.2 159.9L165.3 159ZM165.2 162.3L164.4 163.2L164.4 160.7L165.2 159.9ZM164.4 163.2L153.6 170.8L153.6 168.3L164.4 160.7ZM153.6 170.8L152.2 171.5L152.2 169L153.6 168.3ZM152.2 171.5L150.3 172L150.3 169.5L152.2 169Z" fill="var(--ka-base)"/><path d="M150.3 172L148.1 172.2L148.1 169.8L150.3 169.5Z" fill="var(--ka-top)"/><path d="M148.1 172.2L145.9 172.2L145.9 169.7L148.1 169.8ZM145.9 172.2L143.8 171.8L143.8 169.4L145.9 169.7Z" fill="var(--ka-side)"/><path d="M143.8 171.8L81.6 157.2L81.6 154.8L143.8 169.4ZM81.6 157.2L79.8 156.7L79.8 154.2L81.6 154.8ZM79.8 156.7L78.6 155.9L78.6 153.4L79.8 154.2ZM78.6 155.9L78 155L78 152.5L78.6 153.4Z" fill="var(--ka-side2)"/><path d="M161.7 156.7L163.5 157.3L164.7 158.1L165.3 159L165.2 159.9L164.4 160.7L153.6 168.3L152.2 169L150.3 169.5L148.1 169.8L145.9 169.7L143.8 169.4L81.6 154.8L79.8 154.2L78.6 153.4L78 152.5L78.1 151.6L78.9 150.8L89.7 143.2L91.1 142.5L93 142L95.2 141.7L97.4 141.8L99.5 142.1Z" fill="var(--ka-top)"/><path d="M78 152.5L78.1 151.6L78.9 150.8L89.7 143.2L91.1 142.5L93 142L95.2 141.7L97.4 141.8L99.5 142.1L161.7 156.7L163.5 157.3L164.7 158.1L165.3 159M165.3 161.4L165.2 162.3L164.4 163.2L153.6 170.8L152.2 171.5L150.3 172L148.1 172.2L145.9 172.2L143.8 171.8L81.6 157.2L79.8 156.7L78.6 155.9L78 155M165.3 159L165.3 161.4M78 152.5L78 155" fill="none" stroke="var(--ka-edge)" stroke-width=".65" stroke-linejoin="round"/></g><g class="koko-art-layer" style="--koko-delay:0ms"><g><path d="M92.6 15.2L92.7 14.7L93.1 14.3L93.8 13.9L94.7 13.7L95.8 13.6L96.9 13.6L98 13.8L166.4 29.8L167.3 30.1L167.9 30.5L168.2 30.9L168.2 158.9L168.1 159.4L167.7 159.8L167 160.2L166.1 160.4L165 160.5L163.9 160.5L162.8 160.4L94.4 144.3L93.5 144L92.9 143.6L92.6 143.2Z" fill="var(--ka-shell)"/><path d="M168.2 158.9L168.1 159.4L168.1 31.4L168.2 30.9ZM168.1 159.4L167.7 159.8L167.7 31.8L168.1 31.4ZM167.7 159.8L167 160.2L167 32.2L167.7 31.8ZM167 160.2L166.1 160.4L166.1 32.4L167 32.2Z" fill="var(--ka-shell)"/><path d="M166.1 160.4L165 160.5L165 32.6L166.1 32.4Z" fill="var(--ka-top)"/><path d="M165 160.5L163.9 160.5L163.9 32.5L165 32.6ZM163.9 160.5L162.8 160.4L162.8 32.4L163.9 32.5Z" fill="var(--ka-side)"/><path d="M162.8 160.4L94.4 144.3L94.4 16.3L162.8 32.4ZM94.4 144.3L93.5 144L93.5 16L94.4 16.3ZM93.5 144L92.9 143.6L92.9 15.6L93.5 16ZM92.9 143.6L92.6 143.2L92.6 15.2L92.9 15.6Z" fill="var(--ka-side2)"/><path d="M166.4 29.8L167.3 30.1L167.9 30.5L168.2 30.9L168.1 31.4L167.7 31.8L167.7 31.8L167 32.2L166.1 32.4L165 32.6L163.9 32.5L162.8 32.4L94.4 16.3L93.5 16L92.9 15.6L92.6 15.2L92.7 14.7L93.1 14.3L93.1 14.3L93.8 13.9L94.7 13.7L95.8 13.6L96.9 13.6L98 13.8Z" fill="var(--ka-face)"/><path d="M167.7 31.8L167.7 31.8M92.6 15.2L92.7 14.7L93.1 14.3L93.1 14.3L93.8 13.9L94.7 13.7L95.8 13.6L96.9 13.6L98 13.8L166.4 29.8L167.3 30.1L167.9 30.5L168.2 30.9M168.2 158.9L168.1 159.4L167.7 159.8M167.7 159.8L167 160.2L166.1 160.4L165 160.5L163.9 160.5L162.8 160.4L94.4 144.3L93.5 144L92.9 143.6L92.6 143.2M168.2 30.9L168.2 158.9M167.7 31.8L167.7 159.8M167.7 31.8L167.7 159.8M92.6 15.2L92.6 143.2" fill="none" stroke="var(--ka-edge)" stroke-width=".65" stroke-linejoin="round"/></g><g transform="matrix(1.5555 0.3653 0.0000 1.6409 93.0362 18.0321)"><rect x="0" y="0" width="45.6" height="75.6" rx="4" fill="var(--ka-face)" stroke="var(--ka-edge)" stroke-width="0.42"/></g><g transform="matrix(1.5555 0.3653 0.0000 1.6409 93.4849 18.6466)"><g transform="scale(1 .87)"><rect x="15" y="1.3" width="16" height="1.5" rx="0.75" fill="var(--ka-muted)" stroke="none" stroke-width="0.55"/><rect x="2" y="5" width="7" height="7" rx="2" fill="#ee5737" stroke="none" stroke-width="0.55"/><text x="4.15" y="10.2" font-family="Arial,sans-serif" font-size="4.6" font-weight="700" fill="#fff">M</text><text x="11.5" y="10.2" font-family="Arial,sans-serif" font-size="5.1" font-weight="600" fill="var(--ka-ink)">MapForYou</text><image href="/assets/kokochizu-map-dense-mobile.png" x="2" y="8" width="43" height="72" preserveAspectRatio="xMidYMid slice" clip-path="url(#ka-map-clip)"/><rect x="2" y="14" width="43" height="50" rx="2" fill="none" stroke="var(--ka-edge)" stroke-width="0.45"/><g transform="translate(24 37) scale(0.78)"><path d="M0 -9C-5 -9 -8 -5 -8 0C-8 5 -2 10 0 13C2 10 8 5 8 0C8 -5 5 -9 0 -9Z" stroke="#ba3b26" stroke-width="0.7" fill="#f05236" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-0.5" r="3.2" fill="#fff"/></g><rect x="2" y="67" width="43" height="13" rx="2" fill="var(--ka-soft)" stroke="none" stroke-width="0.55"/><rect x="4" y="69" width="9" height="9" rx="1.2" fill="#eac7b2" stroke="none" stroke-width="0.55"/><text x="15" y="72" font-family="Arial,sans-serif" font-size="4.2" font-weight="600" fill="var(--ka-ink)">Seongsu</text><rect x="15" y="75" width="21" height="1.2" rx="0.6" fill="var(--ka-muted)" stroke="none" stroke-width="0.55"/><rect x="15" y="77.8" width="15" height="1.1" rx="0.6" fill="var(--ka-muted)" stroke="none" stroke-width="0.55"/><rect x="17" y="84" width="12" height="1.3" rx="0.65" fill="var(--ka-muted)" stroke="none" stroke-width="0.55"/></g></g></g><g class="koko-art-layer" style="--koko-delay:110ms"><g><path d="M155.4 88.8L155.5 88.4L155.8 88.1L156.3 87.8L157 87.7L157.8 87.6L158.7 87.6L159.5 87.7L217 101.2L217.7 101.4L218.1 101.7L218.3 102.1L218.3 189L218.3 189.4L218 189.7L217.5 190L216.8 190.1L215.9 190.2L215.1 190.2L214.3 190.1L156.8 176.6L156.1 176.4L155.6 176.1L155.4 175.7Z" fill="var(--ka-shell)"/><path d="M218.3 189L218.3 189.4L218.3 102.4L218.3 102.1ZM218.3 189.4L218 189.7L218 102.7L218.3 102.4ZM218 189.7L217.5 190L217.5 103L218 102.7ZM217.5 190L216.8 190.1L216.8 103.2L217.5 103Z" fill="var(--ka-shell)"/><path d="M216.8 190.1L215.9 190.2L215.9 103.3L216.8 103.2Z" fill="var(--ka-top)"/><path d="M215.9 190.2L215.1 190.2L215.1 103.2L215.9 103.3ZM215.1 190.2L214.3 190.1L214.3 103.1L215.1 103.2Z" fill="var(--ka-side)"/><path d="M214.3 190.1L156.8 176.6L156.8 89.6L214.3 103.1ZM156.8 176.6L156.1 176.4L156.1 89.4L156.8 89.6ZM156.1 176.4L155.6 176.1L155.6 89.1L156.1 89.4ZM155.6 176.1L155.4 175.7L155.4 88.8L155.6 89.1Z" fill="var(--ka-side2)"/><path d="M217 101.2L217.7 101.4L218.1 101.7L218.3 102.1L218.3 102.4L218 102.7L218 102.7L217.5 103L216.8 103.2L215.9 103.3L215.1 103.2L214.3 103.1L156.8 89.6L156.1 89.4L155.6 89.1L155.4 88.8L155.5 88.4L155.8 88.1L155.8 88.1L156.3 87.8L157 87.7L157.8 87.6L158.7 87.6L159.5 87.7Z" fill="var(--ka-face)"/><path d="M218 102.7L218 102.7M155.4 88.8L155.5 88.4L155.8 88.1L155.8 88.1L156.3 87.8L157 87.7L157.8 87.6L158.7 87.6L159.5 87.7L217 101.2L217.7 101.4L218.1 101.7L218.3 102.1M218.3 189L218.3 189.4L218 189.7M218 189.7L217.5 190L216.8 190.1L215.9 190.2L215.1 190.2L214.3 190.1L156.8 176.6L156.1 176.4L155.6 176.1L155.4 175.7M218.3 102.1L218.3 189M218 102.7L218 189.7M218 102.7L218 189.7M155.4 88.8L155.4 175.7" fill="none" stroke="var(--ka-edge)" stroke-width=".65" stroke-linejoin="round"/></g><g transform="matrix(1.5555 0.3653 0.0000 1.6409 156.2028 91.5335)"><rect x="0" y="0" width="37.6" height="50.6" rx="2.2" fill="var(--ka-face)" stroke="var(--ka-edge)" stroke-width="0.42"/></g><g transform="matrix(1.5555 0.3653 0.0000 1.6409 156.3134 91.7658)"><text x="2" y="6.8" font-family="Arial,sans-serif" font-size="5.8" font-weight="600" fill="var(--ka-ink)">Menu</text><image href="/assets/kokochizu-live-menu.png" x="2" y="-1" width="35" height="76" preserveAspectRatio="xMidYMid slice" clip-path="url(#ka-menu-clip)"/><rect x="2" y="10" width="35" height="23" rx="1.6" fill="none" stroke="var(--ka-edge)" stroke-width="0.45"/><rect x="2" y="36" width="14" height="6" rx="1.5" fill="var(--ka-soft)" stroke="none" stroke-width="0.55"/><text x="3.5" y="40.1" font-family="Arial,sans-serif" font-size="3.3" font-weight="600" fill="var(--ka-ink)">EN / JP</text><rect x="2" y="45" width="11" height="1.2" rx="0.6" fill="var(--ka-muted)" stroke="none" stroke-width="0.55"/></g></g><g class="koko-art-layer" style="--koko-delay:220ms"><g><path d="M181.3 146.8L181.4 146.5L181.7 146.1L182.2 145.9L182.9 145.7L183.7 145.6L184.6 145.6L185.4 145.7L225.8 155.2L226.5 155.5L226.9 155.7L227.1 156.1L227.1 200.4L227.1 200.7L226.8 201L226.3 201.3L225.5 201.5L224.7 201.6L223.9 201.6L223.1 201.4L182.7 191.9L182 191.7L181.5 191.4L181.3 191.1Z" fill="var(--ka-shell)"/><path d="M227.1 200.4L227.1 200.7L227.1 156.4L227.1 156.1ZM227.1 200.7L226.8 201L226.8 156.7L227.1 156.4ZM226.8 201L226.3 201.3L226.3 157L226.8 156.7ZM226.3 201.3L225.5 201.5L225.5 157.2L226.3 157Z" fill="var(--ka-shell)"/><path d="M225.5 201.5L224.7 201.6L224.7 157.3L225.5 157.2Z" fill="var(--ka-top)"/><path d="M224.7 201.6L223.9 201.6L223.9 157.3L224.7 157.3ZM223.9 201.6L223.1 201.4L223.1 157.1L223.9 157.3Z" fill="var(--ka-side)"/><path d="M223.1 201.4L182.7 191.9L182.7 147.6L223.1 157.1ZM182.7 191.9L182 191.7L182 147.4L182.7 147.6ZM182 191.7L181.5 191.4L181.5 147.1L182 147.4ZM181.5 191.4L181.3 191.1L181.3 146.8L181.5 147.1Z" fill="var(--ka-side2)"/><path d="M225.8 155.2L226.5 155.5L226.9 155.7L227.1 156.1L227.1 156.4L226.8 156.7L226.8 156.7L226.3 157L225.5 157.2L224.7 157.3L223.9 157.3L223.1 157.1L182.7 147.6L182 147.4L181.5 147.1L181.3 146.8L181.4 146.5L181.7 146.1L181.7 146.1L182.2 145.9L182.9 145.7L183.7 145.6L184.6 145.6L185.4 145.7Z" fill="var(--ka-face)"/><path d="M226.8 156.7L226.8 156.7M181.3 146.8L181.4 146.5L181.7 146.1L181.7 146.1L182.2 145.9L182.9 145.7L183.7 145.6L184.6 145.6L185.4 145.7L225.8 155.2L226.5 155.5L226.9 155.7L227.1 156.1M227.1 200.4L227.1 200.7L226.8 201M226.8 201L226.3 201.3L225.5 201.5L224.7 201.6L223.9 201.6L223.1 201.4L182.7 191.9L182 191.7L181.5 191.4L181.3 191.1M227.1 156.1L227.1 200.4M226.8 156.7L226.8 201M226.8 156.7L226.8 201M181.3 146.8L181.3 191.1" fill="none" stroke="var(--ka-edge)" stroke-width=".65" stroke-linejoin="round"/></g><g transform="matrix(1.5555 0.3653 0.0000 1.6409 182.1011 149.5577)"><rect x="0" y="0" width="26.6" height="24.6" rx="2.3" fill="var(--ka-face)" stroke="var(--ka-edge)" stroke-width="0.42"/></g><g transform="matrix(1.5555 0.3653 0.0000 1.6409 182.2297 149.6132)"><g transform="scale(.84 .88)"><rect x="2" y="2" width="8" height="8" rx="2" fill="#2c73ec" stroke="none" stroke-width="0.55"/><path d="M4 5h4v4H4z M5 3.8v2M7 3.8v2M4 6.3h4" stroke="#fff" stroke-width="0.65" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="7.8" font-family="Arial,sans-serif" font-size="4.8" font-weight="600" fill="var(--ka-ink)">Booking</text><path d="M2 12H29" stroke="var(--ka-muted)" stroke-width="0.45" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="2" y="15" width="27" height="4.2" rx="1.2" fill="var(--ka-soft)" stroke="none" stroke-width="0.55"/><rect x="4" y="16.5" width="16" height="1.1" rx="0.5" fill="var(--ka-muted)" stroke="none" stroke-width="0.55"/><rect x="2" y="22" width="27" height="4.3" rx="1.2" fill="#2c73ec" stroke="none" stroke-width="0.55"/><text x="8.2" y="25.2" font-family="Arial,sans-serif" font-size="3.7" font-weight="700" fill="#fff">Request</text></g></g></g></svg></header>
+<dl class="scoreboard" aria-label="Project highlights"><div><dt>Field interviews<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M2 21a8 8 0 0 1 16 0M17 4q6 4 0 7M18 14q4 2 4 7"/></svg></dt><dd>15<small><b>Travel groups</b> in Seongsu</small></dd></div>
+<div><dt>Initial areas<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></dt><dd>2<small><b>Seongsu</b> and Hongdae</small></dd></div>
+<div><dt>Menu languages<svg class="flags" viewBox="0 0 58 20" aria-hidden="true" style="width:52px;stroke:none"><rect y="2" width="25" height="16" rx="2" fill="#193d7d"/><path d="M1 3l23 14M1 17 24 3" stroke="#fff" stroke-width="3"/><path d="M12.5 2v16M0 10h25" stroke="white" stroke-width="6"/><path d="M12.5 2v16M0 10h25" stroke="#cf233b" stroke-width="3"/><rect x="32" y="2" width="25" height="16" rx="2" stroke="#dedede" fill="#fff"/><circle cx="44.5" cy="10" r="5" fill="#c0143d"/></svg></dt><dd>2<small><b>English</b> and Japanese</small></dd></div>
+<div><dt>Booking details<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v16H3zM7 2v6M17 2v6M3 10h18M9 15l2 2 4-4"/></svg></dt><dd>3<small><b>Place</b>, time and party size</small></dd></div>
+</dl><div class="pt-demo"><span class="portfolio-preview-rule" aria-hidden="true"></span><span>Explore the map and booking service.</span><div class="destinations"><a href="https://mapforyou.vercel.app/?lang=en" target="_blank" rel="noopener noreferrer" data-activity-service="Kokochizu">MapForYou ↗</a><a href="https://booking-daijoubu.vercel.app/?lang=en" target="_blank" rel="noopener noreferrer" data-activity-service="Kokochizu">Tokanyaku ↗</a></div></div><div class="screens"><a class="static-project-image" tabindex="-1"><img src="/assets/kokochizu-map-mobile.png" width="390" height="844" alt="Original Japanese map and restaurant list"></a><a class="static-project-image" tabindex="-1"><img src="/assets/kokochizu-live-menu.png" width="390" height="844" alt="MapForYou restaurant details in English"></a><a class="static-project-image" tabindex="-1"><img src="/assets/kokochizu-live-order.png" width="390" height="844" alt="Staff-facing order in Korean on an English menu"></a><a class="static-project-image" tabindex="-1"><img src="/assets/kokochizu-live-booking.png" width="390" height="844" alt="Tokanyaku booking request in English"></a></div><dl class="pt-facts"><div class="pt-fact"><dt>Project</dt><dd>Travel & local dining</dd></div><div class="pt-fact"><dt>My role</dt><dd>Research, design & development</dd></div><div class="pt-fact"><dt>Period</dt><dd>Mar 2026</dd></div></dl></div>
+<div class="reading"><section class="chapter" id="context" data-position="context" aria-labelledby="context-title">
+<span class="section-no">01 CONTEXT</span><h2 id="context-title">Finding a restaurant was the easy part</h2>
+<p class="lead">A traveler can find a restaurant, walk through the door and still have no idea what to order. I started Kokochizu to understand where that journey broke down in Seoul. I compared searches in English and Japanese on Naver Map and Google Maps, then spent two days speaking with 15 groups of travelers near Seongsu Station.</p>
+</section>
+<section class="chapter" id="challenge" data-position="challenge" aria-labelledby="challenge-title">
+<span class="section-no">02 CHALLENGE</span><h2 id="challenge-title">Where travelers got stuck</h2>
+<ul class="scout-challenge-list">
+<li><strong>A pin on the map was only a starting point</strong><p>I found street names and menus still in Korean on Naver Map. Google Maps sometimes returned closed venues or untranslated menus. Travelers had to check another source before committing.</p></li>
+<li><strong>Translating a menu took several attempts</strong><p>People already used Google Lens and AI. Comparing several dishes meant repeating the scan, waiting for a translation and matching the result back to the menu.</p></li>
+<li><strong>An English dish name was hard to use at the table</strong><p>A traveler could understand a translated dish and still need its Korean name to order. The two versions needed to stay together.</p></li>
+<li><strong>Reservations could require local help</strong><p>A Korean phone number, identity check or call to the restaurant could stop a booking after someone had already decided where to go.</p></li>
+</ul>
+</section>
+<section class="chapter" id="solution" data-position="solution" aria-labelledby="solution-title">
+<span class="section-no">03 SOLUTION</span><h2 id="solution-title">How I connected discovery, ordering and booking</h2>
+<div class="story" id="selection" data-position="selection"><h3><span>01</span>Start with two neighborhoods</h3><p>I limited the first map to Seongsu and Hongdae. A photo, a featured dish and its price let travelers compare places before opening a full menu. The Seongsu listings show why I put a dish on the map. These three restaurants list 78 menu items between them. I surfaced one dish from each to give travelers a starting point.</p><table><thead><tr><th scope="col">Seongsu restaurant</th><th scope="col">Featured dish</th><th scope="col">Price</th><th scope="col">Menu items</th></tr></thead><tbody><tr><th scope="row">Simperty Kush</th><td>Woodae Galbi Risotto</td><td>₩39,000</td><td>26</td></tr><tr><th scope="row">Chamanda</th><td>Beef Wellington</td><td>₩48,000</td><td>20</td></tr><tr><th scope="row">Ttukseom Donga</th><td>Pork belly (180 g)</td><td>₩16,000</td><td>32</td></tr></tbody></table></div>
+<div class="story" id="ordering" data-position="ordering"><h3><span>02</span>Keep both languages on the same dish</h3><p>I prepared English and Japanese descriptions alongside photos and prices. For the ₩39,000 risotto at Simperty Kush, tapping “Show to staff” reveals the Korean name and an ordering phrase inside that dish. The item stays in place, so the traveler can still check the price.</p><div class="order-pair"><div><h4>Choose in English</h4><img src="/assets/kokochizu-live-menu-items.png" width="390" height="844" alt="Menu with Woodae Galbi Risotto at ₩39,000"></div><div><h4>Show the staff in Korean</h4><img src="/assets/kokochizu-live-order.png" width="390" height="844" alt="Korean dish name and order phrase on the selected menu item"></div></div></div>
+<div class="story" id="booking" data-position="booking"><h3><span>03</span>Make booking help optional</h3><p>I kept restaurant discovery free in MapForYou. Travelers who needed help could take the place URL to Tokanyaku, choose a time and enter their party size. A URL from another map or Instagram worked too, so they did not have to search for the restaurant again.</p></div>
+<div class="story" id="workflow" data-position="workflow"><h3><span>04</span>Give each service a specific job</h3><p>I designed the <a href="/eng/instagram-card-agent">Instagram Card Agent</a> to introduce restaurants in Japanese. MapForYou supports the choice of venue and dish. Only a traveler who needs help reserving a table moves into the concierge service.</p><div class="ig-routing">
+<div class="ig-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-12h-7l1-8z"/></svg><svg class="ig-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg><span>Restaurant discovery and booking</span></div>
+<div class="ig-canvas">
+<svg class="ig-wires" aria-hidden="true"></svg>
+<div class="ig-top"><div class="ig-node ig-trigger" id="ig-trigger"><span class="ig-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-12h-7l1-8z"/></svg></span><span>Restaurant featured on Instagram</span></div></div>
+<div id="ig-generate" class="ig-node ig-generation"><div class="ig-title"><span class="ig-icon " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span><span>MapForYou</span></div><div class="ig-value"><span>Compare the menu, prices and location</span></div></div>
+<div id="ig-condition" class="ig-node ig-condition"><div class="ig-title"><span class="ig-icon amber" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M6 8v11m0-9c0 5 12 2 12 5"/></svg></span><span>Booking decision</span></div><div class="ig-value"><span>Does the traveler need help booking?</span></div></div>
+<div class="ig-branches">
+<div class="ig-branch"><span class="ig-branch-label" id="ig-yes"><span>Yes</span></span>
+<div id="ig-make" class="ig-node ig-action"><div class="ig-title"><span class="ig-icon blue"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v16H3zM7 2v6M17 2v6M3 10h18M9 15l2 2 4-4"/></svg></span>Tokanyaku</div><div class="ig-value"><span>Send URL, time and party size</span></div></div>
+<div id="ig-publish" class="ig-node ig-publish"><div class="ig-title"><span class="ig-icon blue"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Concierge</div><div class="ig-value"><span>Check availability</span></div></div></div>
+<div class="ig-branch ig-hold"><span class="ig-branch-label" id="ig-no"><span>No</span></span>
+<div id="ig-hold" class="ig-node ig-action"><div class="ig-title"><span class="ig-icon " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span><span>At the restaurant</span></div><div class="ig-value"><span>Show the order in Korean</span></div></div></div>
+</div></div></div></div>
 
-      <section class="project-section" aria-labelledby="research">
-        <p class="section-no">02 Understanding the problem</p>
-        <h2 id="research">Where do travelers struggle in Korea?</h2>
-        <p class="body-copy">From January to September 2026, 17.11 million international visitors came to Korea, up 21.5% from the same period in 2025. (<a href="https://www.yna.co.kr/view/AKR20261022035500030" target="_blank" rel="noopener noreferrer">Related article</a>)<br>As inbound tourism grew, I suspected that everyday services might not always meet overseas visitors' needs. Rather than rely on that assumption, I looked for evidence of where they faced friction. The studies I reviewed pointed to challenges with <strong>finding places on maps</strong> and <strong>making reservations</strong>, along with account registration and identity verification.</p>
-        <figure class="research-art">
-          <img class="research-composite" src="/assets/kokochizu-research-original.png" width="1800" height="465" alt="Main challenges reported by international visitors: maps and directions 31%, reservations 28%, account registration and verification 27%. Limited multilingual support on Naver Maps 36.4%; Google Maps feature restrictions, including walking directions, 31.2%." loading="lazy">
-          <div class="research-mobile">
-            <div class="research-mobile-item"><div class="research-crop research-crop--bars"><img src="/assets/kokochizu-research-original.png" width="1800" height="465" alt="Challenges faced by overseas visitors: maps and directions 31%, reservations 28%, registration and verification 27%" loading="lazy"></div></div>
-            <div class="research-mobile-item"><h3>Problems with Naver Maps</h3><div class="research-crop research-crop--naver"><img src="/assets/kokochizu-research-original.png" width="1800" height="465" alt="Limited multilingual support 36.4%; other reasons 63.6%" loading="lazy"></div></div>
-            <div class="research-mobile-item"><h3>Problems with Google Maps<br>Reported by international visitors</h3><div class="research-crop research-crop--google"><img src="/assets/kokochizu-research-original.png" width="1800" height="465" alt="Restrictions on features such as walking directions 31.2%; other reasons 68.8%" loading="lazy"></div></div>
-          </div>
-          <figcaption class="source-note">Research references: Yanolja Research (2026); Korea Tourism Organization (2024)</figcaption>
-        </figure>
-        <h3 class="subsection-title">Comparing map services</h3>
-        <p class="body-copy">I tried Naver Maps and Google Maps with their interfaces set to Japanese and English.</p>
-        <div class="map-observations">
-          <p class="body-copy"><strong>Naver Maps</strong> often still displayed menus and some street names in Korean, even after changing the language.</p>
-          <p class="body-copy"><strong>Google Maps</strong> sometimes listed closed businesses or showed menus that had not been translated.</p>
-        </div>
-      </section>
+</section>
+<section class="ks-impact" id="outcome" data-position="outcome" aria-labelledby="outcome-title">
+<span class="section-no">04 OUTCOME</span><h2 id="outcome-title">What I built and what I would test next</h2>
+<div class="ks-impact-content"><p class="ks-impact-intro">Kokochizu became two linked products. I could demonstrate the path from a restaurant listing to an order or booking request. I still needed to know when travelers would pay for help.</p><div class="ks-impact-list">
+<div class="ks-impact-row"><div class="ks-impact-stat"><strong>15</strong><span>Travel groups interviewed</span></div><div class="ks-impact-detail"><h3>Recruit the intended audience directly</h3><p class="body-copy">I initially targeted Japanese visitors, but interviewed people comfortable speaking English. I would repeat the ordering task with Japanese travelers and compare the time and errors against their usual translation tools.</p></div></div>
+<div class="ks-impact-row"><div class="ks-impact-stat"><strong>3</strong><span>Booking details</span></div><div class="ks-impact-detail"><h3>Measure the handoff to a human</h3><p class="body-copy">The original plan was to receive requests by email and contact restaurants manually. I would measure two conversions separately. How many travelers who open booking help submit a request? Once a table is available, how many agree to pay a service fee?</p></div></div>
+</div></div>
+</section>
+</div>
+<nav data-project-navigation="kokochizu" aria-label="Other projects"></nav></main><script src="/portfolio-data.js"></script><script src="/mobile-project.js"></script><script id="detail-language-routing">(()=>{const lang="en",projects=["law-project","kol-scout","instagram-card-agent","kokochizu","tonament","chiklink","ownerbe"];const init=()=>{const group=document.querySelector(".detail-language");for(const a of (group?.querySelectorAll("a")||[])){const u=new URL(a.href);u.search=location.search;u.searchParams.delete("lang");u.hash=location.hash;a.href=u.pathname+u.search+u.hash;}for(const a of document.querySelectorAll("a[href]")){if(group?.contains(a))continue;const u=new URL(a.href,location.href);if(u.origin!==location.origin)continue;const key=u.pathname.replace(/^\/eng(?=\/|$)/,"").replace(/^\/|\/$/g,"").replace(/\.html$/,"");if(projects.includes(key)){u.pathname=(lang==="en"?"/eng/":"/")+key;a.href=u.pathname+u.search+u.hash;}else if(key===""||key==="index"){u.pathname="/eng/";u.searchParams.set("lang",lang);a.href=u.pathname+u.search+u.hash;}}};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();})();</script>
+<script id="portfolio-language-position">(()=>{const key='portfolio-language-position-v1';const main=()=>document.querySelector('main')||document.querySelector('.page')||document.body;
+const candidates=()=>[...main().querySelectorAll('h1,h2,h3,h4,p,figure,section,article,[data-case-copy]')].filter(e=>{const r=e.getBoundingClientRect();return r.height>0&&r.width>0&&getComputedStyle(e).visibility!=='hidden'});
+const sections=()=>[...main().querySelectorAll('section')].filter(e=>e.getBoundingClientRect().height>0);
+const route=u=>u.pathname.replace(/\/index\.html$/,'/').replace(/\.html$/,'').replace(/\/$/,'')||'/';
+function capture(){const y=Math.min(115,innerHeight*.2),all=candidates();const leaves=all.filter(e=>!e.matches("section,article,figure"));const near=leaves.filter(e=>Math.abs(e.getBoundingClientRect().top-y)<=36).sort((a,b)=>Math.abs(a.getBoundingClientRect().top-y)-Math.abs(b.getBoundingClientRect().top-y));const hit=near[0]||leaves.filter(e=>{const r=e.getBoundingClientRect();return r.top<=y&&r.bottom>y}).sort((a,b)=>a.getBoundingClientRect().height-b.getBoundingClientRect().height)[0]||leaves.find(e=>e.getBoundingClientRect().top>=y)||all.find(e=>e.getBoundingClientRect().top>=y);if(!hit)return {y:scrollY};const r=hit.getBoundingClientRect(),s=hit.closest('section'),sr=s?.getBoundingClientRect();return {id:hit.id||null,copy:hit.dataset.caseCopy||null,tag:hit.tagName,index:all.filter(e=>e.tagName===hit.tagName).indexOf(hit),sectionId:s?.id||null,sectionLabel:s?.getAttribute('aria-labelledby')||null,sectionIndex:sections().indexOf(s),localIndex:s?[...s.querySelectorAll(hit.tagName)].indexOf(hit):-1,offset:r.top,ratio:sr?Math.max(0,Math.min(1,(y-sr.top)/sr.height)):0,probe:y,y:scrollY};}
+function restore(a){const all=candidates(),ss=sections();let s=(a.sectionId&&document.getElementById(a.sectionId))||ss.find(e=>a.sectionLabel&&e.getAttribute('aria-labelledby')===a.sectionLabel)||ss[a.sectionIndex];let e=(a.id&&document.getElementById(a.id))||all.find(e=>a.copy&&e.dataset.caseCopy===a.copy);if(!e&&s&&a.localIndex>=0)e=s.querySelectorAll(a.tag)[a.localIndex];let top=e?scrollY+e.getBoundingClientRect().top-a.offset:s?scrollY+s.getBoundingClientRect().top+s.getBoundingClientRect().height*a.ratio-a.probe:a.y;window.scrollTo({top:Math.max(0,top),behavior:'instant'});}
+document.addEventListener('click',ev=>{const link=ev.target.closest('a[data-detail-lang]'),button=ev.target.closest('[data-home-lang]');if(ev.button!==0||ev.metaKey||ev.ctrlKey||ev.altKey||ev.shiftKey)return;if(link&&link.getAttribute('aria-current')!=='true'){try{sessionStorage.setItem(key,JSON.stringify({target:route(new URL(link.href)),time:Date.now(),anchor:capture()}));}catch(_){} }else if(button&&button.getAttribute('aria-pressed')!=='true'){const a=capture();requestAnimationFrame(()=>restore(a));}},true);
+let saved;try{saved=JSON.parse(sessionStorage.getItem(key)||'null');if(saved&&saved.target===route(location)){sessionStorage.removeItem(key)}else saved=null;}catch(_){}if(saved&&Date.now()-saved.time<30000){history.scrollRestoration='manual';let cancelled=false;const cancel=()=>{cancelled=true};for(const type of ['wheel','touchstart','pointerdown','keydown'])window.addEventListener(type,cancel,{once:true,passive:true});const run=()=>{if(!cancelled)restore(saved.anchor)};requestAnimationFrame(run);if(document.fonts)document.fonts.ready.then(()=>requestAnimationFrame(run));window.addEventListener('load',()=>requestAnimationFrame(run),{once:true});}})();</script>
+<script>(()=>{
+const mode=document.getElementById('theme-switch');
+const update=()=>mode.setAttribute('aria-label',document.documentElement.dataset.theme==='light'?'Switch to dark mode':'Switch to light mode');
+mode.addEventListener('click',update);update();
+const nav=document.querySelector('nav[data-project-navigation]');
+nav.setAttribute('aria-label','Other projects');
+nav.querySelector('.project-list-link')?.replaceChildren('All projects ↗');
+})();
 
-      <section class="project-section" aria-labelledby="interviews">
-        <p class="section-no">03 In-person interviews</p>
-        <h2 id="interviews">I spoke with 15 groups of travelers in Seongsu</h2>
-        <p class="body-copy">I spent roughly eight years working in blockchain and Web3, attending conferences around the world and working with overseas companies on listings and partnerships. My English was not fluent, but <mark>I had learned to make myself understood.</mark> I also became comfortable starting conversations with people from different countries. I decided to put those skills to use again.</p>
-        <p class="body-copy">I went to Seongsu Station near my home and introduced the idea to travelers I met on the street. I asked what was difficult about visiting restaurants in Korea and whether a service like this might help. I set a goal of speaking with five groups a day and <mark>ended up talking with 15 groups in about two days.</mark> Since I did not speak Japanese, I approached travelers who could communicate in English.</p>
-        <p class="body-copy">Three issues came up repeatedly.</p>
-        <ol class="interview-findings">
-          <li><strong>Reading menus</strong><p>Korean-language menus were difficult to understand, and menus on Naver Maps or Google Maps were sometimes shown without translation.</p></li>
-          <li><strong>Getting translations</strong><p>Many travelers were already using Google Lens or AI, but the translations were not always reliable. Having to translate each item and wait for a response was also tedious.</p></li>
-          <li><strong>Making reservations</strong><p>Reservations could require a Korean phone number, identity verification, or contacting a restaurant in Korean.</p></li>
-        </ol>
-        <div class="field-limit field-limit--interview-note">
-          <p class="body-copy">I exchanged Instagram accounts with a few interviewees, and some became potential customers or friends. But I never spoke to any Japanese travelers, despite choosing them as my primary audience. Because I had only spoken with travelers who could communicate in English, I could not assume Japanese visitors had the same needs.</p>
-          <p class="body-copy">Even so, the interviews and map comparisons gave me a starting point. I wanted to remove the <mark>repetitive work</mark> of searching and translating. For restaurants in neighborhoods popular with international visitors, the plan was to provide <strong>English and Japanese menus → food photos and descriptions → Korean pronunciation of dish names → an ordering screen to show restaurant staff</strong> in one place.</p>
-        </div>
-      </section>
 
-      <section class="project-section" aria-labelledby="mvp">
-        <p class="section-no">04 Kokochizu</p>
-        <h2 id="mvp">From restaurant discovery to ordering</h2>
-        <aside class="brand-note" aria-label="Meaning behind the name Kokochizu">
-          <img class="brand-note__logo" src="/assets/kokochizu-logo.png" width="512" height="512" alt="Kokochizu logo: a smiling, cheese-shaped map pin" loading="lazy">
-          <div class="brand-note__copy"><h3>Kokochizu <span lang="ja">ココチズ / KOKOCHIZU</span></h3>
-          <p>ココ (koko, 'here') + チズ (chizu, 'map'). A friendly, Japanese-inspired local discovery service built around the idea of 'There's a good place right here.'</p></div>
-        </aside>
-        <p class="body-copy">Using what I learned from the interviews, I started building Kokochizu, a web app designed to make restaurant discovery easier for travelers. Covering all of Korea from the outset would have been too ambitious, so I began with Hongdae and Seongsu, two popular neighborhoods for international visitors. Because I could not easily define a specific English-speaking audience, I chose Japanese travelers as my initial focus. Visitors can browse menus and prices in English or Japanese and move on to reservation assistance if needed.</p>
-
-        <div class="feature-story">
-          <div class="feature-copy">
-            <p class="feature-label">01 Explore by area and cuisine</p>
-            <h3>Discover restaurants in Seongsu and Hongdae</h3>
-            <p class="body-copy">Visitors choose Seongsu or Hongdae to see restaurant photos, signature dishes, and prices together. Filtering by cuisine helps them compare options more easily.</p>
-            <p class="body-copy">During the interviews, travelers mentioned <mark>poor translations from Google Lens and other AI tools, and the delay involved in getting responses</mark> as recurring frustrations. I organized menu information in English and Japanese in advance, so travelers would not have to repeat the same translation steps for every restaurant.</p>
-          </div>
-          <figure class="mobile-demo region-list-demo" data-mobile-demo="">
-            <div class="mobile-demo__screen"><img src="/assets/kokochizu-region-lists-poster.png" data-poster="/assets/kokochizu-region-lists-poster.png" data-motion="/assets/kokochizu-region-lists.webp" width="390" height="782" alt="Current app demo showing users switching between Seongsu and Hongdae restaurant listings, scrolling through photos, signature dishes, and prices" loading="lazy"></div>
-            <figcaption>Browsing restaurant listings in Seongsu and Hongdae</figcaption>
-          </figure>
-        </div>
-
-        <div class="feature-story">
-          <div class="feature-copy">
-            <p class="feature-label">02 Menu translation and ordering</p>
-            <h3>Menus in English and Japanese, with a Korean ordering screen</h3>
-            <p class="body-copy">I organized dish names and prices in English and Japanese so travelers could read them directly on each restaurant page without needing a separate translation tool.</p>
-            <p class="body-copy">When they are ready to order, travelers can tap <mark>'Show to staff'</mark> to display the dish name in Korean and a simple phrase meaning 'One of these, please.' They can show the screen directly to a staff member.</p>
-          </div>
-          <figure class="mobile-demo" data-mobile-demo="">
-            <div class="mobile-demo__screen"><img src="/assets/kokochizu-buo-menu-poster.png" data-poster="/assets/kokochizu-buo-menu-poster.png" data-motion="/assets/kokochizu-buo-menu-demo.webp" width="390" height="844" alt="Current Kokochizu demo showing the Buo Sanghoe Euljiro location, menu scrolling, yen prices, list view, and a Korean phrase to show staff when ordering" loading="lazy"></div>
-            <figcaption>Buo Sanghoe, Euljiro: viewing the menu and ordering</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="project-section" aria-labelledby="booking">
-        <p class="section-no">05 Connecting services</p>
-        <h2 id="booking">Connecting content, maps, and reservations</h2>
-        <p class="body-copy">I designed Kokochizu as a free restaurant map. It made discovery easier, but the map alone offered no clear revenue model. Interviewees had also described how reservations could require Korean phone numbers, identity verification, or contacting restaurants in Korean. To address this and explore a potential revenue stream, I built Daijobu, a separate reservation assistance service.</p>
-        <p class="body-copy">I used the <a href="/eng/instagram-card-agent">AI Instagram carousel agent</a> I had built to create restaurant content designed to guide interested travelers to <a href="https://mapforyou.vercel.app/" target="_blank" rel="noopener noreferrer">Kokochizu</a> and <a href="https://booking-daijoubu.vercel.app/" target="_blank" rel="noopener noreferrer">Daijobu</a>. Travelers who found a restaurant on Kokochizu could also move directly to Daijobu if they needed help making a reservation.</p>
-        <p class="body-copy">Together, the three services were designed to attract travelers with content, help them explore restaurants on the map, and <mark><strong>offer fee-based reservation assistance</strong></mark>.</p>
-        <div class="service-network" role="group" aria-labelledby="service-network-title" aria-describedby="service-network-description">
-          <h3 class="service-network__heading" id="service-network-title">How the three services work together</h3>
-          <p id="service-network-description" hidden="">Restaurant content introduces visitors to Kokochizu and Daijobu. Kokochizu also links to Daijobu when booking help is needed, with a service fee as the proposed revenue model.</p>
-          <div class="network-stage">
-<svg class="network-art network-art--desktop" viewBox="0 0 1169 500" aria-hidden="true">
-              <defs>
-                <marker id="signal-d-map-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="network-arrow" fill="#ff8c0b" d="M1 1 L9 5 L1 9 L3 5 Z"></path></marker>
-<marker id="signal-d-booking-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="network-arrow" fill="#087dff" d="M1 1 L9 5 L1 9 L3 5 Z"></path></marker>
-<marker id="signal-d-relay-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="network-arrow" fill="#087dff" d="M1 1 L9 5 L1 9 L3 5 Z"></path></marker>
-<marker id="signal-d-revenue-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="network-arrow" fill="#087dff" d="M1 1 L9 5 L1 9 L3 5 Z"></path></marker>
-                <linearGradient id="signal-d-blend" x1="0" x2="1"><stop stop-color="#ff8c0b"></stop><stop offset="1" stop-color="#087dff"></stop></linearGradient>
-              </defs>
-              <g class="network-route" data-role="map" data-phase="feed">
-                <path class="network-line" d="M458 300 H306" stroke="#ff8c0b" marker-end="url(#signal-d-map-arrow)"></path>
-                <path class="network-energy" d="M458 300 H306" pathLength="100" stroke="#ff8c0b"></path>
-                <g class="network-signal" fill="#ff8c0b">
-                  <circle class="network-signal__halo" r="7"></circle>
-                  <circle class="network-signal__tail" r=".8" opacity=".16"></circle>
-                  <circle class="network-signal__tail" r="1.2" opacity=".28"></circle>
-                  <circle class="network-signal__tail" r="1.7" opacity=".45"></circle>
-                  <circle class="network-signal__tail" r="2.2" opacity=".67"></circle>
-                  <circle class="network-signal__head" r="3.1"></circle>
-                  <circle class="network-signal__core" r="1.1"></circle>
-                </g>
-              </g>
-              <g class="network-route" data-role="booking" data-phase="feed">
-                <path class="network-line" d="M710 300 H838" stroke="#087dff" marker-end="url(#signal-d-booking-arrow)"></path>
-                <path class="network-energy" d="M710 300 H838" pathLength="100" stroke="#087dff"></path>
-                <g class="network-signal" fill="#087dff">
-                  <circle class="network-signal__halo" r="7"></circle>
-                  <circle class="network-signal__tail" r=".8" opacity=".16"></circle>
-                  <circle class="network-signal__tail" r="1.2" opacity=".28"></circle>
-                  <circle class="network-signal__tail" r="1.7" opacity=".45"></circle>
-                  <circle class="network-signal__tail" r="2.2" opacity=".67"></circle>
-                  <circle class="network-signal__head" r="3.1"></circle>
-                  <circle class="network-signal__core" r="1.1"></circle>
-                </g>
-              </g>
-              <g class="network-route" data-role="relay" data-phase="relay">
-                <path class="network-line" d="M256 202 C463 9 711 9 885 195" stroke="url(#signal-d-blend)" marker-end="url(#signal-d-relay-arrow)"></path>
-                <path class="network-energy" d="M256 202 C463 9 711 9 885 195" pathLength="100" stroke="url(#signal-d-blend)"></path>
-                <g class="network-signal" fill="url(#signal-d-blend)">
-                  <circle class="network-signal__halo" r="7"></circle>
-                  <circle class="network-signal__tail" r=".8" opacity=".16"></circle>
-                  <circle class="network-signal__tail" r="1.2" opacity=".28"></circle>
-                  <circle class="network-signal__tail" r="1.7" opacity=".45"></circle>
-                  <circle class="network-signal__tail" r="2.2" opacity=".67"></circle>
-                  <circle class="network-signal__head" r="3.1"></circle>
-                  <circle class="network-signal__core" r="1.1"></circle>
-                </g>
-              </g>
-              <g class="network-route" data-role="revenue" data-phase="revenue">
-                <path class="network-line" d="M1034 199 Q1063 173 1083 149" stroke="#087dff" marker-end="url(#signal-d-revenue-arrow)"></path>
-                <path class="network-energy" d="M1034 199 Q1063 173 1083 149" pathLength="100" stroke="#087dff"></path>
-                <g class="network-signal" fill="#087dff">
-                  <circle class="network-signal__halo" r="7"></circle>
-                  <circle class="network-signal__tail" r=".8" opacity=".16"></circle>
-                  <circle class="network-signal__tail" r="1.2" opacity=".28"></circle>
-                  <circle class="network-signal__tail" r="1.7" opacity=".45"></circle>
-                  <circle class="network-signal__tail" r="2.2" opacity=".67"></circle>
-                  <circle class="network-signal__head" r="3.1"></circle>
-                  <circle class="network-signal__core" r="1.1"></circle>
-                </g>
-              </g>
-              <text class="network-label" x="584" y="39">Visitors</text>
-              <text class="network-label" x="385" y="338">Visitors</text>
-              <text class="network-label" x="771" y="338">Visitors</text>
-              <text class="network-label" x="1081" y="121">Service fee</text>
-            </svg>
-<svg class="network-art network-art--mobile" viewBox="0 0 360 385" aria-hidden="true">
-              <defs>
-                <marker id="signal-m-map-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="network-arrow" fill="#ff8c0b" d="M1 1 L9 5 L1 9 L3 5 Z"></path></marker>
-<marker id="signal-m-booking-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="network-arrow" fill="#087dff" d="M1 1 L9 5 L1 9 L3 5 Z"></path></marker>
-<marker id="signal-m-relay-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="network-arrow" fill="#087dff" d="M1 1 L9 5 L1 9 L3 5 Z"></path></marker>
-<marker id="signal-m-revenue-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="network-arrow" fill="#087dff" d="M1 1 L9 5 L1 9 L3 5 Z"></path></marker>
-                <linearGradient id="signal-m-blend" x1="0" x2="1"><stop stop-color="#ff8c0b"></stop><stop offset="1" stop-color="#087dff"></stop></linearGradient>
-              </defs>
-              <g class="network-route" data-role="map" data-phase="feed">
-                <path class="network-line" d="M139 123 Q123 150 106 181" stroke="#ff8c0b" marker-end="url(#signal-m-map-arrow)"></path>
-                <path class="network-energy" d="M139 123 Q123 150 106 181" pathLength="100" stroke="#ff8c0b"></path>
-                <g class="network-signal" fill="#ff8c0b">
-                  <circle class="network-signal__halo" r="7"></circle>
-                  <circle class="network-signal__tail" r=".8" opacity=".16"></circle>
-                  <circle class="network-signal__tail" r="1.2" opacity=".28"></circle>
-                  <circle class="network-signal__tail" r="1.7" opacity=".45"></circle>
-                  <circle class="network-signal__tail" r="2.2" opacity=".67"></circle>
-                  <circle class="network-signal__head" r="3.1"></circle>
-                  <circle class="network-signal__core" r="1.1"></circle>
-                </g>
-              </g>
-              <g class="network-route" data-role="booking" data-phase="feed">
-                <path class="network-line" d="M221 123 Q238 150 254 181" stroke="#087dff" marker-end="url(#signal-m-booking-arrow)"></path>
-                <path class="network-energy" d="M221 123 Q238 150 254 181" pathLength="100" stroke="#087dff"></path>
-                <g class="network-signal" fill="#087dff">
-                  <circle class="network-signal__halo" r="7"></circle>
-                  <circle class="network-signal__tail" r=".8" opacity=".16"></circle>
-                  <circle class="network-signal__tail" r="1.2" opacity=".28"></circle>
-                  <circle class="network-signal__tail" r="1.7" opacity=".45"></circle>
-                  <circle class="network-signal__tail" r="2.2" opacity=".67"></circle>
-                  <circle class="network-signal__head" r="3.1"></circle>
-                  <circle class="network-signal__core" r="1.1"></circle>
-                </g>
-              </g>
-              <g class="network-route" data-role="relay" data-phase="relay">
-                <path class="network-line" d="M127 246 C159 246 201 246 233 246" stroke="url(#signal-m-blend)" marker-end="url(#signal-m-relay-arrow)"></path>
-                <path class="network-energy" d="M127 246 C159 246 201 246 233 246" pathLength="100" stroke="url(#signal-m-blend)"></path>
-                <g class="network-signal" fill="url(#signal-m-blend)">
-                  <circle class="network-signal__halo" r="7"></circle>
-                  <circle class="network-signal__tail" r=".8" opacity=".16"></circle>
-                  <circle class="network-signal__tail" r="1.2" opacity=".28"></circle>
-                  <circle class="network-signal__tail" r="1.7" opacity=".45"></circle>
-                  <circle class="network-signal__tail" r="2.2" opacity=".67"></circle>
-                  <circle class="network-signal__head" r="3.1"></circle>
-                  <circle class="network-signal__core" r="1.1"></circle>
-                </g>
-              </g>
-              <g class="network-route" data-role="revenue" data-phase="revenue">
-                <path class="network-line" d="M315 286 Q332 308 340 328" stroke="#087dff" marker-end="url(#signal-m-revenue-arrow)"></path>
-                <path class="network-energy" d="M315 286 Q332 308 340 328" pathLength="100" stroke="#087dff"></path>
-                <g class="network-signal" fill="#087dff">
-                  <circle class="network-signal__halo" r="7"></circle>
-                  <circle class="network-signal__tail" r=".8" opacity=".16"></circle>
-                  <circle class="network-signal__tail" r="1.2" opacity=".28"></circle>
-                  <circle class="network-signal__tail" r="1.7" opacity=".45"></circle>
-                  <circle class="network-signal__tail" r="2.2" opacity=".67"></circle>
-                  <circle class="network-signal__head" r="3.1"></circle>
-                  <circle class="network-signal__core" r="1.1"></circle>
-                </g>
-              </g>
-              <text class="network-label" x="84" y="151">Visitors</text>
-              <text class="network-label" x="278" y="151">Visitors</text>
-              <text class="network-label" x="180" y="269">Visitors</text>
-              <text class="network-label" x="312" y="352">Service fee</text>
-            </svg>
-            <a class="network-node network-node--map" href="https://mapforyou.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open the Kokochizu map in a new tab">
-              <svg class="network-surface" viewBox="0 0 240 240" aria-hidden="true">
-                <defs>
-                  <radialGradient id="surface-map" cx="30%" cy="23%" r="95%"><stop offset="0" stop-color="#ff980b"></stop><stop offset=".45" stop-color="#ff8500"></stop><stop offset="1" stop-color="#ee7000"></stop></radialGradient>
-                  <filter id="grain-map" x="0" y="0" width="240" height="240" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-                    <feTurbulence type="fractalNoise" baseFrequency=".68 .2" numOctaves="3" seed="19" result="noise"></feTurbulence>
-                    <feColorMatrix in="noise" type="saturate" values="0" result="mono"></feColorMatrix>
-                    <feColorMatrix in="mono" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .42 0" result="grain"></feColorMatrix>
-                    <feBlend in="SourceGraphic" in2="grain" mode="soft-light" result="textured"></feBlend>
-                    <feComposite in="textured" in2="SourceAlpha" operator="in"></feComposite>
-                  </filter>
-                </defs>
-                <circle cx="120" cy="120" r="116" fill="url(#surface-map)" filter="url(#grain-map)"></circle>
-                <circle cx="120" cy="120" r="115.5" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width=".8"></circle>
-              </svg>
-              <span class="network-node__copy"><strong class="network-node__title">Map app</strong><span class="network-node__name">Kokochizu</span></span>
-            </a>
-            <a class="network-node network-node--agent" href="/eng/instagram-card-agent" aria-label="View the AI Instagram carousel agent project">
-              <svg class="network-surface" viewBox="0 0 240 240" aria-hidden="true">
-                <defs>
-                  <radialGradient id="surface-agent" cx="30%" cy="23%" r="95%"><stop offset="0" stop-color="#a6a7a6"></stop><stop offset=".55" stop-color="#939594"></stop><stop offset="1" stop-color="#797d7d"></stop></radialGradient>
-                  <filter id="grain-agent" x="0" y="0" width="240" height="240" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-                    <feTurbulence type="fractalNoise" baseFrequency=".68 .2" numOctaves="3" seed="31" result="noise"></feTurbulence>
-                    <feColorMatrix in="noise" type="saturate" values="0" result="mono"></feColorMatrix>
-                    <feColorMatrix in="mono" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .42 0" result="grain"></feColorMatrix>
-                    <feBlend in="SourceGraphic" in2="grain" mode="soft-light" result="textured"></feBlend>
-                    <feComposite in="textured" in2="SourceAlpha" operator="in"></feComposite>
-                  </filter>
-                </defs>
-                <circle cx="120" cy="120" r="116" fill="url(#surface-agent)" filter="url(#grain-agent)"></circle>
-                <circle cx="120" cy="120" r="115.5" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width=".8"></circle>
-              </svg>
-              <span class="network-node__copy"><strong class="network-node__title">AI Agent</strong><span class="network-node__name">Instagram<br>carousel content</span></span>
-            </a>
-            <a class="network-node network-node--booking" href="https://booking-daijoubu.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open the Daijobu reservation service in a new tab">
-              <svg class="network-surface" viewBox="0 0 240 240" aria-hidden="true">
-                <defs>
-                  <radialGradient id="surface-booking" cx="30%" cy="23%" r="95%"><stop offset="0" stop-color="#158cff"></stop><stop offset=".45" stop-color="#0076ff"></stop><stop offset="1" stop-color="#005ce2"></stop></radialGradient>
-                  <filter id="grain-booking" x="0" y="0" width="240" height="240" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-                    <feTurbulence type="fractalNoise" baseFrequency=".68 .2" numOctaves="3" seed="47" result="noise"></feTurbulence>
-                    <feColorMatrix in="noise" type="saturate" values="0" result="mono"></feColorMatrix>
-                    <feColorMatrix in="mono" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .42 0" result="grain"></feColorMatrix>
-                    <feBlend in="SourceGraphic" in2="grain" mode="soft-light" result="textured"></feBlend>
-                    <feComposite in="textured" in2="SourceAlpha" operator="in"></feComposite>
-                  </filter>
-                </defs>
-                <circle cx="120" cy="120" r="116" fill="url(#surface-booking)" filter="url(#grain-booking)"></circle>
-                <circle cx="120" cy="120" r="115.5" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width=".8"></circle>
-              </svg>
-              <span class="network-node__copy"><strong class="network-node__title">Booking app</strong><span class="network-node__name">Daijobu</span></span>
-            </a>
-          </div>
-          <script>
-          (() => {
-            const diagram = document.querySelector('.service-network');
-            const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-            const compact = matchMedia('(max-width: 640px)');
-            const nodes = Object.fromEntries(['agent', 'map', 'booking'].map(name => [name, diagram.querySelector('.network-node--' + name)]));
-            const scenes = [...diagram.querySelectorAll('.network-art')].map(svg => {
-              const mobile = svg.classList.contains('network-art--mobile');
-              return { mobile, routes: [...svg.querySelectorAll('.network-route')].map(group => {
-                const role = group.dataset.role, path = group.querySelector('.network-line');
-                const energy = group.querySelector('.network-energy'), signal = group.querySelector('.network-signal');
-                const count = role === 'relay' && !mobile ? 4 : 2;
-                const packets = Array.from({length: count}, (_, i) => {
-                  const e = i ? energy.cloneNode(true) : energy;
-                  const s = i ? signal.cloneNode(true) : signal;
-                  if (i) { group.insertBefore(e, signal); group.append(s); }
-                  return {energy: e, signal: s, head: [...s.querySelectorAll('.network-signal__head,.network-signal__core,.network-signal__halo')], tails: [...s.querySelectorAll('.network-signal__tail')]};
-                });
-                const durations = mobile ? {map: 800, booking: 800, relay: 750, revenue: 600} : {map: 850, booking: 800, relay: 1750, revenue: 650};
-                return {role, path, length: path.getTotalLength(), packets, duration: durations[role], offset: {map: 0, booking: .28, relay: .12, revenue: .36}[role]};
-              })};
-            });
-            const position = (el, point) => el.setAttribute('transform', `translate(${point.x.toFixed(2)} ${point.y.toFixed(2)})`);
-            let visible = false, frame = 0, previous = 0, elapsed = 0;
-            function draw(now) {
-              if (previous) elapsed += Math.min(now - previous, 64);
-              previous = now;
-              const pulse = {agent: .12, map: .08, booking: .08};
-              for (const scene of scenes) {
-                if (scene.mobile !== compact.matches) continue;
-                for (const route of scene.routes) {
-                  route.packets.forEach((packet, i) => {
-                    const p = (elapsed / route.duration + i / route.packets.length + route.offset) % 1;
-                    const opacity = Math.min(1, p / .04, (1 - p) / .035);
-                    packet.signal.style.opacity = opacity.toFixed(3);
-                    packet.energy.style.opacity = (.72 * opacity).toFixed(3);
-                    const tailStart = Math.max(0, p - .14);
-                    packet.energy.setAttribute('stroke-dasharray', `${(Math.max(.001, p - tailStart) * 100).toFixed(2)} 100`);
-                    packet.energy.setAttribute('stroke-dashoffset', (-tailStart * 100).toFixed(2));
-                    const point = route.path.getPointAtLength(p * route.length);
-                    packet.head.forEach(el => position(el, point));
-                    packet.tails.forEach((el, j) => position(el, route.path.getPointAtLength(Math.max(0, p - (.11 - j * .023)) * route.length)));
-                    if (route.role === 'relay') {
-                      const rgb = [255 + (8 - 255) * p, 140 + (125 - 140) * p, 11 + (255 - 11) * p].map(Math.round);
-                      packet.signal.setAttribute('fill', `rgb(${rgb.join(',')})`);
-                    }
-                    if (p > .76) {
-                      const response = Math.sin((p - .76) / .24 * Math.PI) ** 2 * .28;
-                      if (route.role === 'map') pulse.map = Math.max(pulse.map, response);
-                      if (route.role === 'booking' || route.role === 'relay') pulse.booking = Math.max(pulse.booking, response);
-                    }
-                    if ((route.role === 'map' || route.role === 'booking') && p < .2) pulse.agent = Math.max(pulse.agent, Math.sin(p / .2 * Math.PI) ** 2 * .24);
-                  });
-                }
-              }
-              for (const name of Object.keys(pulse)) nodes[name].style.setProperty('--node-pulse', pulse[name].toFixed(3));
-              frame = requestAnimationFrame(draw);
-            }
-            function sync() {
-              const running = visible && !document.hidden && !reduce.matches;
-              diagram.classList.toggle('is-running', running);
-              if (running && !frame) { previous = 0; frame = requestAnimationFrame(draw); }
-              if (!running && frame) { cancelAnimationFrame(frame); frame = 0; previous = 0; }
-            }
-            if ('IntersectionObserver' in window) new IntersectionObserver(entries => { visible = entries[0].isIntersecting; sync(); }, {threshold: .2}).observe(diagram);
-            else { visible = true; sync(); }
-            document.addEventListener('visibilitychange', sync);
-            reduce.addEventListener('change', sync);
-          })();
-          </script>
-        </div>
-
-        <div class="feature-story">
-          <div class="feature-copy">
-            <p class="feature-label">Kokochizu map → Daijobu reservations</p>
-            <h3>From discovery to reservation</h3>
-            <p class="body-copy">When a traveler finds a restaurant on Kokochizu and needs a reservation, they can move to Daijobu. Rather than putting every feature in one app, I kept discovery and booking as separate services. Passing restaurant details between them helps make the transition straightforward.</p>
-            <p class="body-copy">Travelers submit their preferred date, party size, and contact details. The request reaches my email. I then contact the restaurant directly to arrange the reservation and share the outcome with the traveler.</p>
-            <a class="text-link" href="https://booking-daijoubu.vercel.app/" target="_blank" rel="noopener noreferrer">View Daijobu booking service ↗</a>
-          </div>
-          <figure class="mobile-demo" data-mobile-demo="">
-            <div class="mobile-demo__screen"><img src="/assets/kokochizu-booking-poster.png" data-poster="/assets/kokochizu-booking-poster.png" data-motion="/assets/kokochizu-booking-scroll.webp" width="390" height="844" alt="Mobile demo of the reservation request form showing the restaurant URL, requested date and time, and party-size fields" loading="lazy"></div>
-            <figcaption>Daijobu reservation request screen</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="project-section" aria-labelledby="reflection">
-        <p class="section-no">06 Reflections</p>
-        <h2 id="reflection">A clear problem, an untested audience</h2>
-        <p class="body-copy">Travelers I met in Seongsu were already using translation tools. Even so, menus could be hard to understand and waiting for translations took effort. I realized that having a feature available is not the same as making it convenient during a trip.</p>
-        <ul class="lesson-journal">
-          <li><span class="lesson-label">Interview limitations</span><div><h3>Fifteen interviews did not prove demand among Japanese travelers</h3><p class="body-copy">I approached travelers who could speak English, which limited the perspectives I heard. More importantly, I had not tested the service with Japanese travelers, my intended primary audience. I still needed to watch how they would actually use it before drawing conclusions about demand.</p></div></li>
-          <li><span class="lesson-label">Competitive landscape</span><div><h3>The product needed a reason to exist as maps and AI improved</h3><p class="body-copy">As AI translation improved and Google Maps evolved in Korea, I started questioning how long a service built only to fill gaps in other tools would remain useful. The more lasting value, I felt, was helping travelers move from choosing a restaurant to ordering and booking with less effort.</p></div></li>
-          <li><span class="lesson-label">What to validate next</span><div><h3>Convenience alone does not mean people will book</h3><p class="body-copy">Hearing complaints about menus was not enough to conclude that travelers would keep using Kokochizu or request paid booking help. I still needed to see whether restaurant discovery led to visits or reservation requests, and where people dropped off.</p></div></li>
-        </ul>
-      </section>
-    </div>
-    <nav data-project-navigation="kokochizu" aria-label="Other projects"><a href="/eng/tonament">Tonament ↗</a><a class="project-list-link" href="/eng">All projects ↗</a><span class="portfolio-copyright">© Leo Park 2026</span></nav>
-  </main>
-
-  <script src="/portfolio-data.js"></script>
-  <script src="/mobile-project.js"></script>
-  <script src="/kokochizu-i18n.js"></script>
-
-  <script>
-    (() => {
-      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-      const demos = [...document.querySelectorAll('[data-mobile-demo]')].map(figure => {
-        const img = figure.querySelector('img');
-        const demo = {figure, img, visible: false, playing: false};
-        demo.sync = () => {
-          const playing = demo.visible && !reduceMotion.matches;
-          if (playing !== demo.playing) img.src = playing ? img.dataset.motion : img.dataset.poster;
-          demo.playing = playing;
-        };
-        return demo;
-      });
-      if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(entries => {
-          for (const entry of entries) {
-            const demo = demos.find(item => item.figure === entry.target);
-            demo.visible = entry.isIntersecting;
-            demo.sync();
-          }
-        }, {threshold: .2});
-        demos.forEach(demo => observer.observe(demo.figure));
-      } else demos.forEach(demo => { demo.visible = true; demo.sync(); });
-      reduceMotion.addEventListener('change', () => demos.forEach(demo => demo.sync()));
-    })();
-  </script>
-</body>
-</html>
+(()=>{const c=document.querySelector('.ig-canvas'),s=c?.querySelector('.ig-wires');if(!s)return;
+const draw=()=>{const b=c.getBoundingClientRect();if(!b.width||!b.height)return;
+const pos=id=>{const r=document.getElementById(id).getBoundingClientRect();return {x:r.left-b.left,y:r.top-b.top,w:r.width,h:r.height}};
+const p=pos('ig-trigger'),g=pos('ig-generate'),q=pos('ig-condition'),a=pos('ig-make'),z=pos('ig-publish'),h=pos('ig-hold'),yes=pos('ig-yes'),no=pos('ig-no');
+const mid=r=>r.y+r.h/2, bottom=r=>r.y+r.h, center=r=>r.x+r.w/2;
+const path=(d,end=false)=>'<path d="'+d+'"'+(end?' marker-end="url(#ig-arrow)"':'')+'/>';
+const trunk=p.x+14, branch=q.x+8, r=6;
+const join=(x,y,ex,ey)=>'M '+x+' '+y+' V '+(ey-r)+' Q '+x+' '+ey+' '+(x+r)+' '+ey+' H '+ex;
+const row=(from,label,target)=>path('M '+from+' '+mid(target)+' H '+(label.x-2))+path('M '+(label.x+label.w+2)+' '+mid(target)+' H '+(target.x-4),true);
+s.setAttribute('viewBox','0 0 '+b.width+' '+b.height);
+s.innerHTML='<defs><marker id="ig-arrow" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="10" refX="7" refY="5" orient="auto"><path d="M2 2 L7 5 L2 8"/></marker></defs>'+
+path(join(trunk,bottom(p),g.x-4,mid(g)),true)+
+path('M '+(g.x+14)+' '+bottom(g)+' V '+(q.y-4),true)+
+path('M '+branch+' '+bottom(q)+' V '+(mid(h)-r)+' Q '+branch+' '+mid(h)+' '+(branch+r)+' '+mid(h)+' H '+(no.x-2))+
+row(branch,yes,a)+path('M '+(no.x+no.w+2)+' '+mid(h)+' H '+(h.x-4),true)+
+(z.x>a.x+a.w?path('M '+(a.x+a.w+4)+' '+mid(a)+' H '+(z.x-4),true):path('M '+center(a)+' '+(bottom(a)+3)+' V '+(z.y-4),true));
+};new ResizeObserver(draw).observe(c);new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['lang','data-theme']});document.fonts?.ready.then(draw);window.addEventListener('resize',draw);draw();})();
+</script>
+</body></html>

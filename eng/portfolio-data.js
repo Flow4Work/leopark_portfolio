@@ -7,7 +7,7 @@ window.PORTFOLIO_WEB_SERVICES = [
     id: "law-project",
     name: "Law Map",
     initials: "LAW",
-    href: "/law-project",
+    href: "/eng/law-project",
     type: "AI 법률 안내",
     description: "법적 절차와 예상 기간을 한눈에",
     previewLabel: "내 상황에 맞는 법적 절차와 예상 기간",
@@ -18,22 +18,22 @@ window.PORTFOLIO_WEB_SERVICES = [
     id: "kol-scout",
     name: "KOL Scout",
     initials: "TK",
-    href: "/kol-scout",
+    href: "/eng/kol-scout",
     type: "AI KOL 스카우터",
     description: "일본·대만 KOL 발굴과 협업 운영",
     previewLabel: "KOL 발굴부터 협업 운영까지",
-    webImage: "./assets/kol-scout-v3-screen.png",
-    previewDemo: "/assets/scout-demo.html",
+    webImage: "/assets/kol-scout-v3-eng-screen.png",
+    previewDemo: "./assets/scout-demo.html",
     icon: "./assets/home-kol-icon.webp"
   },
   {
     id: "instagram-card-agent",
     name: "Instagram Card Agent",
     initials: "IG",
-    href: "/instagram-card-agent",
-    type: "AI Content Automation",
-    description: "Restaurant discovery and Japanese carousel production",
-    previewLabel: "From local discovery to reviewed Instagram carousels",
+    href: "/eng/instagram-card-agent",
+    type: "AI 콘텐츠 자동화",
+    description: "일본어 맛집 카드뉴스 제작",
+    previewLabel: "인스타그램 카드뉴스 자동 제작",
     webImage: "./assets/instagram-card-agent-1.webp",
     demoSlides: [
       "./assets/instagram-card-agent-slide-1.webp",
@@ -48,9 +48,9 @@ window.PORTFOLIO_WEB_SERVICES = [
 window.PORTFOLIO_MOBILE_SERVICES = [
   {
     id: "kokochizu",
-    name: "코코치즈",
+    name: "Kokochizu",
     initials: "K",
-    href: "/kokochizu",
+    href: "/eng/kokochizu",
     type: "외국인 여행 서비스",
     description: "맛집 지도와 예약 대행",
     previewLabel: "맛집 지도와 예약 대행",
@@ -61,24 +61,24 @@ window.PORTFOLIO_MOBILE_SERVICES = [
     id: "tonament",
     name: "Tonament",
     initials: "T",
-    href: "/tonament",
+    href: "/eng/tonament",
     type: "텔레그램 미니앱",
     description: "투표하고 보상받는 게임",
     previewLabel: "투표하고 보상받는 게임",
     mobileImage: "./assets/home-tonament-preview.webp",
-    homeDemo: "/assets/tonament-home-preview-en.html",
+    previewTemplate: "tonament-tap-preview",
     icon: "./assets/chiklink-logo.webp"
   },
   {
     id: "chiklink",
     name: "ChikLink",
     initials: "C",
-    href: "/chiklink",
+    href: "/eng/chiklink",
     type: "텔레그램 미니앱",
     description: "친구 초대와 링크 홍보",
     previewLabel: "친구 초대와 링크 홍보",
     mobileImage: "./assets/home-chiklink-draw-reference.png",
-    homeDemo: "/assets/chiklink-home-preview.html",
+    previewTemplate: "chiklink-draw-preview",
     previewTitle: "ChikLink 알이 흔들리는 DRAW 화면 미리보기",
     icon: "./assets/tonament-logo.webp"
   },
@@ -86,7 +86,7 @@ window.PORTFOLIO_MOBILE_SERVICES = [
     id: "ownerbe",
     name: "OwnerBe",
     initials: "O",
-    href: "/ownerbe",
+    href: "/eng/ownerbe",
     type: "콘텐츠 커뮤니티",
     description: "광고 수익을 나누는 곳",
     previewLabel: "광고 수익을 나누는 곳",
@@ -118,12 +118,11 @@ window.PORTFOLIO_MOBILE_SERVICES = [
   `;
   document.head.append(style);
   mounts.forEach(nav => {
-    if (location.pathname.startsWith('/eng/') && nav.firstElementChild) return;
     const index = projects.findIndex(project => project.id === nav.dataset.projectNavigation);
     if (index < 0) return;
     const next = projects[index + 1];
     nav.replaceChildren();
-    nav.setAttribute('aria-label', '다른 프로젝트');
+    nav.setAttribute('aria-label', 'Other projects');
     if (next) {
       const link = document.createElement('a');
       link.href = next.href || '/#project-' + next.id;
@@ -133,12 +132,22 @@ window.PORTFOLIO_MOBILE_SERVICES = [
     }
     const list = document.createElement('a');
     list.className = 'project-list-link';
-    list.href = '/';
-    list.textContent = '프로젝트 목록으로 ↗';
+    list.href = '/eng';
+    list.textContent = 'All projects';
     nav.append(list);
     const copyright = document.createElement('span');
     copyright.className = 'portfolio-copyright';
-    copyright.textContent = '© Leo Park 2026';
+    copyright.textContent = document.documentElement.lang === 'ko' ? '© 2026 박동호' : '© 2026 Dongho Park';
     nav.append(copyright);
   });
+})();
+
+// 활동 기록 비컨: 페이지가 스크립트를 다시 쓰더라도 추적이 유지되도록 함께 불러옵니다.
+(() => {
+  if (window.__portfolioActivityRequested) return;
+  window.__portfolioActivityRequested = true;
+  const script = document.createElement('script');
+  script.src = '/portfolio-activity.js';
+  script.defer = true;
+  document.head.append(script);
 })();

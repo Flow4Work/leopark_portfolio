@@ -1,15 +1,13 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
-<head>
+<html lang="en" data-theme="dark"><head>
   <script>document.documentElement.lang="en";try{localStorage.setItem("portfolio-language","en")}catch(_e){}</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090909">
-  <meta name="description" content="Tonament, a Telegram voting and rewards mini app. Product leadership across design, development, GA4 analysis, A/B testing, and partnerships with 79 mini apps.">
-  <title>Tonament | Leo Park Portfolio</title>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
-  <script>try{if(localStorage.getItem('portfolio-theme')==='light')document.documentElement.dataset.theme='light';if(localStorage.getItem('portfolio-language')==='en')document.documentElement.lang='en'}catch(e){}</script>
+  <meta name="description" content="Tonament product case study: 1M users, 79 mini app partners and $35K peak monthly revenue.">
+  <title>Tonament | Dongho Park Portfolio</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin="">
+  <script>try{if(localStorage.getItem('portfolio-theme')!=='dark')document.documentElement.dataset.theme='light';if(localStorage.getItem('portfolio-language')==='en')document.documentElement.lang='en'}catch(e){}</script>
   <link rel="stylesheet" href="/mobile-project.css">
 
 
@@ -515,17 +513,546 @@
 
 </style>
   <link rel="stylesheet" href="/portfolio-fonts.css">
-  <script src="/portfolio-activity.js" defer></script>
-  <link rel="canonical" href="https://leopark-portfolio.vercel.app/eng/tonament">
-  <link rel="alternate" hreflang="ko" href="https://leopark-portfolio.vercel.app/tonament">
-  <link rel="alternate" hreflang="en" href="https://leopark-portfolio.vercel.app/eng/tonament">
-  <meta property="og:title" content="Tonament | Leo Park Portfolio">
-  <meta property="og:description" content="Tonament, a Telegram voting and rewards mini app. Product leadership across design, development, GA4 analysis, A/B testing, and partnerships with 79 mini apps.">
-  <meta property="og:url" content="https://leopark-portfolio.vercel.app/eng/tonament">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="en_US">
-</head>
-<body>
+
+<style>
+/* Tonament editorial case study — isolated page styles */
+.project-hero.tonament-hero{margin-bottom:64px}
+.tonament-hero .subtitle{max-width:720px;font-size:clamp(18px,2.2vw,24px);line-height:1.45;color:var(--soft)}
+.hero-impact.outcome-metrics{margin:30px 0 0;padding:24px 0;border:0;border-top:1px solid var(--line);background:none;border-radius:0;gap:0;grid-template-columns:repeat(3,minmax(0,1fr))}
+.hero-impact.outcome-metrics>div{padding:0 24px;border:0;min-width:0;background:none;text-align:left}
+.hero-impact.outcome-metrics>div:first-child{padding-left:0}
+.hero-impact.outcome-metrics>div+div{border-left:1px solid var(--line)}
+.hero-impact.outcome-metrics dt{font-size:12px;line-height:1.5;color:var(--soft);margin:0 0 8px}
+.hero-impact.outcome-metrics dd{font-size:clamp(32px,5vw,52px);font-weight:650;line-height:1.12;letter-spacing:-.055em;color:var(--text);margin:0}
+.tonament-overview{margin-top:0;gap:36px;padding:24px 0}
+.tonament-responsibilities li{grid-template-columns:80px minmax(0,1fr)}
+.project-sections{gap:64px}
+.project-section:not(:first-child){border-top:1px solid var(--line);padding-top:36px}
+.project-section h2{font-size:clamp(26px,3vw,32px);line-height:1.28;letter-spacing:-.035em;margin:0 0 16px}
+.body-copy{max-width:76ch;font-size:15px;line-height:1.75;letter-spacing:-.01em}
+.section-no{font-size:12px;margin:0 0 12px;color:var(--muted)}
+.market-board{padding:24px;margin:24px 0 12px;background:transparent;border-radius:10px}
+.market-reach{margin:0;padding:0;border:0}
+.market-sources{margin-top:16px;white-space:normal}
+.case-note{font-size:12px;color:var(--soft);line-height:1.65;margin:12px 0}
+.case-note a{text-underline-offset:3px}
+.case-details{margin-top:24px;border-block:1px solid var(--line);padding:0}
+.case-details summary{padding:16px 0;cursor:pointer;font-size:14px;font-weight:600;color:var(--text)}
+.case-details summary:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.case-details .screen-design-archive,.case-details .strategy-review-figure{margin:0 0 20px}
+.case-details .screen-design-archive>h3{display:none}
+.growth-market-board{background:transparent;border-radius:10px}
+.growth-market-share__row .growth-market-share__fill{background:#77777d!important}
+.growth-market-share__row:has([style*="70%"]) .growth-market-share__fill{background:#F16464!important}
+.growth-market-tactic,.growth-market-budget{background:transparent;border:0;border-radius:0;padding:12px 0}
+.growth-market-budget{border-top:1px solid var(--line)}
+.experiment-results{margin-top:24px}
+.case-conclusion{margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
+.case-conclusion h3{font-size:20px;margin:0 0 12px;letter-spacing:-.025em}
+@media(max-width:640px){.project-hero.tonament-hero{margin-bottom:40px}.hero-impact.outcome-metrics{margin-top:24px;padding:20px 0}.hero-impact.outcome-metrics>div{padding:0 10px}.hero-impact.outcome-metrics dt{font-size:11px;min-height:33px;margin-bottom:6px}.hero-impact.outcome-metrics dd{font-size:clamp(25px,8vw,34px)}.tonament-overview{gap:18px;padding:20px 0}.project-sections{gap:42px}.project-section:not(:first-child){padding-top:26px}.body-copy{font-size:14px}.market-board{padding:18px}.case-details summary{font-size:13px}}
+</style><style>
+/* Visual QA round 1 fixes */
+.hero-impact.outcome-metrics>div{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:7px;min-height:0;border-radius:0;padding-block:0}
+.hero-impact.outcome-metrics dt{order:1;text-align:left;margin:0;min-height:0}
+.hero-impact.outcome-metrics dd{order:0;margin:0}
+.tonament-hero .tonament-responsibilities li{grid-template-columns:80px minmax(0,1fr);gap:16px}
+.growth-bar--week{background:#77777d}.growth-bar--month{background:#a1a1a7}.growth-bar--second{background:#F16464}
+.industry-note,.experiment-results{background:transparent;border-radius:0;padding:18px 0}
+.industry-note{border-top:1px solid var(--line);margin-top:20px}
+.industry-note>p{font-size:14px;color:var(--soft);line-height:1.7}
+:root[data-theme="light"] .industry-note>p{color:var(--soft)}
+.experiment-results{border-top:1px solid var(--line);margin-top:8px}
+.experiment-result{padding-block:14px}
+.strategy-review-figure__canvas img{width:100%;max-width:100%;min-width:0}
+.strategy-review-figure__canvas{overflow:hidden}
+@media(max-width:640px){
+.hero-impact.outcome-metrics>div{padding:0 10px;gap:6px;align-items:flex-start}
+.hero-impact.outcome-metrics>div:first-child{padding-left:0}
+.hero-impact.outcome-metrics dd{font-size:clamp(24px,7.4vw,32px)}
+.hero-impact.outcome-metrics dt{font-size:11px;line-height:1.45;min-height:32px}
+.tonament-hero .tonament-responsibilities li{grid-template-columns:76px minmax(0,1fr);gap:12px}
+.industry-note,.experiment-results{padding:16px 0}
+}
+</style><style>
+/* Visual QA round 2 refinements */
+html[lang="en"] .tonament-hero .tonament-responsibilities li{grid-template-columns:80px minmax(0,1fr);gap:16px}
+.experiment-results h4{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.experiment-impact{font-size:16px;font-weight:650;color:var(--text);white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(min-width:761px){.experiment-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px}.experiment-results h4{grid-column:1/-1}.experiment-result,.experiment-result+.experiment-result{margin:0;padding:12px 0;border:0}.experiment-result+.experiment-result{border-left:1px solid var(--line);padding-left:24px}}
+@media(max-width:760px){html[lang="en"] .tonament-hero .tonament-responsibilities li{grid-template-columns:minmax(0,1fr);gap:3px}.experiment-impact{font-size:14px}.experiment-result+.experiment-result{margin-top:0}}
+.token-path .token-step .node-step{border-color:var(--line);color:var(--soft)}
+.token-candidate--winner{border-color:#F16464}
+.candidate-result:not(.candidate-result--defeat){background:transparent;color:var(--text);border:1px solid var(--line)}
+:root[data-theme="light"] .candidate-result:not(.candidate-result--defeat){color:var(--text)}
+</style><style>
+/* Feedback revision: restore the three original KPI cards, preserve content layout and motion. */
+.project-hero.tonament-hero{border:0;margin-bottom:48px}
+.hero-impact.outcome-metrics{margin:26px 0 0;padding:0;border:0;gap:14px}
+.hero-impact.outcome-metrics>div,.hero-impact.outcome-metrics>div:first-child,.hero-impact.outcome-metrics>div+div{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;padding:20px 22px;min-height:116px;border:1px solid var(--line);border-radius:8px;background:transparent}
+.hero-impact.outcome-metrics dd{font-size:clamp(32px,4vw,44px);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.hero-impact.outcome-metrics dt{font-size:12px;min-height:0}
+.tonament-overview{border:0;padding:24px 0 0}
+.project-sections{gap:52px}
+.project-section:not(:first-child){border:0;padding-top:0}
+.project-section h2,.body-copy,.growth-market-board__intro h3,.growth-market-board__intro p,.market-reach__copy h3,.experiment-result p{word-break:normal;overflow-wrap:break-word;text-wrap:wrap}
+.body-copy{max-width:none;letter-spacing:-.006em}
+.case-details{border:0;margin:22px 0 0}
+.case-details summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border:1px solid var(--line);border-radius:8px;min-height:48px;background:transparent;transition:background .18s,border-color .18s}
+.case-details summary::-webkit-details-marker{display:none}
+.case-details summary:hover{background:var(--surface);border-color:var(--muted)}
+.case-expand-icon{display:grid;place-items:center;width:26px;height:26px;flex:none;color:var(--soft);transition:transform .22s ease}
+.case-expand-icon svg{width:18px;height:18px}
+.case-details[open] .case-expand-icon{transform:rotate(180deg)}
+.case-details[open]>summary{margin-bottom:16px}
+.case-details .screen-design-archive,.case-details .strategy-review-figure{margin:0}
+.strategy-review-figure__canvas a{display:block;cursor:zoom-in}
+.strategy-review-figure__canvas img{pointer-events:auto}
+.growth-market-board__top,.growth-market-budget,.industry-note,.experiment-results,.case-conclusion{border:0}
+.industry-note{padding:0;margin-top:18px}
+.experiment-results{margin-top:24px;padding:0}
+.case-conclusion{padding-top:0}
+.market-reach__copy h3{margin-bottom:10px}
+.case-motion-ready .market-comparison__fill,.case-motion-ready .growth-market-share__fill{animation:none;transform:scaleX(0);transform-origin:left}
+.case-motion-ready .case-in-view .market-comparison__fill,.case-motion-ready .case-in-view .growth-market-share__fill{animation:case-bar-enter .85s cubic-bezier(.2,.7,.2,1) both}
+.case-motion-ready .case-in-view .market-comparison__row:nth-child(2) .market-comparison__fill{animation-delay:.12s}
+.case-motion-ready .case-in-view .growth-market-share__row:nth-child(3) .growth-market-share__fill{animation-delay:.08s}
+.case-motion-ready .case-in-view .growth-market-share__row:nth-child(4) .growth-market-share__fill{animation-delay:.16s}
+.case-motion-ready .case-in-view .growth-market-share__row:nth-child(5) .growth-market-share__fill{animation-delay:.24s}
+@keyframes case-bar-enter{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-width:640px){.project-hero.tonament-hero{margin-bottom:36px}.hero-impact.outcome-metrics{gap:8px;margin-top:22px}.hero-impact.outcome-metrics>div,.hero-impact.outcome-metrics>div:first-child,.hero-impact.outcome-metrics>div+div{padding:12px 9px;min-height:92px;gap:6px}.hero-impact.outcome-metrics dd{font-size:clamp(22px,7vw,29px)}.hero-impact.outcome-metrics dt{font-size:11px;min-height:32px}.tonament-overview{padding-top:20px}.project-sections{gap:38px}.case-details summary{padding:10px 12px}.experiment-results{margin-top:22px}}
+@media(prefers-reduced-motion:reduce){.case-motion-ready .market-comparison__fill,.case-motion-ready .growth-market-share__fill{animation:none!important;transform:none!important}.case-expand-icon{transition:none}}
+
+/* Narrative-first Tonament introduction */
+.project-hero.tonament-hero{margin-bottom:64px}
+.case-intro{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:center;gap:40px}
+.case-intro-copy{min-width:0}
+.tonament-hero h1{font-size:clamp(42px,5vw,56px);line-height:1.08}
+.tonament-hero .subtitle{font-size:clamp(20px,2.25vw,26px);line-height:1.3;letter-spacing:-.035em;color:var(--text);margin:14px 0 0}
+.case-intro-description{font-size:15px;line-height:1.7;color:var(--soft);max-width:480px;margin:16px 0 0}
+.case-role-line{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-top:23px;font-size:13px;color:var(--muted)}
+.case-role-line strong{color:var(--text);font-weight:650}
+.case-scope{font-size:13px;line-height:1.65;color:var(--soft);margin:6px 0 0;max-width:460px}
+.case-intro-visual{display:flex;justify-content:center;align-items:center;gap:12px;padding:18px;background:var(--surface);border-radius:12px;min-width:0}
+.case-intro-visual img{display:block;width:calc((100% - 12px)/2);max-width:120px;height:auto;border-radius:9px;border:1px solid var(--line)}
+.case-intro-visual img:nth-child(2){transform:translateY(8px)}
+.hero-impact.outcome-metrics{margin-top:26px}
+.case-brief{margin-top:26px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:start}
+.case-brief h2{font-size:19px;font-weight:650;letter-spacing:-.025em;margin:0;grid-column:1}
+.case-brief p{font-size:15px;line-height:1.7;color:var(--soft);margin:0;grid-column:1}
+.case-read-link{grid-column:2;grid-row:1/3;align-self:center;color:var(--text);font-size:12px;font-weight:600;text-decoration:none;display:inline-flex;gap:10px;align-items:center}
+.case-read-link:hover{text-decoration:underline;text-underline-offset:4px}
+.case-read-link span{font-size:17px}
+.project-section h2{max-width:780px}
+.project-section>.body-copy strong{font-weight:650;color:var(--text)}
+.market-context-details .market-board{margin:12px 0 0}
+@media(max-width:700px){.case-intro{gap:22px;grid-template-columns:minmax(0,1fr) minmax(0,.65fr)}.case-intro-visual{padding:12px;gap:8px}.case-intro-visual img{width:calc((100% - 8px)/2)}.case-brief{grid-template-columns:1fr}.case-read-link{grid-column:1;grid-row:auto;margin-top:6px;justify-self:start}}
+@media(max-width:480px){.project-hero.tonament-hero{margin-bottom:44px}.case-intro{grid-template-columns:1fr;gap:20px}.case-intro-visual{padding:14px;gap:15px}.case-intro-visual img{width:calc((100% - 15px)/2);max-width:96px}.case-intro-description{font-size:14px;margin-top:12px}.case-role-line{margin-top:16px}.case-brief{margin-top:22px}.case-brief p{font-size:14px}.hero-impact.outcome-metrics{margin-top:18px}}
+@media(prefers-reduced-motion:reduce){.case-intro-visual img{transform:none}}
+
+
+/* Clean editorial revision: no redundant jump link or duplicate introduction. */
+.project-hero.tonament-hero{margin-bottom:48px}
+.case-intro{grid-template-columns:minmax(0,1fr) minmax(0,.65fr);gap:32px;align-items:center}
+.tonament-hero .subtitle{font-size:clamp(17px,1.8vw,21px);line-height:1.55;font-weight:450;letter-spacing:-.022em;color:var(--soft);max-width:480px;margin-top:14px}
+.case-role-line{margin-top:20px}
+.case-scope{margin-top:5px}
+.case-intro-visual{padding:0;gap:12px;background:transparent;border-radius:0}
+.case-intro-visual img{max-width:112px;border-radius:9px}
+.case-intro-visual img:nth-child(2){transform:none}
+.hero-impact.outcome-metrics{margin-top:24px}
+.project-sections{gap:48px}
+.project-section h2{font-size:clamp(23px,2.4vw,29px);line-height:1.25;margin-bottom:12px}
+.section-no{margin-bottom:8px}
+.vote-flow figcaption{min-height:0}
+@media(max-width:480px){.case-intro{grid-template-columns:1fr;gap:18px}.case-intro-visual{justify-content:flex-start;padding:0;gap:12px}.case-intro-visual img{max-width:86px}.project-hero.tonament-hero{margin-bottom:36px}.project-sections{gap:36px}.hero-impact.outcome-metrics{margin-top:20px}}
+</style><style id="detail-language-style">.language-switch.detail-language{display:inline-flex;align-items:center;justify-content:center;gap:0;min-width:0;width:max-content;height:30px;padding:2px;border:1px solid var(--line,#444);border-radius:7px;background:transparent;box-sizing:border-box;flex-shrink:0;white-space:nowrap}.detail-language a{display:flex;align-items:center;justify-content:center;line-height:24px;padding:0 8px;border-radius:4px;font-size:11px;font-weight:500;text-decoration:none;color:var(--muted,#888)}.detail-language a[aria-current="true"]{color:var(--text,#eee);background:var(--line,#444);font-weight:650}.detail-language a:focus-visible{outline:2px solid currentColor;outline-offset:2px}@media(max-width:460px){.language-switch.detail-language{height:30px}.detail-language a{font-size:10px;padding:0 5px}}</style>
+<style id="tn-refinement">
+body.pu-detail main .tonament-hero{padding:0!important;margin:0!important;max-width:none!important}
+body.pu-detail .tn-hero{position:relative;min-height:300px;display:flex;align-items:center;padding:44px 38px;box-sizing:border-box}
+.tn-hero-copy{width:68%;min-width:0}.tn-hero h1{font-size:clamp(38px,4.4vw,56px)!important;font-weight:680!important;line-height:1.1!important;letter-spacing:-.055em!important;margin:0!important}
+.tn-hero .subtitle{font-size:15px!important;line-height:1.6!important;font-weight:400!important;color:var(--muted)!important;margin:14px 0 0!important;max-width:100%!important}
+.tn-art{position:absolute;width:clamp(175px,23%,245px);right:clamp(24px,5%,56px);top:50%;transform:translateY(-50%);color:var(--muted);overflow:visible}
+.tn-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
+.tn-metric{min-width:0;padding:25px 24px;min-height:154px;box-sizing:border-box}.tn-metric+.tn-metric{border-left:1px dashed var(--line)}.tn-metric dt{font-size:12px;color:var(--muted);line-height:22px}.tn-metric dd{font-size:30px;line-height:36px;letter-spacing:-.05em;font-weight:450;margin:5px 0 6px;font-variant-numeric:tabular-nums}.tn-metric p{font-size:12px;line-height:18px;margin:0;color:var(--muted)}
+.tn-demo{min-height:88px;padding:22px 38px;display:flex;align-items:center;justify-content:space-between;gap:16px;color:var(--text);text-decoration:none;box-sizing:border-box;border-bottom:1px dashed var(--line);font-size:16px;font-weight:500}.tn-demo span:last-child{white-space:nowrap}.tn-demo:hover{background:var(--surface)}
+.tn-preview{padding:24px 38px}.tn-preview-frame{display:flex;align-items:center;justify-content:center;gap:clamp(12px,4vw,48px);width:100%;aspect-ratio:32/15;border:1px solid var(--line);border-radius:7px;box-sizing:border-box;overflow:hidden;background:var(--surface)}.tn-preview-frame a{display:flex;align-items:center;height:87%;min-width:0;max-width:28%}.tn-preview-frame img{display:block;height:100%;width:auto;max-width:100%;object-fit:contain;border-radius:12px;border:1px solid var(--line);box-sizing:border-box}
+.tn-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border-top:1px dashed var(--line)}.tn-facts div{padding:20px 24px 21px 38px}.tn-facts div+div{border-left:1px dashed var(--line)}.tn-facts dt{font-size:12px;color:var(--muted);margin:0 0 7px}.tn-facts dd{font-size:14px;font-weight:570;line-height:21px;margin:0}
+body.pu-detail main .project-sections.tn-sections{width:min(860px,calc(100% - 76px))!important;max-width:860px!important;margin:0 auto!important;padding:54px 0 0!important;display:flex!important;flex-direction:column;gap:96px!important}
+.tn-sections .project-section{width:100%;max-width:none!important;margin:0!important;padding:0!important;border:0!important}.tn-sections .section-no{font-size:12px!important;font-weight:550!important;letter-spacing:.035em!important;text-transform:uppercase;margin:0 0 12px!important;color:var(--muted)}.tn-sections .project-section h2{font-size:32px!important;line-height:1.4!important;letter-spacing:-.044em!important;font-weight:700!important;margin:0 0 18px!important}.tn-sections .body-copy{font-size:16px;line-height:1.8;letter-spacing:-.017em;font-weight:400}.tn-decision{margin:40px 0 0;min-width:0}.tn-decision:first-of-type{margin-top:18px}.tn-decision>h3{display:flex;align-items:baseline;gap:12px;font-size:20px;line-height:28px;font-weight:650;letter-spacing:-.025em;margin:0 0 10px}.tn-decision>h3 span{font-size:12px;color:var(--muted);font-weight:550;letter-spacing:.035em}.tn-decision>.body-copy{margin:0 0 16px}.tn-challenges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px;margin:24px 0 0}.tn-challenges h3{font-size:17px;font-weight:650;margin:0 0 6px}.tn-challenges p{font-size:15px;line-height:1.7;margin:0;color:var(--soft)}
+.tn-reset{position:relative;z-index:10;display:block;margin:0 auto 12px;background:none;border:1px solid var(--line);border-radius:6px;color:var(--text);padding:7px 12px;font:inherit;font-size:12px;cursor:pointer}.tn-reset:focus-visible,.tn-demo:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.tn-sections .case-note{display:none}.tn-sections figure{max-width:100%;min-width:0}.tn-sections [id]{scroll-margin-top:100px}
+@media(max-width:760px){.tn-art{display:none}.tn-hero-copy{width:100%}.tn-hero{min-height:220px;padding:30px 20px}.tn-metric{padding:16px 12px;min-height:120px}.tn-metric dd{font-size:25px}.tn-metric dt{line-height:1.4}.tn-demo{padding:18px 20px;font-size:14px;min-height:72px}.tn-preview{padding:16px 20px}.tn-facts div{padding:14px 12px}.tn-facts dd{font-size:12px}.tn-challenges{grid-template-columns:1fr;gap:24px}.tn-sections .project-section h2{font-size:25px!important}body.pu-detail main .project-sections.tn-sections{width:calc(100% - 36px)!important;padding-top:40px!important;gap:64px!important}.tn-decision{margin-top:32px}.tn-sections .body-copy{font-size:15px}}
+@media(max-width:420px){.tn-metric p{font-size:11px;line-height:1.4}.tn-metric dd{font-size:23px}.tn-facts{grid-template-columns:1fr}.tn-facts div{display:grid;grid-template-columns:80px 1fr;gap:12px}.tn-facts div+div{border-left:0}.tn-facts dt{margin:0}.tn-preview-frame{gap:12px}.tn-demo{gap:8px}.tn-demo span:last-child{white-space:normal;text-align:right}}
+body.pu-detail main .tn-hero{min-height:300px!important}.tn-metrics{min-height:154px}.tn-metric{min-height:152px}.tn-preview-frame{max-width:960px;margin-inline:auto}.tn-facts{min-height:86px}.tn-facts div{box-sizing:border-box}.tn-demo{scroll-margin-top:100px}.tn-metric dt{min-height:22px}.tn-preview-frame a{max-width:28%}.tn-hero .subtitle{max-width:100%!important}@media(max-width:760px){body.pu-detail main .tn-hero{min-height:220px!important;padding:30px 20px!important}.tn-metric{min-height:120px}.tn-metric dt{min-height:34px}.tn-preview-frame img{border-radius:7px}}
+</style><style id="tn-art-v2-css">.tn-art-v2{--tn-front:#1a1b1e;--tn-side:#101114;--tn-deck:#24262b;--tn-edge:#4c4e54;--tn-rim:#777980;width:clamp(175px,24%,248px);color:var(--muted)}html[data-theme="light"] .tn-art-v2{--tn-front:#eff0f2;--tn-side:#cbd0d6;--tn-deck:#e1e4e8;--tn-edge:#9197a1;--tn-rim:#a8aeb6}.tn-art-v2 image{image-rendering:auto}.tn-art-v2 .tn-art-choice,.tn-art-v2 .tn-art-reward,.tn-art-v2 .tn-art-vote{animation:tn-art-in 520ms cubic-bezier(.2,.75,.25,1) both;transform-box:fill-box;transform-origin:center;animation-name:tn-art-fade}.tn-art-v2 .tn-art-reward{animation-delay:90ms}.tn-art-v2 .tn-art-vote{animation-delay:170ms}@keyframes tn-art-fade{from{opacity:0}to{opacity:1}}@media(prefers-reduced-motion:reduce){.tn-art-v2 .tn-art-choice,.tn-art-v2 .tn-art-reward,.tn-art-v2 .tn-art-vote{animation:none}}</style><style>
+html{overflow-x:clip;--paper:#090909;--ink:#f5f5f5;--copy:#bdbdbf;--accent:#78acff}
+html[data-theme=light]{--paper:#fff;--ink:#151516;--copy:#505054;--accent:#145bc5}
+body{overflow-x:clip}
+body main h1{font-size:clamp(38px,4.4vw,56px)!important;line-height:1.1!important;letter-spacing:-.055em!important}
+body main .subtitle{font-size:15px!important;line-height:1.6!important;color:var(--copy)!important}
+.scoreboard,.screens{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0}
+.scoreboard>div{padding:26px clamp(15px,2vw,25px);min-width:0}
+.scoreboard dt{display:flex;align-items:center;justify-content:space-between;font-size:12px;line-height:18px;color:var(--copy);gap:6px}
+.scoreboard svg{flex:none;width:32px;height:25px;fill:none;stroke:var(--accent);stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
+.scoreboard .soft{stroke:var(--copy)}
+.scoreboard dd{font-size:31px;line-height:1.25;font-weight:530;letter-spacing:-.048em;margin:6px 0 0;color:var(--ink)}
+.scoreboard small{display:block;margin-top:6px;color:var(--copy);font-size:12px;line-height:18px;font-weight:400;letter-spacing:0}
+.screens{gap:clamp(12px,2.5vw,34px);padding:36px clamp(16px,4vw,48px);align-items:center;box-sizing:border-box;margin:auto}
+.screens>*{display:block;min-width:0;background:none;padding:0;border:0;cursor:zoom-in}
+.screens a[href^="#"]{cursor:pointer}
+.screens img,.wire img{display:block;width:100%;height:auto;border-radius:5% / 2.4%}
+.ob-slice{display:block;width:100%;aspect-ratio:351/748;overflow:hidden;position:relative}
+body .ob-slice img{position:absolute;top:0;left:calc(var(--offset) * -100% / 351);width:430.4858%;max-width:none;height:100%;max-height:none;border-radius:0}
+.viewer-content .ob-slice{width:min(340px,34vh,78vw)}
+.wire{display:block;margin:26px auto 0;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.wire img{border-radius:0}
+.reading{max-width:860px;margin:0 auto;padding:0 0 32px;color:var(--ink);text-align:left;word-break:normal}
+.reading section{margin:80px 0 0;padding:0}
+.reading :is(section,.story,figure){scroll-margin-top:105px}
+.reading h2,.reading h3,.reading h4,.reading p{margin:0;padding:0;text-wrap:pretty}
+.reading section>h2{font-size:clamp(25px,2.4vw,32px);font-weight:670;line-height:1.24;letter-spacing:-.042em;margin:9px 0 20px;text-wrap:balance}
+.reading :is(.story,.finding) h3,.reading h4{font-size:20px;line-height:28px;font-weight:650;letter-spacing:-.028em;margin-bottom:10px}
+.reading p{font-size:15px;line-height:26.25px;letter-spacing:-.009em;font-weight:400;color:var(--copy)}
+.reading p+p{margin-top:14px}
+.reading .kicker{font-size:12px;line-height:18px;letter-spacing:.06em;font-weight:550;color:var(--accent)}
+.reading a,.reading b{color:var(--accent)}
+.reading .story,.reading .finding{margin-top:40px}
+.reading .finding{display:grid;grid-template-columns:175px 1fr;gap:28px}
+.finding strong{font-size:36px;letter-spacing:-.055em;font-weight:550;line-height:1.1;color:var(--accent)}
+.reading table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;margin:26px 0 0}
+.reading :is(td,th){padding:15px 12px;text-align:right;font-weight:500}
+.reading th:first-child{text-align:left}
+.reading thead th{font-size:13px;color:var(--copy);border-bottom:1px solid var(--line,#80808055)}
+.reading tbody tr:last-child{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.reading tbody td:last-child{color:var(--accent);font-weight:650}
+.play,.duo{display:grid;grid-template-columns:260px 1fr;align-items:center;gap:clamp(26px,5vw,72px);margin:30px auto 0;max-width:750px}
+.play figure{width:100%;margin:0;position:relative}
+.duo{grid-template-columns:repeat(2,minmax(0,1fr));max-width:610px;align-items:start}
+.reading .chik-gallery,.reading .flow,.reading .chik-context-photo{margin:28px auto 0}
+.reading .chik-context-photo{max-width:650px}
+.reading .chik-context-photo img{display:block;width:100%;height:auto}
+@media(max-width:1000px){
+.scoreboard{grid-template-columns:repeat(2,minmax(0,1fr))}
+.reading{padding-inline:clamp(12px,3vw,28px)}
+}
+@media(max-width:700px){
+.screens{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:22px 12px}
+.scoreboard>div{padding:18px 12px}
+.scoreboard dt{font-size:11px;min-height:23px}
+.scoreboard svg{width:24px;height:21px}
+.scoreboard dd{font-size:26px}
+.scoreboard small{font-size:11px;line-height:16px}
+.reading section{margin-top:56px}
+.reading .finding,.play{grid-template-columns:1fr;gap:14px}
+.play figure{max-width:245px;margin:auto}
+.play{gap:30px}
+.reading .story,.reading .finding{margin-top:28px}
+.reading :is(td,th),.reading thead th{padding:12px 4px;font-size:12px}
+.duo{grid-template-columns:minmax(0,265px);justify-content:center}
+body main .subtitle{font-size:14px!important}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+body main .tn-demo span:last-child,body main .pt-demo :is(button,.pt-cta){white-space:nowrap;color:var(--accent)!important}
+body main .screens a img{aspect-ratio:428/926}
+body main .screens a[href^="#"] img{aspect-ratio:374/808}
+body main .wire img{aspect-ratio:1242/806}
+@media(max-width:700px){
+body main :is(.pt-demo,.tn-demo){display:flex!important;flex-flow:row nowrap!important;align-items:center;justify-content:space-between;min-height:78px!important;padding:16px 14px!important;gap:12px;font-size:13px!important;line-height:1.5}
+body main :is(.pt-demo,.tn-demo) :is(span,button){font-size:13px!important}
+body main .scoreboard dt{font-size:12px}
+body main .scoreboard small{font-size:12px}
+body main .scoreboard svg{width:22px}
+}
+@media(max-width:400px){.reading :is(td,th),.reading thead th{font-size:11px;padding:10px 2px}}
+@media(max-width:360px){body main .scoreboard dt{align-items:start;min-height:36px}}
+html[data-theme=light] .screens{background:#eff2f6;padding:32px 38px;gap:26px}
+html[data-theme=light] .screens:has(.ob-slice){background:#edf1f7}
+html[data-theme=light] .screens:has(a[href^="#"]){background:#f4f2ed}
+html[data-theme=light] .scoreboard dt{color:#555962}
+html[data-theme=light] .scoreboard small{color:#555962}
+.scoreboard small b{color:var(--ink);font-weight:580}
+.scoreboard dt img{height:24px;width:24px;object-fit:contain}
+.scoreboard dt svg{height:22px;width:29px}
+.scoreboard dt{min-height:24px}
+.scoreboard>div{padding-block:26px 28px}
+html[data-theme=light] .reading .kicker{color:#2159b0}
+html[data-theme=light] .reading p:not(.kicker){color:#42454c}
+html[data-theme=light] .reading .flow{background:#f2f4f8;padding:22px 18px}
+html[data-theme=light] .reading .flow h4{color:#242831}
+@media(max-width:700px){
+html[data-theme=light] .screens{padding:18px 14px;gap:16px}
+html[data-theme=light] .reading .flow{padding:14px 8px}
+.scoreboard dt img{width:21px;height:21px}
+.scoreboard>div{padding-block:16px}
+}
+@media(max-width:700px){
+.scoreboard>div{display:grid;grid-template-rows:subgrid;grid-row:span 2}
+.scoreboard dt{align-self:start}
+.scoreboard dd{align-self:start}
+body main .subtitle{text-wrap:balance}
+}
+</style><style>
+
+main .reading .ks-impact{padding-top:42px;padding-bottom:48px;border:0!important}
+.ks-impact::before,.ks-impact::after{display:none!important}
+.ks-impact .ks-impact-content{display:block;min-width:0}
+.ks-impact .ks-impact-intro{margin:0;max-width:780px}
+.ks-impact .ks-impact-list{display:grid;grid-template-columns:minmax(0,1fr);gap:34px;margin-top:34px}
+.ks-impact .ks-impact-row{display:grid;grid-template-columns:minmax(145px,190px) minmax(0,1fr);gap:36px;align-items:start;min-width:0}
+.ks-impact .ks-impact-stat{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ks-impact .ks-impact-stat strong{font-size:38px;line-height:1.1;font-weight:650;letter-spacing:-.045em;font-variant-numeric:tabular-nums;color:var(--text)}
+.ks-impact .ks-impact-stat>span{font-size:13px;line-height:1.5;font-weight:500;color:var(--muted)}
+.ks-impact .ks-impact-detail{min-width:0;padding-top:2px}
+.ks-impact .ks-impact-detail h3{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:650;letter-spacing:-.025em;line-height:1.4;margin:0 0 8px;color:var(--text)}
+.ks-impact .ks-impact-detail .body-copy{margin:0;font-size:15px;line-height:1.75;max-width:680px}
+.ks-impact .ks-impact-flag{display:block;width:21px;height:14px;flex:none;border-radius:2px;overflow:hidden}
+@media(max-width:620px){main .reading .ks-impact{padding-top:30px;padding-bottom:32px}.ks-impact .ks-impact-list{gap:28px;margin-top:28px}.ks-impact .ks-impact-row{grid-template-columns:minmax(0,1fr);gap:12px}.ks-impact .ks-impact-stat strong{font-size:34px}.ks-impact .ks-impact-detail{padding-top:0}.ks-impact .ks-impact-detail .body-copy{font-size:14px}}
+main .reading .article-section[aria-labelledby="challenge"] .scout-challenge-editorial{margin-top:20px}main .reading .scout-challenge-list{list-style:none;margin:0;padding:0;display:grid;gap:19px;max-width:780px}main .reading .scout-challenge-list li{position:relative;padding:0 0 0 18px;margin:0;min-width:0;border:0;background:none}main .reading .scout-challenge-list li::before{content:"";position:absolute;left:0;top:10px;width:5px;height:5px;border-radius:50%;background:var(--text)}main .reading .scout-challenge-list strong{display:block;font-size:16px;line-height:1.5;font-weight:600;letter-spacing:-.02em;color:var(--text);margin:0 0 3px}main .reading .scout-challenge-list p{font-size:15px;line-height:1.75;font-weight:400;letter-spacing:-.012em;color:var(--editorial-body);margin:0;overflow-wrap:break-word} @media(max-width:600px){main .reading .scout-challenge-list{gap:18px}main .reading .scout-challenge-list li{padding-left:15px}main .reading .scout-challenge-list p{font-size:15px;line-height:1.7}}main .reading{--text:var(--ink);--editorial-body:var(--copy);--muted:#999da5;box-sizing:border-box;padding:0 0 54px;margin-inline:auto;width:calc(100% - 76px);max-width:860px}
+html[data-theme=light] .reading{--ink:#1c1c1f;--editorial-body:#313131;--muted:#74777d}
+main .reading section,main .reading section.ks-impact{padding:48px 0;margin:0}
+main .reading section:first-child{padding-top:54px}
+main .reading .section-no{display:block;color:var(--muted);font-size:12px;font-weight:600;line-height:normal;letter-spacing:.015em;margin:0 0 12px;text-transform:uppercase}
+main .reading section>h2{font-size:32px;line-height:1.4;font-weight:700;letter-spacing:-.044em;margin:0 0 18px;color:var(--ink);text-wrap:pretty}
+main .reading .story{margin:32px 0 0}
+main .reading h2+.story{margin-top:0}
+main .reading .story>h3{display:flex;align-items:baseline;gap:12px;margin:0 0 10px;font-size:20px;line-height:1.4;letter-spacing:-.025em;font-weight:650}
+main .reading .story>h3>span{color:var(--muted);font-size:12px;font-weight:550;letter-spacing:.035em;flex:none}
+html body main .reading section p:not(.kicker){color:var(--editorial-body);font-size:15px;line-height:1.75;letter-spacing:-.012em}
+html body main .reading section p:is(.lead,.ks-impact-intro){font-size:16px;line-height:1.8;letter-spacing:-.017em}
+main .reading .ks-impact .ks-impact-detail h3{color:var(--ink);font-size:17px;font-weight:650;letter-spacing:-.025em;line-height:1.4;margin:0 0 8px}
+main .reading .ks-impact .ks-impact-stat strong{color:var(--ink)}
+main .reading .scout-challenge-list{margin-top:20px}
+main .reading .actions{display:grid;gap:10px;padding:0 0 0 20px;font-size:15px;line-height:1.75;letter-spacing:-.012em;margin:16px 0 0;color:var(--editorial-body)}
+main .reading .actions b{font-weight:600;color:var(--ink)}
+main .reading .round{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;min-height:0;margin:24px 0 0}
+main .reading .round>*{margin:0;min-width:0}
+main .reading .round h4{font-size:14px;line-height:32px;font-weight:550;margin:0 0 12px;text-align:center;letter-spacing:-.015em}
+main .reading .round .tn-reset{height:32px;box-sizing:border-box}
+main .reading .round a img{display:block;width:100%;height:auto;border-radius:12px}
+main .reading .duo{margin-top:22px;gap:48px;max-width:584px}
+main .reading .chik-context-photo{max-width:100%;overflow:hidden}
+main .reading .chik-context-photo img{aspect-ratio:2.3;object-fit:cover;object-position:50% 48%}
+main .reading .wire{max-width:780px}
+main .reading :is(.flow,.wire,.round,.duo,table){margin-top:22px}
+main .reading :is(.flow,.wire){box-sizing:border-box}
+main .reading table{font-size:14px}
+main .reading table tbody tr:last-child{background:none}
+main .reading table tbody td:last-child{color:var(--ink);font-weight:650}
+main .reading table thead th{background:color-mix(in srgb,var(--ink) 4%,transparent);border:0;font-weight:550}
+main .reading table :is(th,td){padding:12px 16px}
+main .scoreboard>div{box-sizing:border-box;padding:25px 24px 24px;min-height:154px}
+main .scoreboard dt{min-height:22px}
+main .scoreboard dd{font-size:30px;font-weight:450;line-height:36px;letter-spacing:-.05em;margin:5px 0 0}
+main .scoreboard small{line-height:18px}
+main .scoreboard small b{font-weight:600}
+main .scoreboard dt img{width:22px;height:22px}
+main .scoreboard{position:relative}
+html[data-theme=light] main .scoreboard :is(dt,small){color:#68696d}
+html body main :is(.pt-demo,.tn-demo),html body main :is(.pt-demo,.tn-demo) :is(span,button){font-size:15px;font-weight:500;line-height:1.5;color:var(--ink)!important;letter-spacing:-.02em}
+body main .screens{box-sizing:border-box}
+html[data-theme=light] main .screens{margin:24px 38px;width:calc(100% - 76px);border-radius:7px;padding:22px 36px;gap:34px}
+body main .scoreboard svg{width:26px}
+main .reading .story p a{text-underline-offset:3px}
+body main :is(.footer,nav[data-project-navigation]){display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;max-width:860px;min-height:0;margin:0 auto;padding:36px 0;font-size:13px;line-height:1.6;font-weight:600}
+body main .footer a:first-child{justify-self:start}
+body main .footer a:last-child{justify-self:end}
+@media(max-width:1000px){
+main .scoreboard>div{padding:20px 24px;min-height:136px}
+main .reading{width:calc(100% - 48px)}
+html[data-theme=light] main .screens{margin:20px 24px;width:calc(100% - 48px);gap:20px;padding:20px}
+}
+@media(max-width:760px){
+main .reading{padding:0 0 36px;width:calc(100% - 32px)}
+main .reading section,main .reading section.ks-impact,main .reading section:first-child{padding:34px 0}
+main .reading section>h2{font-size:25px;line-height:1.4}
+main .reading .story>h3{font-size:18px;gap:9px}
+main .reading .round{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
+main .reading .story{margin-top:28px}
+main .reading .chik-context-photo img{aspect-ratio:1.5}
+main .reading .duo{gap:22px}
+html body main .reading section p:is(.lead,.ks-impact-intro),html body main .reading .ks-impact p.body-copy{font-size:14px;line-height:1.82}
+main .reading table :is(td,th),main .reading table thead th{font-size:12px;padding:11px 4px}
+body main :is(.footer,nav[data-project-navigation]){padding:28px 16px;font-size:12px;gap:10px}
+}
+@media(max-width:700px){
+main .scoreboard>div{padding:15px 12px;min-height:0}
+main .scoreboard dd{font-size:25px;line-height:30px}
+main .scoreboard dt{font-size:11px;line-height:16px}
+main .scoreboard dd small{font-size:11px;line-height:16.5px}
+html[data-theme=light] main .screens{margin:16px 12px;width:calc(100% - 24px);padding:14px 12px;gap:14px}
+html body main :is(.pt-demo,.tn-demo),html body main :is(.pt-demo,.tn-demo) :is(span,button){font-size:13px;line-height:1.5}
+body main .scoreboard dt svg{width:21px}
+}
+@media(max-width:380px){main .reading table :is(td,th),main .reading table thead th{font-size:11px;padding:10px 2px}}
+html[data-theme=light] body main .reading section p:not(.kicker){color:#313131}
+main .reading .flow li h4{display:flex;align-items:center;justify-content:center;font-size:14px;line-height:1.4;min-height:28px;letter-spacing:-.015em;font-weight:550;margin:0 0 12px}
+main .reading .wire-set{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding:20px 24px;background:#e2e1df;margin-top:22px}
+.wire-set button{border:none;background:none;padding:0;cursor:zoom-in;min-width:0}
+.purchase-slice{display:block;position:relative;overflow:hidden;aspect-ratio:358/763;width:100%}
+body .purchase-slice img{position:absolute;top:-2.7%;left:calc(-100% * var(--start) / 358);width:346.93%;height:105.64%;max-width:none;max-height:none}
+.viewer-content .purchase-slice{width:min(356px,36vh,77vw)}
+main .reading .round .tap-demo{border:0;aspect-ratio:428/926}
+main .reading .round .tn-reset{margin:0 auto 12px;font-size:13px}
+main .reading .round .tap-demo-base{width:100%;height:100%}
+main .scoreboard{--gridmark:#828282;--guide:#d9d9d9;--tick:linear-gradient(var(--gridmark),var(--gridmark)) center/100% 2px no-repeat,linear-gradient(var(--gridmark),var(--gridmark)) center/2px 100% no-repeat;--h-guide:repeating-linear-gradient(90deg,var(--guide) 0 5px,transparent 5px 10px);--v-guide:repeating-linear-gradient(var(--guide) 0 5px,transparent 5px 10px)}
+html:not([data-theme=light]) main .scoreboard{--guide:#393939}
+body main .scoreboard>div{position:relative}
+body main .scoreboard>div+div{background:var(--v-guide) left top/1px 100% no-repeat}
+body main .scoreboard>div:before,body main .scoreboard>div:last-child:after{content:"";position:absolute;top:0;left:0;transform:translate(-50%,-50%);background:var(--tick);width:12px;height:12px;pointer-events:none;z-index:4}
+body main .scoreboard>div:last-child:after{left:100%}
+body main .scoreboard::before,body main .scoreboard::after{content:"";position:absolute;left:50%;width:100vw;transform:translateX(-50%);height:1px;top:0;background:var(--h-guide);pointer-events:none}
+body main .scoreboard::after{top:100%}
+body main .project-top .pt-demo:before{display:none}
+body main .tn-demo{position:relative}
+body main .tn-demo span:last-child{color:var(--ink)!important}
+body main .screens{min-height:auto}
+html[data-theme=light] body main .screens{padding:19px 39px}
+body main .reading+nav[data-project-navigation]{margin:0 auto!important}
+@media(max-width:1000px){
+body main .scoreboard>div:nth-child(3){background:none}
+body main .scoreboard>div:nth-child(2):after{content:"";position:absolute;left:100%;top:0;width:12px;height:12px;transform:translate(-50%,-50%);background:var(--tick)}
+body main .scoreboard{background:var(--h-guide) center center/100% 1px no-repeat}
+html[data-theme=light] body main .screens{padding:18px 22px}
+}
+@media(max-width:700px){
+body main .scoreboard>div{padding:15px 12px;display:grid;grid-template-rows:subgrid;grid-row:span 2;min-height:0}
+body main .scoreboard{grid-template-rows:repeat(2,auto 1fr)}
+body main .scoreboard dt{align-self:center;min-height:32px}
+body main .scoreboard dd{align-self:start}
+body main .scoreboard dd small{font-size:11px}
+html[data-theme=light] body main .screens{padding:14px 12px}
+main .reading .flow li h4{font-size:12px;min-height:32px;margin-bottom:6px}
+main .reading .wire-set{grid-template-columns:repeat(3,75%);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px;scroll-padding:14px;scrollbar-width:thin}
+main .reading .wire-set button{scroll-snap-align:start}
+main .reading .ks-impact .ks-impact-stat strong{font-size:34px}
+main .reading .round h4{font-size:13px}
+}
+body main .project-top>.screens:before{display:none}
+body main .project-top>.pt-demo:before,body main .tonament-hero>.tn-demo:before{content:"";display:block;position:absolute;top:100%;left:50%;width:100vw;transform:translateX(-50%);height:1px;pointer-events:none;background:var(--pt-dash,var(--dash,repeating-linear-gradient(90deg,#d9d9d9 0 5px,transparent 5px 10px)))}
+body main .tonament-hero>.tn-demo{border-bottom:0}
+body main .tonament-hero>.tn-demo:after{content:"";position:absolute;width:12px;height:12px;bottom:0;left:0;transform:translate(-50%,50%);background:linear-gradient(#808080,#808080) center/100% 2px no-repeat,linear-gradient(#808080,#808080) center/2px 100% no-repeat;pointer-events:none}
+html[data-theme=light] body main :is(.pt-demo,.tn-demo) :is(.pt-cta,button,span:last-child){color:#1c1c1f!important}
+body main .reading+nav[data-project-navigation]>.project-list-link{grid-column:3;grid-row:1;justify-self:end}
+body main .reading+nav[data-project-navigation]>.portfolio-copyright{position:static;grid-column:2;grid-row:1;justify-self:center;transform:none;margin:0;width:auto}
+@media(max-width:560px){
+body main .reading+nav[data-project-navigation]{display:grid!important;grid-template-columns:1fr 1fr;gap:12px}
+body main .reading+nav[data-project-navigation]>.project-list-link{grid-column:2}
+body main .reading+nav[data-project-navigation]>.portfolio-copyright{grid-column:1/-1;grid-row:2}
+}
+
+/* Outcome metric rows: top-align primary text; share supporting text baseline. */
+@media(min-width:621px){
+main .ks-impact .ks-impact-list{gap:28px;margin-top:34px}
+main .ks-impact .ks-impact-row{grid-template-columns:minmax(145px,190px) minmax(0,1fr);grid-template-rows:auto auto;column-gap:36px;row-gap:0;align-items:stretch}
+main .ks-impact .ks-impact-stat,main .ks-impact .ks-impact-detail{display:grid;grid-template-rows:subgrid;grid-row:span 2;align-items:start;row-gap:0;padding:0}
+main .ks-impact .ks-impact-stat strong{align-self:start;line-height:1.1}
+main .ks-impact .ks-impact-detail h3{align-self:start;margin:0;padding-top:2px}
+main .ks-impact .ks-impact-stat>span,main .ks-impact .ks-impact-detail .body-copy{align-self:first baseline;margin:0}
+}
+
+</style><style id="tonament-vector-css">/* Tonament vector illustration — isolated from shared portfolio styles */
+.tn-arena-art{--tn-line:#8d8172;width:clamp(210px,30%,310px)!important;right:clamp(24px,5%,56px)!important;overflow:visible;display:block!important}
+html:not([data-theme=light]) .tn-arena-art{--tn-line:#bba993}
+.tn-arena-art .tn-hero-choice,.tn-arena-art .tn-hero-rank,.tn-arena-art .tn-hero-coin{transform-box:fill-box;transform-origin:center}
+.tn-arena-art.is-built .tn-hero-choice{animation:tn-reveal .5s both}.tn-arena-art.is-built .tn-hero-rank{animation:tn-reveal .65s .18s both}.tn-arena-art.is-built .tn-hero-coin{animation:tn-reveal .55s .65s both}
+.tn-arena-art.is-built .tn-hero-bar{transform-box:fill-box;transform-origin:left;animation:tn-bar 1.15s .35s cubic-bezier(.2,.75,.25,1) both}
+.tn-hero-pulse{opacity:0}.tn-arena-art.is-built .tn-hero-pulse{animation:tn-pulse 1.2s .2s both}
+@keyframes tn-reveal{from{opacity:0;transform:translateY(9px) scale(.94)}to{opacity:1;transform:none}}@keyframes tn-bar{from{transform:scaleX(.3)}to{transform:scaleX(1)}}@keyframes tn-pulse{0%,100%{opacity:0}15%,85%{opacity:1}}
+.tonament-hero .tn-demo:before,.tonament-hero .tn-demo:after{display:none!important}
+.tn-live-arena{--arena-ink:#211b17;--arena-paper:#f7efe0;--arena-line:#cbbca7;--arena-red:#e43c30;--arena-orange:#f2a04a;box-sizing:border-box;margin:26px 0 0;padding:24px 28px 28px;border-radius:8px;background:var(--arena-paper);color:var(--arena-ink);scroll-margin-top:100px;font-size:14px;font-weight:400}
+.tn-arena-head{display:flex;align-items:center;gap:14px;margin-bottom:26px}.tn-arena-head>span{font-weight:600;font-size:15px}.tn-arena-balance{margin-left:auto;display:flex;align-items:center;gap:10px}.tn-arena-balance output{font-size:24px;font-weight:650;line-height:1;font-variant-numeric:tabular-nums}
+.tn-live-arena button{font:inherit;cursor:pointer;color:var(--arena-ink);border:1px solid #a9967e;background:transparent;border-radius:5px;min-height:36px;padding:6px 12px;box-sizing:border-box}.tn-live-arena button:focus-visible{outline:2px solid #a6271d;outline-offset:3px}.tn-live-arena button:hover:not(:disabled){background:#eadcc7}.tn-live-arena button:disabled{cursor:default;opacity:.48}
+.tn-arena-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) minmax(0,.9fr);gap:32px;align-items:start}.tn-stage-label{display:block;font-size:13px;font-weight:600;margin:0 0 18px}.tn-arena-choice,.tn-arena-ranking,.tn-arena-result{min-width:0;position:relative}
+.tn-arena-choice button{width:100%;display:flex;align-items:center;gap:9px;text-align:left;min-height:52px;border:0;padding:5px 0}.tn-choice-mark{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;font-weight:650;font-size:16px}.tn-choice-mark.a{background:var(--arena-red);color:#fff8e9}.tn-choice-mark.b{background:var(--arena-orange)}.tn-plus{margin-left:auto;font-size:20px}.tn-arena-choice button:active{transform:scale(.98)}
+.tn-rank-track{height:104px;position:relative}.tn-rank-row{position:absolute;left:0;right:0;height:42px;display:grid;grid-template-columns:23px 18px minmax(20px,1fr) 24px;gap:8px;align-items:center;transition:transform .46s cubic-bezier(.2,.8,.2,1);font-variant-numeric:tabular-nums}.tn-rank-num{color:#766653;font-size:12px}.tn-rank-name{font-weight:650}.tn-rank-row output{text-align:right;font-weight:650;font-size:15px}.tn-rank-meter{height:14px;border-radius:2px;background:#e6dac7;overflow:hidden}.tn-rank-meter i{display:block;height:100%;width:0;background:var(--arena-red);border-radius:2px;transition:width .45s cubic-bezier(.2,.8,.2,1)}[data-team=b] .tn-rank-meter i{background:var(--arena-orange)}
+.tn-arena-ranking [data-close]{width:100%;margin-top:8px}.tn-arena-result{text-align:center}.tn-arena-result .tn-stage-label{text-align:left}.tn-result-medal{width:70px;height:70px;display:block;margin:0 auto 6px;opacity:.4;transform:scale(.9);transition:opacity .4s,transform .5s}.tn-live-arena.is-closed .tn-result-medal{opacity:1;transform:scale(1)}.tn-arena-result strong{display:block;font-size:14px;margin-bottom:9px;line-height:1.4}.tn-arena-result button{width:100%;margin-top:6px;font-size:12px}.tn-arena-result [data-reward]:not(:disabled){background:var(--arena-red);border-color:var(--arena-red);color:#fff8e9}
+.tn-arena-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tn-live-arena.is-built .tn-arena-choice{animation:tn-reveal .45s both}.tn-live-arena.is-built .tn-arena-ranking{animation:tn-reveal .55s .16s both}.tn-live-arena.is-built .tn-arena-result{animation:tn-reveal .55s .34s both}
+@media(max-width:760px){body.pu-detail main .tn-hero{display:flex!important;flex-direction:column;align-items:flex-start;gap:12px;min-height:0!important;padding:30px 20px 12px!important}.tn-arena-art{position:static!important;transform:none!important;align-self:center;width:210px!important;height:auto}.tn-hero-copy{width:100%}.tn-live-arena{padding:20px 16px}.tn-arena-stage{grid-template-columns:1fr 1fr;gap:24px 18px}.tn-arena-result{grid-column:1/-1;display:grid;grid-template-columns:64px 1fr 1fr;align-items:center;gap:8px 10px;text-align:left}.tn-arena-result .tn-stage-label{grid-column:1/-1;margin:0}.tn-arena-result .tn-result-medal{grid-row:2/4;width:60px;height:60px;margin:0}.tn-arena-result strong{grid-column:2/-1;margin:0}.tn-arena-result button{margin:0;padding:5px 4px}.tn-arena-head{gap:8px;flex-wrap:wrap}.tn-arena-head>span{font-size:14px}.tn-arena-balance{gap:5px}.tn-arena-balance output{font-size:20px}.tn-live-arena [data-reset]{padding:5px 8px}.tn-rank-row{grid-template-columns:17px 13px minmax(12px,1fr) 13px;gap:4px}.tn-stage-label{margin-bottom:10px}.tn-arena-choice button{gap:6px}.tn-choice-mark{width:28px;height:28px;flex-basis:28px}}
+@media(prefers-reduced-motion:reduce){.tn-arena-art *, .tn-live-arena *{animation:none!important;transition:none!important}.tn-hero-pulse{display:none}}
+
+.tn-arena-art .tn-hero-build>path,.tn-arena-art .tn-hero-rank>path{stroke:#8d8172}.tn-arena-art .tn-hero-pulse{visibility:hidden}.tn-arena-art.is-built .tn-hero-pulse{visibility:visible}</style><style id="tn-vs-iso-css">
+.tn-duel-art{--tn-surface:#171717;--tn-base:#262626;--tn-edgeface:#303030;--tn-edge:#777;--tn-ink:#f4f3f1;--tn-track:#454545;--red:#e55b60;--blue:#527fe5;--redsoft:#48292e;--bluesoft:#27364f;--redink:#ffb3b7;--blueink:#bdceff;width:clamp(175px,24%,248px);overflow:visible;font-family:inherit}
+html[data-theme="light"] .tn-duel-art{--tn-surface:#faf9f7;--tn-base:#edeae5;--tn-edgeface:#dedbd5;--tn-edge:#a39e97;--tn-ink:#272421;--tn-track:#e5dfd8;--red:#c84249;--blue:#3566cf;--redsoft:#f5e0e1;--bluesoft:#e0e9fa;--redink:#a32e36;--blueink:#264fa7}
+.tn-duel-red{--team-color:var(--red);--team-soft:var(--redsoft);--team-ink:var(--redink)}.tn-duel-blue{--team-color:var(--blue);--team-soft:var(--bluesoft);--team-ink:var(--blueink)}
+.tn-duel-handset{transform-box:fill-box;transform-origin:center bottom;transition:opacity .4s ease;animation:tn-duel-build .6s cubic-bezier(.2,.75,.25,1) backwards}.tn-duel-blue .tn-duel-handset{animation-delay:.12s}
+@keyframes tn-duel-build{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.tn-duel-meter{transform-box:fill-box;transform-origin:left;transform:scaleX(.5);transition:transform .34s cubic-bezier(.2,.75,.25,1)}
+.tn-duel-button{cursor:pointer;outline:none;touch-action:manipulation}.tn-duel-button:hover .tn-duel-button-bg,.tn-duel-button:focus-visible .tn-duel-button-bg{stroke-width:1.8}.tn-duel-button:active .tn-duel-button-bg{fill:var(--team-color)}.tn-duel-button:active .tn-duel-like-label{fill:#fff}
+.tn-duel-result-label{display:none}.tn-duel-art.is-result .tn-duel-like-label{display:none}.tn-duel-art.is-result .tn-duel-result-label{display:inline}.tn-duel-team.is-winner .tn-duel-frame{stroke:var(--team-color);stroke-width:1.8}.tn-duel-team.is-winner .tn-duel-button-bg{fill:var(--team-color)}.tn-duel-team.is-winner .tn-duel-result-label{fill:#fff}.tn-duel-team.is-loser .tn-duel-handset{opacity:.64}.tn-duel-trophy{opacity:0;transition:opacity .25s ease}.tn-duel-art.is-result .tn-duel-trophy{opacity:1}
+.tn-duel-heart{fill:var(--team-color);stroke:var(--tn-surface);stroke-width:.65;transform-box:fill-box;transform-origin:center;animation:tn-duel-float 1.15s ease-out both;pointer-events:none}
+@keyframes tn-duel-float{0%{opacity:0;transform:translate(0,0) scale(.45)}12%{opacity:1;transform:translate(0,-8px) scale(1)}75%{opacity:.9}100%{opacity:0;transform:translate(var(--drift),-170px) scale(.75)}}
+@media(max-width:760px){body.pu-detail main .tn-hero{display:flex!important;flex-direction:column;align-items:flex-start;gap:12px;min-height:0!important;padding:30px 20px 12px!important}.tn-duel-art{position:static!important;display:block!important;transform:none!important;align-self:center;width:210px!important;height:auto}}
+@media(prefers-reduced-motion:reduce){.tn-duel-art *{animation:none!important;transition:none!important}}
+</style><style id="tn-reference-grid-completion">
+/* Match the reference shell guides; leave editorial sections unruled. */
+body.pu-detail>main>nav[data-project-navigation="tonament"]::before{content:"";position:absolute;top:0;left:50%;width:100vw;height:1px;transform:translateX(-50%);background:repeating-linear-gradient(to right,var(--pu-dash) 0 5px,transparent 5px 10px);pointer-events:none}
+</style>
+<style id="tn-product-materials">
+body.pu-detail > main > .tonament-hero > .tn-product-screens {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:clamp(8px,2.5vw,28px);
+  width:min(100%,850px);box-sizing:border-box;margin:0 auto;padding:clamp(17px,3vw,34px) clamp(14px,4vw,46px);
+}
+.tn-product-screens a,.tn-artifact-content a {display:block;min-width:0;cursor:zoom-in}
+.tn-product-screens img,.tn-artifact-content img {display:block;width:100%;height:auto}
+.tn-product-screens img {border-radius:clamp(4px,1vw,9px)}
+body.pu-detail > main > .tonament-hero > .tn-scope {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;min-height:0;
+  box-sizing:border-box;margin:0;padding:0;border:0;
+}
+body.pu-detail > main > .tonament-hero > .tn-scope > div {
+  display:block;position:relative;min-width:0;padding:20px clamp(16px,3vw,38px) 22px;border:0;
+}
+.tn-scope > div::before,.tn-scope > div:last-child::after {
+  content:"";position:absolute;left:0;top:0;width:12px;height:12px;z-index:4;pointer-events:none;
+  transform:translate(-50%,-50%);
+  background:linear-gradient(var(--pu-cross),var(--pu-cross)) center/100% 2px no-repeat,
+             linear-gradient(var(--pu-cross),var(--pu-cross)) center/2px 100% no-repeat;
+}
+.tn-scope > div:last-child::after {left:100%}
+.tn-scope dt {margin:0 0 5px;color:var(--copy,var(--soft));font-size:12px;line-height:1.4}
+.tn-scope dd {margin:0;font-size:14px;font-weight:570;line-height:1.5;overflow-wrap:anywhere}
+.tn-artifact {margin-top:18px}
+.tn-artifact summary {
+  display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;
+  padding:6px 0;list-style:none;color:var(--ink,var(--text));font-size:15px;font-weight:600;cursor:pointer;
+}
+.tn-artifact summary::-webkit-details-marker {display:none}
+.tn-artifact summary:hover {text-decoration:underline;text-underline-offset:4px}
+.tn-artifact summary:focus-visible,.tn-artifact-content a:focus-visible,.tn-product-screens a:focus-visible {
+  outline:2px solid currentColor;outline-offset:3px;
+}
+.tn-artifact-marker {flex:none;width:20px;text-align:center;font-size:18px;font-weight:400}
+.tn-artifact-marker::before {content:'+'}
+.tn-artifact[open] .tn-artifact-marker::before {content:'−'}
+.tn-artifact-content {display:grid;gap:26px;padding:10px 0 12px}
+.tn-artifact .tn-artifact-content h4 {margin:0 0 10px;text-align:left;font-size:14px;font-weight:600}
+.tn-artifact-content .ad-flow {margin-top:0}
+@media(max-width:640px){
+  body.pu-detail > main > .tonament-hero > .tn-scope {grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.pu-detail > main > .tonament-hero > .tn-scope > div {padding:14px 13px}
+  body.pu-detail:has(>.sticky-site-nav) > main > .tonament-hero > .tn-scope > div:nth-child(2) {
+    background:var(--portfolio-grid-v) left top/1px 100% no-repeat!important;
+  }
+  body.pu-detail:has(>.sticky-site-nav) > main > .tonament-hero > .tn-scope > div:nth-child(3) {
+    background:var(--portfolio-grid-h) left top/100% 1px no-repeat!important;
+  }
+  body.pu-detail:has(>.sticky-site-nav) > main > .tonament-hero > .tn-scope > div:nth-child(4) {
+    background:var(--portfolio-grid-v) left top/1px 100% no-repeat,
+               var(--portfolio-grid-h) left top/100% 1px no-repeat!important;
+  }
+  .tn-scope > div:nth-child(2)::after {
+    content:"";position:absolute;left:100%;top:0;width:12px;height:12px;z-index:4;pointer-events:none;
+    transform:translate(-50%,-50%);
+    background:linear-gradient(var(--pu-cross),var(--pu-cross)) center/100% 2px no-repeat,
+               linear-gradient(var(--pu-cross),var(--pu-cross)) center/2px 100% no-repeat;
+  }
+  .tn-scope dd {font-size:13px}
+  .tn-artifact-content {gap:20px}
+}
+</style>
+  <link rel="icon" type="image/png" href="/assets/tonament-favicon-v2.png">
+<script src="/portfolio-activity.js" defer></script></head>
+<body class="pu-detail">
   <div class="sticky-site-nav">
   <header class="topbar">
     <div class="brand">
@@ -533,9 +1060,10 @@
     </div>
     <div class="header-actions">
       <nav class="header-nav" aria-label="Main navigation">
-        <a class="header-link" href="/eng">Projects</a>
+        <a class="header-link" href="/eng">← All projects</a>
       </nav>
-            <button class="theme-switch" type="button" id="theme-switch" aria-label="Switch to light mode" aria-pressed="false">
+            
+      <button class="theme-switch" type="button" id="theme-switch" aria-label="Switch to light mode" aria-pressed="false">
         <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg>
         <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1 9 9 0 1 0 20.9 13.2Z"></path></svg>
         <span id="theme-label">LIGHT</span>
@@ -544,62 +1072,39 @@
   </header>
   </div>
   <main>
-    <header class="project-hero tonament-hero">
-      <p class="eyebrow">MOBILE PROJECT · 02</p>
-      <h1>Tonament</h1>
-      <p class="subtitle">A Telegram mini app built around voting and rewards</p>
-      <div class="tonament-overview">
-        <dl class="tonament-role">
-          <dt>Role</dt>
-          <dd class="tonament-role__title">PO</dd>
-          <dd class="tonament-role__period"><time datetime="2024-09">2024.09</time> — <time datetime="2025-05">2025.05</time></dd>
-        </dl>
-        <ul class="tonament-responsibilities" aria-label="Responsibilities">
-          <li><strong>Planning &amp; launch</strong><p>Prioritized features and led design and development</p></li>
-          <li><strong>Analysis &amp; optimization</strong><p>Used GA4 and A/B tests to improve voting and rewards</p></li>
-          <li><strong>Partnerships &amp; operations</strong><p>Planned joint events, secured advertisers, and ran ads</p></li>
-        </ul>
-      </div>
-    </header>
-    <div class="project-sections">
-      <section class="project-section" aria-labelledby="background">
- <p class="section-no">01 Background</p><h2 id="background">Why speed mattered in a fast-growing mini app market</h2>
-<p class="body-copy">In 2024, Telegram mini apps offering games and rewards were growing rapidly. Users could open a shared link and start inside Telegram without installing another app. These quick, reward-driven experiences attracted large audiences.</p><figure class="market-board" aria-labelledby="market-board-title">
- <div class="market-reach">
-  <div class="market-reach__copy"><p class="market-reach__eyebrow">2024 · TELEGRAM MINI APPS</p><h3 id="market-board-title">From messaging<br>to a service platform</h3><p>As gaming, shopping, and payments moved into Telegram,<br>the market for mini apps expanded alongside them.</p></div>
-  <div class="market-comparison" role="img" aria-label="Telegram has 950 million monthly users; mini apps have more than 500 million monthly users.">
-   <div class="market-comparison__row"><div class="market-comparison__label"><span>Telegram monthly active users</span><strong>950M <small>users</small></strong></div><div class="market-comparison__track"><span class="market-comparison__fill" style="--reach:100%"></span></div></div>
-   <div class="market-comparison__row"><div class="market-comparison__label"><span>Monthly mini app users</span><strong>500M+ <small>users</small></strong></div><div class="market-comparison__track"><span class="market-comparison__fill market-comparison__fill--mini" style="--reach:52.6316%"></span></div></div>
-  </div>
- </div>
- <div class="market-behavior"><div class="market-behavior__header"><h4>How people used Telegram mini apps</h4></div><ul class="market-survey"><li><div class="market-ring" style="--value:74.1"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="market-ring__track" cx="50" cy="50" r="43" pathLength="100"></circle><circle class="market-ring__value" cx="50" cy="50" r="43" pathLength="100"></circle></svg><strong>74.1%</strong></div><span class="market-survey__label">Willing to pay for<br>extra features or rewards</span></li><li><div class="market-ring" style="--value:53"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="market-ring__track" cx="50" cy="50" r="43" pathLength="100"></circle><circle class="market-ring__value" cx="50" cy="50" r="43" pathLength="100"></circle></svg><strong>53%</strong></div><span class="market-survey__label">Spend less than<br>15 minutes per session</span></li><li><div class="market-ring" style="--value:15"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="market-ring__track" cx="50" cy="50" r="43" pathLength="100"></circle><circle class="market-ring__value" cx="50" cy="50" r="43" pathLength="100"></circle></svg><strong>15%</strong></div><span class="market-survey__label">Play games<br>every day</span></li></ul></div>
- <figcaption class="market-sources">Sources: <a href="https://t.me/durov/337" target="_blank" rel="noopener noreferrer">Durov</a> · <a href="https://core.telegram.org/bots/features#mini-app-store" target="_blank" rel="noopener noreferrer">Telegram</a> · <a href="https://chainplay.gg/blog/telegram-tap-to-earn-game-report/" target="_blank" rel="noopener noreferrer">Chainplay</a></figcaption>
+    <header class="project-hero tonament-hero" style="padding:0!important"><div class="tn-hero"><div class="tn-hero-copy"><h1>Tonament</h1><p class="subtitle">A Telegram game where players vote and earn rewards</p></div><svg class="tn-art tn-vs-art tn-duel-art" viewBox="10 0 280 232" role="group" aria-label="Illustrative red versus blue voting match" xmlns="http://www.w3.org/2000/svg"><g stroke="var(--tn-edge)" stroke-width=".8" stroke-linejoin="round"><path d="M24 174 107 126 277 165 194 214 24 174V181L194 222 277 173V165L194 214" fill="var(--tn-edgeface)"/><path d="M24 174 107 126 277 165 194 214Z" fill="var(--tn-base)"/><path d="M36 174 108 133 264 166 193 207Z" fill="var(--tn-surface)" stroke-width=".65"/><path d="M24 181 194 222 277 173M194 214V222" fill="none"/></g><g class="tn-duel-build" transform="translate(48 33)"><g class="tn-duel-team tn-duel-red" data-team="red"><g class="tn-duel-handset"><path d="M0 2 7-3 81 14 81 133 74 138 0 121Z" fill="var(--tn-edgeface)" stroke="var(--tn-edge)" stroke-width=".8" stroke-linejoin="round"/><path d="M0 2 74 19 81 14 7-3Z" fill="var(--tn-base)" stroke="var(--tn-edge)" stroke-width=".8" stroke-linejoin="round"/><g transform="matrix(1 .23 0 1 0 2)"><rect class="tn-duel-frame" width="74" height="119" rx="3" fill="var(--tn-surface)" stroke="var(--tn-edge)" stroke-width=".9"/><rect x="7" y="8" width="60" height="48" rx="2.5" fill="var(--team-soft)"/><circle cx="37" cy="24" r="10" fill="var(--team-color)"/><path d="M19 49Q20 35 37 35Q54 35 55 49Z" fill="var(--team-color)"/><text x="37" y="69" text-anchor="middle" font-size="9" font-weight="750" fill="var(--team-ink)">RED</text><rect x="9" y="78" width="56" height="5" rx="2.5" fill="var(--tn-track)"/><rect class="tn-duel-meter" x="9" y="78" width="56" height="5" rx="2.5" fill="var(--team-color)"/><g class="tn-duel-button" role="button" tabindex="0" aria-label="Like red team"><rect class="tn-duel-button-bg" x="8" y="91" width="58" height="20" rx="4" fill="var(--team-soft)" stroke="var(--team-color)" stroke-width=".8"/><g class="tn-duel-like-label" fill="var(--team-ink)"><path transform="translate(15 96) scale(.45)" d="M12 21C9 18 2 13 2 7.5A5.5 5.5 0 0 1 12 4a5.5 5.5 0 0 1 10 3.5C22 13 15 18 12 21Z"/><text x="45" y="104" font-size="8" text-anchor="middle" font-weight="750">LIKE</text></g><text class="tn-duel-result-label" x="37" y="104" font-size="8.5" text-anchor="middle" font-weight="800" fill="var(--team-ink)"></text></g></g></g><g class="tn-duel-hearts" pointer-events="none"/></g></g><g class="tn-duel-build" transform="translate(174 33)"><g class="tn-duel-team tn-duel-blue" data-team="blue"><g class="tn-duel-handset"><path d="M0 2 7-3 81 14 81 133 74 138 0 121Z" fill="var(--tn-edgeface)" stroke="var(--tn-edge)" stroke-width=".8" stroke-linejoin="round"/><path d="M0 2 74 19 81 14 7-3Z" fill="var(--tn-base)" stroke="var(--tn-edge)" stroke-width=".8" stroke-linejoin="round"/><g transform="matrix(1 .23 0 1 0 2)"><rect class="tn-duel-frame" width="74" height="119" rx="3" fill="var(--tn-surface)" stroke="var(--tn-edge)" stroke-width=".9"/><rect x="7" y="8" width="60" height="48" rx="2.5" fill="var(--team-soft)"/><circle cx="37" cy="24" r="10" fill="var(--team-color)"/><path d="M19 49Q20 35 37 35Q54 35 55 49Z" fill="var(--team-color)"/><text x="37" y="69" text-anchor="middle" font-size="9" font-weight="750" fill="var(--team-ink)">BLUE</text><rect x="9" y="78" width="56" height="5" rx="2.5" fill="var(--tn-track)"/><rect class="tn-duel-meter" x="9" y="78" width="56" height="5" rx="2.5" fill="var(--team-color)"/><g class="tn-duel-button" role="button" tabindex="0" aria-label="Like blue team"><rect class="tn-duel-button-bg" x="8" y="91" width="58" height="20" rx="4" fill="var(--team-soft)" stroke="var(--team-color)" stroke-width=".8"/><g class="tn-duel-like-label" fill="var(--team-ink)"><path transform="translate(15 96) scale(.45)" d="M12 21C9 18 2 13 2 7.5A5.5 5.5 0 0 1 12 4a5.5 5.5 0 0 1 10 3.5C22 13 15 18 12 21Z"/><text x="45" y="104" font-size="8" text-anchor="middle" font-weight="750">LIKE</text></g><text class="tn-duel-result-label" x="37" y="104" font-size="8.5" text-anchor="middle" font-weight="800" fill="var(--team-ink)"></text></g></g></g><g class="tn-duel-hearts" pointer-events="none"/></g></g><g transform="translate(150 121) matrix(1 .23 0 1 0 0)" pointer-events="none"><circle r="19" fill="var(--tn-surface)" stroke="var(--tn-edge)" stroke-width=".9"/><circle r="15" fill="var(--tn-base)" stroke="var(--tn-edge)" stroke-width=".5"/><text y="4" text-anchor="middle" font-size="12" font-weight="800" fill="var(--tn-ink)">VS</text></g><g class="tn-duel-trophy" transform="translate(85 19) matrix(1 .23 0 1 0 0)" pointer-events="none"><path d="M-8-10H8V-4Q8 4 0 6Q-8 4-8-4Z" fill="#e5b15c" stroke="#a76e22" stroke-width=".8"/><path d="M-8-7H-13V-4Q-13 2-6 2M8-7H13V-4Q13 2 6 2M0 6V12M-7 12H7" stroke="#b68a42" stroke-width="1.6" fill="none" stroke-linecap="round"/></g></svg></div><dl class="scoreboard" aria-label="Project highlights"><div><dt>Total users<svg aria-hidden="true" viewBox="0 0 26 26" style="stroke:none"><circle cx="13" cy="13" r="12" fill="#229ed9"/><path fill="white" d="M5 12.5 19 7q1-.4.8 1l-2.2 11q-.2 1-1.3.4l-5-3.7q-.8-.6.1-1.4L17 9.4l-8 5-4-1.3q-.6-.3 0-.6"/></svg></dt><dd>1M<small><b>Telegram</b> players</small></dd></div>
+<div><dt>Mini app partners<svg aria-hidden="true" viewBox="0 0 34 26"><rect x="3" y="5" width="18" height="17" rx="5"/><rect class="soft" x="13" y="5" width="18" height="17" rx="5"/><path d="M10 14h14"/></svg></dt><dd>79<small><b>Cross-promotion</b> and events</small></dd></div>
+<div><dt>Repeat visitors<svg aria-hidden="true" viewBox="0 0 34 26"><path d="M5 12a12 10 0 0 1 22-4l2 3m0-7v7h-7"/><path class="soft" d="M29 15a12 10 0 0 1-22 4l-2-3m0 7v-7h7"/></svg></dt><dd>50K<small><b>3+ visits</b> in month 2</small></dd></div>
+<div><dt>Peak monthly revenue<svg style="stroke:#85500d" aria-hidden="true" viewBox="0 0 34 26"><ellipse fill="#ffdf80" cx="20" cy="6" rx="10" ry="3.5"/><path d="M10 6v6c0 5 20 5 20 0V6m0 6v6q0 4-10 4"/><circle cx="10" cy="17" r="7" fill="#ffe69b"/><path d="M12 14h-3a1.5 1.5 0 0 0 0 3h2a1.5 1.5 0 0 1 0 3H8m2-7v1m0 6v1"/></svg></dt><dd>$35K<small><b>Ads</b>, tokens and other income</small></dd></div>
+</dl><figure class="tn-product-screens" aria-label="Tonament product screens">
+  <a href="/assets/tonament-cast-vote.png" target="_blank" rel="noopener"><img src="/assets/tonament-cast-vote.png" width="428" height="926" alt="Select a matchup" loading="lazy" decoding="async"></a>
+  <a href="/assets/tonament-candidate-selection.png" target="_blank" rel="noopener"><img src="/assets/tonament-candidate-selection.png" width="428" height="926" alt="Pick a contender" loading="lazy" decoding="async"></a>
+  <a href="/assets/tonament-messi-vote.png" target="_blank" rel="noopener"><img src="/assets/tonament-messi-vote.png" width="1712" height="3704" alt="Tap to vote" loading="lazy" decoding="async"></a>
+  <a href="/assets/tonament-result-win.png" target="_blank" rel="noopener"><img src="/assets/tonament-result-win.png" width="1712" height="3704" alt="Claim a winning reward" loading="lazy" decoding="async"></a>
 </figure>
-      </section>
-
-      <section class="project-section" aria-labelledby="tap-to-earn">
-        <p class="section-no">02 Market examples</p>
-        <h2 id="tap-to-earn">Games that attracted hundreds of millions with simple taps</h2>
-        <p class="body-copy">One popular format at the time was  <mark>Tap-to-Earn</mark>. Users accumulated points by repeatedly tapping the screen, with more rewards available through referrals and missions. The gameplay was simple, but it attracted people worldwide. Telegram reported more than  <a href="https://core.telegram.org/bots/features#mini-app-store" target="_blank" rel="noopener noreferrer" aria-label="View Telegram's official figures for monthly mini app users">500 million monthly mini app users</a>. Some projects converted in-game points into tradable tokens, allowing users to trade the tokens they received. This approach proved effective at attracting users quickly and encouraging participation through token rewards.</p>
-        <aside class="hamster-example" aria-label="Hamster Kombat example">
-          <div class="hamster-example__heading"><h3>Hamster Kombat</h3><a href="https://t.me/hamster_kombat/320" target="_blank" rel="noopener noreferrer">Official announcement, Sep 2024 ↗</a></div>
-          <p>Total sign-ups <strong>Over 300 million</strong><span class="example-separator" aria-hidden="true">·</span><span>Eligible for token rewards <strong>Approx. 131 million accounts</strong></span></p>
-        </aside>
-        <div class="hamster-gallery" aria-label="Three reference images of Hamster Kombat">
-          <figure><a class="context-image context-image--illustration" href="/assets/tonament-context-hamster-brand.jpg" target="_blank" rel="noopener noreferrer"><img src="/assets/tonament-context-hamster-brand.jpg" width="1244" height="700" alt="Illustration of tapping a hamster character on a smartphone" loading="lazy"></a><figcaption>Tap the screen to accumulate points</figcaption></figure>
-          <figure><a class="context-image" href="/assets/tonament-context-hamster-ui.jpg" target="_blank" rel="noopener noreferrer"><img src="/assets/tonament-context-hamster-ui.jpg" width="1080" height="1920" alt="Hamster Kombat onboarding screen explaining points earned by tapping" loading="lazy"></a><figcaption>Onboarding guide for tapping and earning points</figcaption></figure>
-          <figure><a class="context-image" href="/assets/tonament-context-hamster-main.jpg" target="_blank" rel="noopener noreferrer"><img src="/assets/tonament-context-hamster-main.jpg" width="541" height="942" alt="Hamster Kombat game screen with hamster, points balance, energy, and navigation" loading="lazy"></a><figcaption>Points, energy, and rewards menu</figcaption></figure>
-        </div>
-      </section>
-
-      <section class="project-section" aria-labelledby="service-design">
-        <p class="section-no">03 Product design</p>
-        <h2 id="service-design">Making voting more engaging with competition and rewards</h2>
-        <p class="body-copy">Tonament was  <mark>a game where users voted for their favorite contender and earned rewards if that contender won</mark>. It added the excitement of competition to a familiar tapping mechanic.</p>
-        <div class="tonament-screen-gallery vote-flow" aria-label="User journey from choosing a matchup to casting a vote">
-          <figure><figcaption><h3><span>01</span> Choose a matchup</h3><p>Pick an active matchup to join.</p></figcaption><a href="/assets/tonament-cast-vote.png" target="_blank" rel="noopener noreferrer"><img src="/assets/tonament-cast-vote.png" width="430" height="932" alt="Tonament home screen displaying available votes and active matchups" loading="lazy"></a></figure>
-          <figure><figcaption><h3><span>02</span> Choose a side</h3><p>Select the contender you want to support.</p></figcaption><a href="/assets/tonament-candidate-selection.png" target="_blank" rel="noopener noreferrer"><img src="/assets/tonament-candidate-selection.png" width="430" height="932" alt="Screen for choosing between Messi and Ronaldo" loading="lazy"></a></figure>
-          <figure class="tap-demo-figure"><figcaption><h3><span>03</span> Tap to vote</h3><p>Spend points on each tap to cast votes.</p></figcaption><div class="tap-demo">
+<dl class="tn-facts tn-scope" aria-label="Project role and responsibilities">
+  <div><dt>Role</dt><dd>Product Owner (PO)</dd></div>
+  <div><dt>Period</dt><dd>Sep 2024 – May 2025</dd></div>
+  <div><dt>Product design</dt><dd>Voting and reward flows</dd></div>
+  <div><dt>Business operations</dt><dd>Mini app partnerships and ad campaigns</dd></div>
+</dl></header>
+<div class="reading">
+<section class="chapter" id="context" data-position="context" aria-labelledby="context-title">
+<span class="section-no">01 CONTEXT</span><h2 id="context-title">Turning a tap into a competition</h2>
+<p class="lead">Telegram mini apps let players open a game directly from a chat. In 2024, tap-to-earn games used that distribution to attract people with free points. As Product Owner, I led design, development and partnerships for a voting game built around a question players could only answer by returning. Did my side win?</p>
+</section>
+<section class="chapter" id="challenge" data-position="challenge" aria-labelledby="challenge-title">
+<span class="section-no">02 CHALLENGE</span><h2 id="challenge-title">Balancing acquisition, engagement and revenue</h2>
+<ul class="scout-challenge-list">
+<li><strong>A limited acquisition budget</strong><p>I had $10,000 to reach audiences across several markets. A matchup that attracted one community could mean very little to another.</p></li>
+<li><strong>Giving players a reason to return</strong><p>Winning a round did not guarantee that players would return or claim their reward. The game needed a stronger reason for repeat participation.</p></li>
+<li><strong>Making rewards sustainable</strong><p>Free points encouraged participation but limited demand for ads. I needed a way to generate revenue without making advertising a requirement to play.</p></li>
+</ul>
+</section>
+<section class="chapter" id="solution" data-position="solution" aria-labelledby="solution-title">
+<span class="section-no">03 SOLUTION</span><h2 id="solution-title">How I balanced reach, replay and revenue</h2>
+<div class="story" id="growth" data-position="growth"><h3><span>01</span>Grow through mini app partnerships</h3><p>I studied the audiences of other mini apps, then chose local voting topics and distribution partners together. In Nigeria, I worked with creators on joint events. In Russia and other CIS markets, I reached out through community channels and crypto publications. Together these markets accounted for about 70% of early traffic.</p></div>
+<div class="story" id="voting" data-position="voting"><h3><span>02</span>Design a reason to return</h3><p>Each tap spent one point and added a vote to the selected contender. Players could recruit friends while the vote was open. When it closed, I gave each side a different next action. Supporters of the winner could claim a reward. The other side could enter another round.</p><div class="round"><figure class="tap-demo-figure" id="voting-demo"><button type="button" class="tn-reset">Reset demo</button><div class="tap-demo">
             <img class="tap-demo-base" src="/assets/tonament-messi-vote.png" width="1712" height="3704" alt="Screen for voting by tapping Messi's picture or the surrounding grid" loading="lazy">
             <output class="tap-votes" aria-label="Votes for Messi" aria-live="off">53,453,667</output>
             <output class="tap-gain" aria-label="Additional votes" aria-live="off" hidden="">+0</output>
@@ -607,262 +1112,49 @@
             <div class="tap-points-panel"><span>Points Left</span><output class="tap-points" aria-label="Points remaining" aria-live="off">24,000</output></div>
             <div class="tap-effects" aria-hidden="true"><div class="tap-bursts"></div><svg class="tap-hand" viewBox="0 0 90 105"><path d="M28 53V13a7 7 0 0 1 14 0v29a6 6 0 0 1 12 0v4a6 6 0 0 1 12 0v7a6 6 0 0 1 12 0v18c0 12-7 17-10 26H37L12 69a8 8 0 0 1 11-11l5 6Z"></path><path d="M42 43v18m12-15v18m12-11v14"></path></svg></div>
             <span class="tap-status" role="status" aria-live="polite"></span>
-          </div></figure>
-        </div>
-        <p class="body-copy vote-result-note">When the matchup ends, the winning side is determined and users who backed it receive rewards.</p>
-        <div class="tonament-screen-gallery result-screen-gallery" aria-label="Friend invitations and voting results">
-          <figure><a href="/assets/tonament-friend-invite.png" target="_blank" rel="noopener noreferrer"><img src="/assets/tonament-friend-invite.png" width="1712" height="3704" alt="Screen showing invited friends, referral rewards, and the invite button" loading="lazy"></a><figcaption>Invite friends</figcaption></figure>
-          <figure><a href="/assets/tonament-result-loss.png" target="_blank" rel="noopener noreferrer"><img src="/assets/tonament-result-loss.png" width="856" height="1852" alt="Loss result screen prompting users to try another matchup" loading="lazy"></a><figcaption>Losing result</figcaption></figure>
-          <figure><a href="/assets/tonament-result-win.png" target="_blank" rel="noopener noreferrer"><img src="/assets/tonament-result-win.png" width="1712" height="3704" alt="Winning result with reward details and the Claim button" loading="lazy"></a><figcaption>Win and claim rewards</figcaption></figure>
-        </div>
-        <div class="screen-design-archive" aria-labelledby="screen-design-title"><h3 id="screen-design-title">Full screen design</h3><figure class="original-media"><a href="/assets/tonament-design-board.png" target="_blank" rel="noopener noreferrer"><img src="/assets/tonament-design-board.png" width="1161" height="877" alt="Screen design board covering votes, missions, rewards, and referrals" loading="lazy"></a><figcaption>Screens for voting, missions, rewards, and friend referrals</figcaption></figure></div>
-      </section>
+          </div></figure><div><h4>Invite friends</h4><a href="/assets/tonament-friend-invite.png" target="_blank" rel="noopener"><img loading="lazy" width="1712" height="3704" src="/assets/tonament-friend-invite.png" alt="Invite friends"></a></div><div><h4>Try again</h4><a href="/assets/tonament-result-loss.png" target="_blank" rel="noopener"><img loading="lazy" width="1712" height="3704" src="/assets/tonament-result-loss.png" alt="Try again"></a></div><div><h4>Claim a win</h4><a href="/assets/tonament-result-win.png" target="_blank" rel="noopener"><img loading="lazy" width="1712" height="3704" src="/assets/tonament-result-win.png" alt="Claim a win"></a></div></div>
+<details class="tn-artifact" open>
+  <summary>Wireframes and screen designs<span class="tn-artifact-marker" aria-hidden="true"></span></summary>
+  <div class="tn-artifact-content">
+<div><h4>Full screen design board</h4><a href="/assets/tonament-design-board.png" target="_blank" rel="noopener"><img src="/assets/tonament-design-board.png" width="1161" height="877" alt="Original design board for voting, missions, rewards and invitations" loading="lazy" decoding="async"></a></div>
+<div><h4>Invites and round results</h4><a href="/assets/tonament-invite-results-board.png" target="_blank" rel="noopener"><img src="/assets/tonament-invite-results-board.png" width="1163" height="929" alt="Design board showing friend invites, defeat and reward claim screens" loading="lazy" decoding="async"></a></div>
+  </div>
+</details>
+</div>
+<div class="story" id="experimentation" data-position="experimentation"><h3><span>03</span>Improve engagement through experimentation</h3><p>I ran eight A/B tests using GA4 to refine screen order, reward visibility and button copy. Changing the claim button position and label together more than tripled clicks. To separate repeat play from promotional traffic, I tracked players with at least three monthly visits, rather than treating this as cohort retention.</p><table><thead><tr><th scope="col">Launch period</th><th scope="col">Visitors</th><th scope="col">3+ visits</th><th scope="col">Share</th></tr></thead><tbody><tr><th scope="row">Month 1</th><td>400,000</td><td>9,000</td><td>2.25%</td></tr><tr><th scope="row">Month 2</th><td>600,000</td><td>50,000</td><td>8.33%</td></tr></tbody></table></div>
+<div class="story" id="rewards" data-position="rewards"><h3><span>04</span>Build an offerwall monetization model</h3><p>From month two, I introduced an offerwall where players could watch ads or complete sponsored missions to earn extra voting points. This connected advertiser demand directly to the game economy. I reduced the login grant from 10,000 to 1,000 points and kept an additional hourly reward to preserve a free way to play.</p><p>I also sourced advertisers through my network and managed four to five campaigns per month, handling both sales and campaign execution.</p>
+<details class="tn-artifact">
+  <summary>V2 proposal and flowchart<span class="tn-artifact-marker" aria-hidden="true"></span></summary>
+  <div class="tn-artifact-content">
+<div><h4>V2 flowchart</h4><a href="/assets/tonament-v2-information-architecture.png" target="_blank" rel="noopener"><img src="/assets/tonament-v2-information-architecture.png" width="5650" height="5422" alt="Proposed structure for voting, missions, reward claims and invitations" loading="lazy" decoding="async"></a></div>
+<div><h4>Product and token strategy</h4><a href="/assets/tonament-strategy-original.png" target="_blank" rel="noopener"><img src="/assets/tonament-strategy-original.png" width="7372" height="3484" alt="Original planning board for the product and token strategy" loading="lazy" decoding="async"></a></div>
+  </div>
+</details>
+</div>
 
-      <section class="project-section" aria-labelledby="early-growth">
-        <p class="section-no">04 Early growth &amp; operations</p>
-        <h2 id="early-growth">100,000 visitors in the first week</h2>
-        <p class="body-copy">For Telegram mini apps, attracting users quickly after launch was critical.<br>I used my blockchain industry network to line up simultaneous marketing with partners, negotiate partnerships, and organize joint events.<br>As a result,  <mark>100,000 users visited in week one, 400,000 in month one, and around 600,000 in month two</mark>.</p>
-        <figure class="growth-figure" data-motion="growth" aria-labelledby="growth-title">
-          <div class="figure-header"><h3 id="growth-title">Visitors after launch</h3><span>Visitors</span></div>
-          <div class="growth-chart" role="img" aria-label="100,000 visitors in week one, 400,000 in month one, and approximately 600,000 in month two. Vertical scale: 0 to 800,000.">
-            <div class="growth-y-axis" aria-hidden="true"><span>800K</span><span>600K</span><span>400K</span><span>200K</span><span>0</span></div>
-            <div class="growth-plot"><div class="growth-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="growth-columns">
-              <div class="growth-column" style="--height:12.5%;--delay:0ms"><strong class="growth-value"><span data-count="10">10</span><small>people</small></strong><div class="growth-bar growth-bar--week"></div><span class="growth-category">Week 1</span></div>
-              <div class="growth-column" style="--height:50%;--delay:120ms"><strong class="growth-value"><span data-count="40">40</span><small>people</small></strong><div class="growth-bar growth-bar--month"></div><span class="growth-category">Month 1</span></div>
-              <div class="growth-column" style="--height:75%;--delay:240ms"><strong class="growth-value"><span data-count="60">60</span><small>people</small></strong><div class="growth-bar growth-bar--second"></div><span class="growth-category">Month 2</span></div>
-            </div></div>
-          </div>
-        </figure>
-        <figure class="growth-market-board" aria-labelledby="growth-market-title">
-          <div class="growth-market-board__top">
-            <div class="growth-market-board__intro">
-              <p class="growth-market-board__eyebrow">ACQUISITION · REGIONAL MIX</p>
-              <h3 id="growth-market-title">About 70% came from<br>Nigeria, Russia, and the CIS</h3>
-              <p>Before launch, I studied the audience distribution of other mini apps and chose Nigeria, Russia, and the CIS as priority markets. Voting topics tailored to local interests received a positive response.</p>
-            </div>
-            <div class="growth-market-share" role="img" aria-label="Initial user acquisition: Nigeria, Russia, and CIS around 70%; United States around 20%; South Korea and Japan around 5%; other regions around 5%.">
-              <div class="growth-market-share__heading"><h4>Initial user acquisition by region</h4></div>
-              <div class="growth-market-share__row"><div class="growth-market-share__label"><span>Nigeria, Russia &amp; CIS</span><strong>Approx. 70%</strong></div><div class="growth-market-share__track"><span class="growth-market-share__fill" style="--share:70%"></span></div></div>
-              <div class="growth-market-share__row"><div class="growth-market-share__label"><span>United States</span><strong>Approx. 20%</strong></div><div class="growth-market-share__track"><span class="growth-market-share__fill" style="--share:20%"></span></div></div>
-              <div class="growth-market-share__row"><div class="growth-market-share__label"><span>South Korea &amp; Japan</span><strong>Approx. 5%</strong></div><div class="growth-market-share__track"><span class="growth-market-share__fill" style="--share:5%"></span></div></div>
-              <div class="growth-market-share__row"><div class="growth-market-share__label"><span>Other</span><strong>Approx. 5%</strong></div><div class="growth-market-share__track"><span class="growth-market-share__fill" style="--share:5%"></span></div></div>
-            </div>
-          </div>
-          <div class="growth-market-tactics" aria-label="User acquisition strategies by region">
-            <div class="growth-market-tactic"><p class="growth-market-tactic__label">NIGERIA</p><h4>KOL &amp; mini app joint events</h4><p>Worked with local KOLs and ran joint events with other mini apps.</p></div>
-            <div class="growth-market-tactic"><p class="growth-market-tactic__label">RUSSIA · CIS</p><h4>AI-assisted channel marketing</h4><p>Used AI to support outreach to communities, crypto media, and KOLs.</p></div>
-          </div>
-          <aside class="growth-market-budget" aria-label="Marketing budget and reasons for attending industry events"><p>The company allocated a $10,000 marketing budget. Major global crypto events were concentrated in Hong Kong and Singapore, so I attended them even during the Chuseok holiday.<br>I met agencies, KOLs, and project teams familiar with Nigeria, Russia, and the CIS to identify potential partners and discuss local marketing and collaboration.</p></aside>
-        </figure>
-        <div class="article-subsection">
-          <h3>Increasing return visits through A/B testing</h3>
-          <p class="body-copy">After launch, I used GA4 to see where users entered and left the app, and whether they went on to vote and check their rewards.</p>
-          <p class="body-copy experiment-cadence">In the first month of operations, I ran  <mark>eight tests, twice per week</mark>.<br>I compared participation after changing button copy, reward visibility, and screen order.<br>The results helped me decide which parts of the voting flow to improve first and what to test next.</p>
-          <aside class="experiment-results" aria-label="Selected A/B tests and improvements">
-            <h4>A/B tests with notable results</h4>
-            <div class="experiment-result">
-              <strong>01. Encouraging return visits</strong>
-              <p>I tracked the monthly  <b>share of users returning at least three times</b> and used the findings to improve reminders and events. In month three, retention increased from roughly  <b>5% in the previous month to 12%</b>.</p>
-            </div>
-            <div class="experiment-result">
-              <strong>02. Improving reward claims</strong>
-              <p>Some users backed the winning contender but did not claim their rewards. I compared the original screen (A) with a revised version (B) that changed the Claim button's placement and wording. The results showed that <br><b>variant B's reward-claim button received more than three times as many clicks</b>  as variant A's. I also considered this improvement a positive contributor to return visits.</p>
-            </div>
-          </aside>
-          <figure class="repeat-figure" data-motion="counts" aria-label="Users with three or more monthly visits: 9,000 of 400,000 visitors in month one (2.25%) versus 50,000 of 600,000 in month two (8.33%).">
-            <div class="repeat-comparison">
-              <div class="repeat-card"><span class="context-kicker">Month 1</span><h4>Visited 3+ times</h4><strong><span data-count="9000">9,000</span><small> users</small></strong><p><span>out of 400,000 monthly visitors</span><b>2.25%</b></p></div>
-              <div class="repeat-arrow"><span>Approx. <b>5.6×</b> increase</span><svg viewBox="0 0 80 24" aria-hidden="true"><path d="M1 12h74m-10-9 10 9-10 9"></path></svg></div>
-              <div class="repeat-card repeat-card--next"><span class="context-kicker">Month 2</span><h4>Visited 3+ times</h4><strong><span data-count="50000">50,000</span><small> users</small></strong><p><span>out of 600,000 monthly visitors</span><b>8.33%</b></p></div>
-            </div>
-            <figcaption>Source: Tonament internal operating figures. Users who visited at least three times within each month.</figcaption>
-          </figure>
-          <p class="body-copy">Users with three or more monthly visits increased from 9,000 in the first month to 50,000 in the second, about 5.6 times as many. The share of repeat visitors also grew. At the time, reward-driven Telegram mini apps often attracted users quickly through the promise of tokens, only to see usage fall sharply once rewards had been distributed.</p>
-          <aside class="industry-note">
-            <h4>How I defined repeat usage</h4>
-            <p>Telegram mini apps frequently exchanged offerwall placements. While testing several apps myself, I often followed ads back to the same app two or more times within a month. To distinguish that behavior from meaningful repeat engagement, I chose  <strong>users visiting at least three times a month</strong> as a primary retention indicator.</p>
-          </aside>
-        </div>
-      </section>
-
-      <section class="project-section" aria-labelledby="ad-revenue">
-        <p class="section-no">05 Advertising revenue</p>
-        <h2 id="ad-revenue">Introducing offerwall ads</h2>
-        <p class="body-copy">Initially, users earned points simply by logging in or participating, but sustaining rewards required revenue. From the second month, I added  <strong>offerwall-style rewarded ads</strong> to the existing point distribution system. Users could watch ads or complete missions in external services to earn extra points. They could spend those points on more votes while Tonament earned ad revenue,  <strong>connecting incentives with monetization</strong>. Through my existing network, I brought in advertisers for four to five campaigns a month and handled both sales and campaign execution.</p>
-        <figure class="flow-figure" data-motion="ad-flow" aria-labelledby="ad-flow-title">
-          <div class="figure-header"><h3 id="ad-flow-title">From ad engagement to voting</h3></div>
-          <div class="ad-flow"><div class="ad-inputs"><div class="flow-node flow-source"><span class="node-icon" aria-hidden="true">▷</span><strong>Watch an ad</strong></div><div class="flow-node flow-source"><span class="node-icon" aria-hidden="true">↗</span><strong>Complete an external mission</strong></div></div><div class="ad-merge" aria-hidden="true"><svg viewBox="0 0 58 100" preserveAspectRatio="none"><path class="flow-track" d="M0 24 H24 V50 H57 M0 76 H24 V50"></path><path class="flow-arrowhead" d="M50 45 L57 50 L50 55"></path></svg></div><div class="flow-node flow-points"><span class="node-step">01</span><strong>Earn extra points</strong><p>Extra rewards layered onto<br>the existing point system</p></div><div class="flow-link" aria-hidden="true"><span>→</span></div><div class="flow-node flow-vote"><span class="node-step">02</span><strong>Vote</strong><p>Spend points and return to vote</p></div></div>
-          <figcaption>Watch ads or complete external missions → earn extra points → cast votes</figcaption>
-        </figure>
-        <p class="body-copy">Introducing ads raised concerns about user drop-off and shorter sessions. After testing multiple hypotheses and approaches, we reduced the points granted at login from 10,000 to 1,000. Instead, users could earn an extra 1,000 points by logging in during the first five minutes of each hour. Alongside points earned from ads and missions, this gave people another reason to return at a specific time.</p>
-      </section>
-
-      <section class="project-section" aria-labelledby="second-version">
-        <p class="section-no">06 Planning version two</p>
-        <h2 id="second-version">Connecting voting outcomes to token issuance</h2>
-        <p class="body-copy">Many Tap-to-Earn projects gained users quickly with token rewards, but participation often fell after the airdrop. I wanted to create  <strong>a reason for users to return even after receiving rewards</strong>.<br>For the second version, I envisioned issuing a token for the winning entry in each vote and  <strong>distributing rewards to its supporters based on their participation</strong>. The aim was to turn each reward into motivation to join another vote.</p>
-        <figure class="token-figure" data-motion="token" aria-labelledby="token-flow-title">
-          <div class="figure-header"><h3 id="token-flow-title">How a voting result could lead to token rewards</h3></div>
-          <div class="token-candidates">
-            <div class="token-candidate token-candidate--winner">
-              <div class="candidate-heading"><span class="candidate-symbol" aria-hidden="true">🐶</span><div><strong>Dog</strong><span>Content vote</span></div><b class="candidate-result">Winner</b></div>
-              <div class="candidate-tally"><span data-vote-count="1200">1,200</span><small> votes</small></div><div class="candidate-meter"><i style="--final-width:85.7143%"></i></div>
-            </div>
-            <span class="candidate-vs" aria-hidden="true">VS</span>
-            <div class="token-candidate token-candidate--loser">
-              <div class="candidate-heading"><span class="candidate-symbol" aria-hidden="true">🐱</span><div><strong>Cat</strong><span>Content vote</span></div><b class="candidate-result candidate-result--defeat">Loser</b></div>
-              <div class="candidate-tally"><span data-vote-count="940">940</span><small> votes</small></div><div class="candidate-meter"><i style="--final-width:67.1429%"></i></div>
-            </div>
-          </div>
-          <div class="token-winner-link"><span aria-hidden="true">↓</span><span>Only the winning entry becomes a token</span></div>
-          <ol class="token-path">
-            <li class="token-step token-step--mint"><span class="node-step">01</span><strong>Tokenize the winning entry</strong><p>Issue a token based on the dog entry</p></li>
-            <li class="token-step token-step--distribute"><span class="node-step">02</span><strong>Distribute to winning voters</strong><p>Allocate rewards based on voting participation</p></li>
-            <li class="token-step token-step--trade"><span class="node-step">03</span><strong>Encourage the next vote</strong><p>Give users a reason to vote again after receiving rewards</p></li>
-          </ol>
-        </figure>
-        <p class="body-copy">The central question was simple: would receiving a reward based on an outcome users had chosen themselves motivate more participation than a fixed reward? I designed a single experience spanning voting, results, and reward collection to explore that hypothesis.</p>
-        <figure class="strategy-review-figure" aria-label="Original Tonament product and token strategy document">
-          <div class="strategy-review-figure__canvas"><img src="/assets/tonament-strategy-original.png" width="7372" height="3484" alt="Original Tonament strategy review diagram for the product and token model" loading="lazy" decoding="async"></div>
-          <figcaption>Original strategy document covering the product and token model</figcaption>
-        </figure>
-      </section>
-
-      <section class="project-section" aria-labelledby="business-results">
-        <p class="section-no">07 Business development &amp; results</p>
-        <h2 id="business-results">Business development</h2>
-        <p class="body-copy">The app resonated with early Telegram users and built an initial audience. I organized joint events with 79 mini apps and personally recruited advertisers and managed campaigns. Combining advertising, token-related, and other revenue, the service recorded  <strong>a peak monthly revenue of $35,000</strong>.</p>
-        <dl class="outcome-metrics" data-motion="counts" aria-label="Tonament operating results"><div><dt>Total users</dt><dd><span data-count="100">100</span><small>million</small></dd></div><div><dt>Mini app partners</dt><dd><span data-count="79">79</span><small> apps</small></dd></div><div><dt>Peak monthly revenue</dt><dd><small>$</small><span data-count="35000">35,000</span></dd></div></dl>
-        <p class="body-copy">Interest in mini apps could fade just as quickly as their audiences grew. That meant  <strong>I had to pursue user acquisition and revenue generation simultaneously throughout operations.</strong> After each joint event, I used GA4 to check whether new users voted and claimed rewards. I used their drop-off points and engagement patterns to improve future events and the product. At the same time, I kept bringing in partners and advertisers and running campaigns, aiming to turn short-term traffic into participation and revenue.</p>
-      </section>
-
-      <section class="project-section" aria-labelledby="reflection">
-        <p class="section-no">08 Reflections</p>
-        <h2 id="reflection">Balancing rewards with revenue</h2>
-        <p class="body-copy">The hardest recurring decision in running my first game was how many points to award and for which actions. Points were both the resource needed to vote and an incentive to participate, while also being tied to advertising revenue. Changing how they were distributed could affect voting, return visits, and revenue at the same time.</p>
-        <p class="body-copy">I had similar concerns about user churn when introducing ads. After testing several options, we reduced the default point allocation while offering bonus points for visiting at a fixed time. The intention was to combine ad- and mission-based rewards with a reason to come back.</p>
-        <p class="body-copy">As PO,  <strong>I made the key decisions across product planning, feature priorities, reward policy, and the business model, overseeing the product end to end</strong>. I coordinated design and development through launch and operations, adjusting direction based on both engagement and revenue. I assessed the impact of my decisions on actual usage and sales, took responsibility for the outcomes, and used those results to prioritize the next improvements.</p>
-      </section>
-    </div>
-
-    <nav data-project-navigation="tonament" aria-label="Other projects"><a href="/eng/chiklink" aria-label="Next project: ChikLink">ChikLink ↗</a><a class="project-list-link" href="/eng">All projects ↗</a><span class="portfolio-copyright">© Leo Park 2026</span></nav>
+</section>
+<section class="ks-impact" id="outcome" data-position="outcome" aria-labelledby="outcome-title">
+<span class="section-no">04 OUTCOME</span><h2 id="outcome-title">What changed as the audience grew</h2>
+<div class="ks-impact-content"><p class="ks-impact-intro">Tonament reached one million users while building a business around partner distribution, competitive voting and advertising.</p><div class="ks-impact-list">
+<div class="ks-impact-row"><div class="ks-impact-stat"><strong>79</strong><span>Mini app partners</span></div><div class="ks-impact-detail"><h3>Distribution through joint events</h3><p class="body-copy">Partners helped us reach 400,000 visitors in the first month and 600,000 in the second. I used the interests of those communities to plan the next matchups.</p></div></div>
+<div class="ks-impact-row"><div class="ks-impact-stat"><strong>+6.08 pp</strong><span>Share visiting 3+ times</span></div><div class="ks-impact-detail"><h3>A larger share of players returned</h3><p class="body-copy">The share rose from 2.25% to 8.33%. Reward changes and partner campaigns ran at the same time, so I treated this as a product-wide trend.</p></div></div>
+<div class="ks-impact-row"><div class="ks-impact-stat"><strong>$35K</strong><span>Peak monthly revenue</span></div><div class="ks-impact-detail"><h3>Turning participation into revenue</h3><p class="body-copy">The offerwall added an advertising revenue stream to the voting game. Peak monthly revenue reached $35,000 across advertising, token-related income and other sources.</p></div></div>
+</div></div>
+</section>
+</div>
+<nav data-project-navigation="tonament" aria-label="Other projects"></nav>
   </main>
 
   <script src="/portfolio-data.js"></script>
   <script src="/mobile-project.js"></script>
-  <script>
-(() => {
-  const root = document.documentElement;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const figures = [...document.querySelectorAll('[data-motion]')];
-  const states = new WeakMap();
-  const numberFormat = new Intl.NumberFormat('ko-KR');
-  const formatCount = (el, n) => {
-    if (root.lang === 'en' && el.closest('.growth-value')) return Math.round(n * 10) + 'K';
-    if (root.lang === 'en' && el.closest('.outcome-metrics') && el.dataset.count === '100')
-      return (n / 100).toFixed(2).replace(/\.?0+$/, '') + 'M';
-    return numberFormat.format(n);
-  };
-  window.tonamentFormatCount = formatCount;
-  let observer;
+  
+  
+  <!-- Portfolio activity script is already loaded by portfolio-data.js. -->
 
-  const finishCounters = figure => {
-    figure.querySelectorAll('[data-count], [data-vote-count]').forEach(el => {
-      el.textContent = formatCount(el, Number(el.dataset.count ?? el.dataset.voteCount));
-    });
-  };
-  const clear = figure => {
-    const state = states.get(figure);
-    if (!state) return;
-    state.cancelled = true;
-    state.frames.forEach(cancelAnimationFrame);
-    state.timers.forEach(clearTimeout);
-  };
-  const animateCount = (element, target, duration, state, rough = false) => {
-    if (reduced.matches) { element.textContent = formatCount(element, target); return; }
-    const start = performance.now();
-    const tick = now => {
-      if (state.cancelled) return;
-      const progress = Math.min(1, (now - start) / duration);
-      const eased = rough ? progress : 1 - Math.pow(1 - progress, 3);
-      const increment = rough ? Math.floor(progress * 14) / 14 : eased;
-      element.textContent = formatCount(element, Math.round(target * increment));
-      if (progress < 1) state.frames.push(requestAnimationFrame(tick));
-      else element.textContent = formatCount(element, target);
-    };
-    element.textContent = '0';
-    state.frames.push(requestAnimationFrame(tick));
-  };
-  const play = figure => {
-    clear(figure);
-    const state = { frames: [], timers: [], cancelled: false };
-    states.set(figure, state);
-    figure.classList.remove('is-visible', 'is-complete');
-    if (reduced.matches) {
-      figure.classList.add('is-visible', 'is-complete');
-      finishCounters(figure);
-      return;
-    }
-    // Restart the explanatory sequence at each automatic loop without requiring a button.
-    void figure.offsetWidth;
-    figure.classList.add('is-visible');
-    figure.querySelectorAll('[data-count]').forEach(el => animateCount(el, Number(el.dataset.count), 1100, state));
-    if (figure.dataset.motion === 'token') {
-      figure.querySelectorAll('[data-vote-count]').forEach(el => animateCount(el, Number(el.dataset.voteCount), 2900, state, true));
-      state.timers.push(setTimeout(() => {
-        if (!state.cancelled) figure.classList.add('is-complete');
-      }, 3000));
-    } else {
-      state.timers.push(setTimeout(() => {
-        if (!state.cancelled) figure.classList.add('is-complete');
-      }, 3600));
-    }
-    // Only the ad-revenue flow loops; the token explanation plays once and settles.
-    if (figure.matches('.flow-figure')) {
-      state.timers.push(setTimeout(() => {
-        if (!state.cancelled) play(figure);
-      }, 4400));
-    }
-  };
 
-  if (!reduced.matches && 'IntersectionObserver' in window) {
-    root.classList.add('motion-ready');
-    observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        const looping = entry.target.matches('.flow-figure');
-        if (!entry.isIntersecting) {
-          if (looping) {
-            clear(entry.target);
-            entry.target.classList.add('is-visible', 'is-complete');
-            finishCounters(entry.target);
-          }
-          continue;
-        }
-        play(entry.target);
-        if (!looping) observer.unobserve(entry.target);
-      }
-    }, { threshold: 0.2 });
-    figures.forEach(figure => observer.observe(figure));
-  } else {
-    figures.forEach(figure => {
-      figure.classList.add('is-visible', 'is-complete');
-      finishCounters(figure);
-    });
-  }
-  reduced.addEventListener('change', () => {
-    if (!reduced.matches) return;
-    observer?.disconnect();
-    root.classList.remove('motion-ready');
-    figures.forEach(figure => {
-      clear(figure);
-      figure.classList.add('is-visible', 'is-complete');
-      finishCounters(figure);
-    });
-  });
-})();
-
-  </script>
-  <script>
+<script>(()=>{const b=document.getElementById('theme-switch');function sync(){b.setAttribute('aria-label',document.documentElement.dataset.theme==='light'?'Switch to dark mode':'Switch to light mode')}b.addEventListener('click',sync);sync()})();</script><script>(()=>{const nav=document.querySelector('nav[data-project-navigation]');const all=nav?.querySelector('.project-list-link');if(all){all.textContent='All projects ↗';}const next=nav?.querySelector('a:not(.project-list-link)');if(next)next.setAttribute('aria-label','Next project: ChikLink');})();</script><script>(()=>{const reduce=matchMedia('(prefers-reduced-motion: reduce)');if(reduce.matches||!('IntersectionObserver'in window))return;const root=document.documentElement;root.classList.add('case-motion-ready');const observer=new IntersectionObserver(entries=>{for(const e of entries){if(!e.isIntersecting)continue;e.target.classList.add('case-in-view');observer.unobserve(e.target);if(e.target.matches('.hero-impact')){for(const el of e.target.querySelectorAll('[data-hero-value]')){const target=Number(el.dataset.heroValue),final=el.textContent,start=performance.now();function tick(t){if(reduce.matches){el.textContent=final;return}const p=Math.min(1,(t-start)/850),n=Math.round(target*(1-Math.pow(1-p,3)));el.textContent=p===1?final:target===1000000?(n/1000000).toFixed(2)+'M':target===35000?String.fromCharCode(36)+Math.round(n/1000)+'K':String(n);if(p<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)}}}},{threshold:.18});document.querySelectorAll('.market-board,.growth-market-board,.hero-impact').forEach(el=>observer.observe(el));reduce.addEventListener('change',()=>{if(reduce.matches){root.classList.remove('case-motion-ready');observer.disconnect()}})})();</script><script id="detail-language-routing">(()=>{const lang="en",projects=["law-project","kol-scout","instagram-card-agent","kokochizu","tonament","chiklink","ownerbe"];const init=()=>{const group=document.querySelector(".detail-language");for(const a of (group?.querySelectorAll("a")||[])){const u=new URL(a.href);u.search=location.search;u.searchParams.delete("lang");u.hash=location.hash;a.href=u.pathname+u.search+u.hash;}for(const a of document.querySelectorAll("a[href]")){if(group?.contains(a))continue;const u=new URL(a.href,location.href);if(u.origin!==location.origin)continue;const key=u.pathname.replace(/^\/eng(?=\/|$)/,"").replace(/^\/|\/$/g,"").replace(/\.html$/,"");if(projects.includes(key)){u.pathname=(lang==="en"?"/eng/":"/")+key;a.href=u.pathname+u.search+u.hash;}else if(key===""||key==="index"){u.pathname="/eng/";u.searchParams.set("lang",lang);a.href=u.pathname+u.search+u.hash;}}};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();})();</script>
+<script id="portfolio-language-position">(()=>{const key='tonament-reading-position-v2',route=u=>u.pathname.replace(/\.html$/,'').replace(/\/$/,'');const blocks=()=>[...document.querySelectorAll('.tn-sections>section:not(#solution),#solution-title,.tn-decision')];function capture(){const probe=110;if(scrollY<10)return{top:true};const headings=[...document.querySelectorAll('.tn-sections h2[id],.tn-decision>h3[id]')];let h=headings.find(e=>Math.abs(e.getBoundingClientRect().top-probe)<45);if(h)return{id:h.id,offset:h.getBoundingClientRect().top,heading:true};let block=blocks().find(e=>{let r=e.getBoundingClientRect();return r.top<=probe&&r.bottom>=probe});if(!block)block=blocks().find(e=>e.getBoundingClientRect().top>probe);if(!block)return{y:scrollY};const r=block.getBoundingClientRect();return{id:block.id,ratio:Math.max(0,Math.min(1,(probe-r.top)/Math.max(r.height,1))),probe,offset:r.top,before:r.top>probe};}let pointerAnchor=null;document.addEventListener('pointerdown',e=>{if(e.target.closest('a[data-detail-lang]'))pointerAnchor=capture()},true);document.addEventListener('click',e=>{const a=e.target.closest('a[data-detail-lang]');if(!a||a.getAttribute('aria-current')==='true'||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;try{sessionStorage.setItem(key,JSON.stringify({target:route(new URL(a.href)),anchor:pointerAnchor||capture(),time:Date.now()}))}catch(_){}},true);let saved;try{saved=JSON.parse(sessionStorage.getItem(key)||'null');if(saved&&saved.target===route(location)){sessionStorage.removeItem(key)}else saved=null}catch(_){}if(!saved||Date.now()-saved.time>30000)return;history.scrollRestoration='manual';const a=saved.anchor;let cancelled=false;for(const event of ['wheel','touchstart','pointerdown','keydown'])window.addEventListener(event,()=>{cancelled=true},{once:true,passive:true});function restore(){if(cancelled)return;let y=a.y||0;if(a.id){const el=document.getElementById(a.id);if(el){const r=el.getBoundingClientRect();y=scrollY+r.top+(a.heading||a.before?-a.offset:r.height*a.ratio-a.probe)}}window.scrollTo({top:Math.max(0,y),behavior:'instant'})}requestAnimationFrame(restore);document.fonts?.ready.then(()=>requestAnimationFrame(restore));window.addEventListener('load',()=>requestAnimationFrame(restore),{once:true});setTimeout(restore,250)})();</script>
+<script>
 (() => {
   const demo=document.querySelector('.tap-demo');
   if(!demo)return;
@@ -970,6 +1262,7 @@
   reduced.addEventListener('change',()=>{bursts.replaceChildren();sync()});
   document.addEventListener('visibilitychange',sync);
   window.addEventListener('portfolio:languagechange',()=>{paint();if(status.textContent)status.textContent=(document.documentElement.lang==='en'?'Points remaining: ':'남은 포인트 ')+format.format(points)});
+  document.querySelector('.tn-reset')?.addEventListener('click',()=>{points=24000;taps=0;manualUntil=Date.now()+4000;bursts.replaceChildren();paint();sync()});
   paint();
   if('IntersectionObserver' in window){
     const observer=new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;sync()},{threshold:.15});
@@ -977,15 +1270,4 @@
   }else{inView=true;sync()}
 })();
 
-  </script>
-  <script>
-    (() => {
-      const button = document.getElementById("theme-switch");
-      const update = () => button.setAttribute("aria-label", document.documentElement.dataset.theme === "light" ? "Switch to dark mode" : "Switch to light mode");
-      button.addEventListener("click", update);
-      update();
-    })();
-  </script>
-  <!-- Portfolio activity script is already loaded by portfolio-data.js. -->
-</body>
-</html>
+  </script><script id="tn-vs-iso-cycle">(()=>{const art=document.querySelector('.tn-duel-art');if(!art)return;const motion=matchMedia('(prefers-reduced-motion: reduce)'),ns='http://www.w3.org/2000/svg',teams=Object.fromEntries([...art.querySelectorAll('[data-team]')].map(g=>[g.dataset.team,g]));let votes={red:0,blue:0},round=0,step=0,t,visible=true,result=false;const shakes={};const sequences=[['red','blue','red','red','blue','red'],['blue','red','red','blue','red','red']];function paint(){const total=votes.red+votes.blue;for(const side of ['red','blue'])teams[side].querySelector('.tn-duel-meter').style.transform='scaleX('+(total?votes[side]/total:.5)+')'}function reset(){votes={red:0,blue:0};step=0;result=false;art.classList.remove('is-result');for(const g of Object.values(teams)){g.classList.remove('is-winner','is-loser');g.querySelector('.tn-duel-button').setAttribute('aria-label','Like '+g.dataset.team+' team');g.querySelector('.tn-duel-hearts').replaceChildren()}paint()}function finish(){if(votes.red===votes.blue){vote(sequences[round%2][0]);}result=true;art.classList.add('is-result');const winner=votes.red>votes.blue?'red':'blue';art.querySelector('.tn-duel-trophy').setAttribute('transform','translate('+(winner==='red'?85:211)+' 19) matrix(1 .23 0 1 0 0)');for(const [side,g] of Object.entries(teams)){const won=side===winner;g.classList.toggle('is-winner',won);g.classList.toggle('is-loser',!won);g.querySelector('.tn-duel-result-label').textContent=won?'WINNER':'LOSER';g.querySelector('.tn-duel-button').setAttribute('aria-label',(won?'Winner':'Loser')+': '+side+' team. Start next match');}round++}function vote(side){votes[side]++;paint();if(motion.matches)return;const g=teams[side],handset=g.querySelector('.tn-duel-handset');shakes[side]?.cancel();shakes[side]=handset.animate([{transform:'rotate(0deg)'},{transform:'rotate(-3deg)'},{transform:'rotate(3deg)'},{transform:'rotate(-2deg)'},{transform:'rotate(2deg)'},{transform:'rotate(0deg)'}],{duration:540,easing:'ease-in-out'});const layer=g.querySelector('.tn-duel-hearts');for(let i=0;i<3;i++){const heart=document.createElementNS(ns,'g');heart.setAttribute('transform','translate('+(27+i*11)+' '+(108+i*2)+') matrix(1 .23 0 1 0 0) scale(.48)');const shape=document.createElementNS(ns,'path');shape.setAttribute('d','M12 21C9 18 2 13 2 7.5A5.5 5.5 0 0 1 12 4a5.5 5.5 0 0 1 10 3.5C22 13 15 18 12 21Z');shape.setAttribute('class','tn-duel-heart');shape.style.setProperty('--drift',(i-1)*22+'px');shape.style.animationDelay=i*90+'ms';heart.append(shape);layer.append(heart);shape.addEventListener('animationend',()=>heart.remove(),{once:true});setTimeout(()=>heart.remove(),1550)}}function schedule(delay=650){clearTimeout(t);if(!visible||document.hidden||motion.matches)return;t=setTimeout(()=>{if(result){reset();schedule(850);return}if(step>=6){finish();schedule(2600);return}vote(sequences[round%2][step++]);schedule(600)},delay)}function manual(side){if(result)reset();vote(side);if(motion.matches){finish();return}step=Math.min(6,step+1);schedule(700)}for(const [side,g] of Object.entries(teams)){const b=g.querySelector('.tn-duel-button');b.addEventListener('click',()=>manual(side));b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();manual(side)}})}function configure(){clearTimeout(t);reset();if(motion.matches){votes={red:4,blue:2};paint();finish()}else schedule(900)}if('IntersectionObserver'in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;schedule(visible?650:0)},{threshold:.15}).observe(art);document.addEventListener('visibilitychange',()=>schedule());motion.addEventListener('change',configure);configure()})();</script></body></html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Instagram Card Agent — product walkthrough</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#f4f4f4}canvas{display:block;width:100%;height:100%}
+</style></head><body>
+<canvas role="img" aria-label="Actual Instagram Card Agent screenshots: restaurant candidate selection, Japanese carousel cover, and restaurant detail pages."></canvas>
+<script>
+(async()=>{
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d',{alpha:false}),label=null;
+const load=src=>new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=src});
+const [base,...slides]=await Promise.all(['instagram-card-agent-1.webp','instagram-card-agent-slide-1.webp','instagram-card-agent-slide-2.webp','instagram-card-agent-slide-3.webp'].map(x=>load('/assets/'+x)));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const smooth=t=>t*t*(3-2*t);
+let w=0,h=0,ratio=1,start=performance.now();
+function resize(){w=canvas.clientWidth;h=canvas.clientHeight;ratio=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio)}
+new ResizeObserver(resize).observe(canvas);resize();
+const overview=[720,450,1440,900],candidate=[215,350,470,530],preview=[1110,515,550,685],copy=[1110,700,500,300],controls=[1100,760,720,270];
+// Camera centers and framing are in original screenshot pixels. Each move is eased and has a reading hold.
+const frames=[
+[0,overview,0,'Workspace overview'],[1.5,overview,0,'Workspace overview'],
+[3.1,candidate,0,'Select a restaurant guide'],[4.7,candidate,0,'Select a restaurant guide'],
+[6.1,overview,0,'From candidates to carousel'],[7.7,preview,0,'Review the Japanese cover'],
+[9.15,preview,0,'Review the Japanese cover'],[9.6,preview,1,'Review restaurant detail'],
+[10.6,preview,1,'Review restaurant detail'],[11.9,copy,1,'Check Japanese copy'],
+[13.35,copy,1,'Check Japanese copy'],[14.65,preview,1,'Review restaurant detail'],
+[15.1,preview,2,'Review the next page'],[16.3,preview,2,'Review the next page'],
+[17.7,controls,2,'Review before publishing'],[18.6,controls,2,'Review before publishing'],
+[20.2,overview,2,'Workspace overview'],[20.7,overview,0,'Workspace overview'],[21.2,overview,0,'Workspace overview']
+];
+function camera(box){return [box[0],box[1],Math.min(w/box[2],h/box[3])]}
+function draw(t){
+if(!w||!h)return;
+let j=1;while(j<frames.length-1&&frames[j][0]<t)j++;
+const a=frames[j-1],b=frames[j],p=smooth(Math.max(0,Math.min(1,(t-a[0])/(b[0]-a[0]))));
+const A=camera(a[1]),B=camera(b[1]),c=A.map((v,k)=>v+(B[k]-v)*p),s=c[2];
+let x=w/2-c[0]*s,y=h/2-c[1]*s;
+if(1440*s>=w)x=Math.min(0,Math.max(w-1440*s,x));else x=(w-1440*s)/2;
+if(900*s>=h)y=Math.min(0,Math.max(h-900*s,y));else y=(h-900*s)/2;
+ctx.setTransform(ratio,0,0,ratio,0,0);ctx.fillStyle='#f4f4f4';ctx.fillRect(0,0,w,h);
+ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.imageSmoothingQuality='high';ctx.drawImage(base,0,0);
+const overlay=(i,alpha)=>{if(!i||alpha<=0)return;ctx.globalAlpha=alpha;ctx.drawImage(slides[i-1],860,191,502,649);ctx.globalAlpha=1};
+if(a[2]===b[2])overlay(a[2],1);else{overlay(a[2],1);if(b[2]===0){ctx.globalAlpha=p;ctx.drawImage(base,860,191,502,649,860,191,502,649);ctx.globalAlpha=1}else overlay(b[2],p)}
+ctx.restore();document.body.dataset.stage=p<.5?a[3]:b[3];
+}
+function tick(now){draw(reduced.matches?0:((now-start)/1000)%21.2);requestAnimationFrame(tick)}
+draw(0);parent.postMessage({type:'instagram-camera:ready'},parent.location.origin);requestAnimationFrame(tick);
+})().catch(console.error);
+</script></body></html>

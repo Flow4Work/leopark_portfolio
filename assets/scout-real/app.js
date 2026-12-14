@@ -1,21 +1,12 @@
-async function previewFetch(url){
- const path=String(url);let data;
- if(path.startsWith('/data/'))data=window.SCOUT_PREVIEW_SNAPSHOT[path.split('/').pop()];
- else if(path==='/api/live')data={available:true,items:[],count:0};
- else if(path==='/api/models')data={models:[{id:'openrouter/free',name:'Auto'}]};
- else if(path==='/api/chat')data={reply:'포트폴리오 재생 화면입니다. 실제 AI 요청은 전송하지 않습니다.'};
- else data={};
- return new Response(JSON.stringify(data||{}),{status:200,headers:{'Content-Type':'application/json'}});
-}
+async function previewFetch(url){const p=String(url);let data;if(p.startsWith("/data/"))data=window.SCOUT_PREVIEW_SNAPSHOT[p.split("/").pop()];else if(p==="/api/live")data={available:true,items:[],count:0};else if(p==="/api/models")data={models:[{id:"openrouter/free",name:"Auto"}]};else if(p==="/api/chat")data={reply:"This is a recorded portfolio demonstration; no AI request was sent."};else data={};return new Response(JSON.stringify(data||{}),{status:200,headers:{"Content-Type":"application/json"}});}
 const $=s=>document.querySelector(s);
-// The non-interactive portfolio replay only needs rows covering its fixed viewport.
-// Standalone browsing, filtering and sorting keep the complete candidate list.
-const replayPreview=new URLSearchParams(location.search).get('replay')==='1';
+// One server-side relay per real page load; does not affect Scout data or chat.
+
 const state={region:'core',query:'',status:'all',sort:'recommendation_desc',minFollowers:0,chatBusy:false,chatHistory:[],chatModel:'openrouter/free',chatModels:[{id:'openrouter/free',name:'Auto'}],selected:new Map(),visibleRows:new Map(),
   base:{core:[],fixup:[]},extra:{core:new Map(),fixup:new Map()},
-  seen:new Set(),fresh:new Map(),excludedHandles:{core:new Set(),fixup:new Set()},feedReady:false,feedOK:false,feedChecking:false,feedCheckedAt:null,liveCount:0,savedActivity:[]};
+  seen:new Set(),fresh:new Map(),excludedHandles:{core:new Set(),fixup:new Set()},feedReady:false,feedOK:false,liveCount:0};
 const escapeHtml=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const number=v=>v===null||v===undefined||v===''?'—':Number(v).toLocaleString('ko-KR');
+const number=v=>v===null||v===undefined||v===''?'—':Number(v).toLocaleString('en-US');
 // Presentation only: the mascot never inserts candidates or changes source counts.
 const scout=(()=>{
  const count=$('#japan-agent-count'),metric=count.closest('.agent-metric');
@@ -40,7 +31,7 @@ const scout=(()=>{
   setCount(from);
   const token=runId;
   const delta=to-from;
-  count.setAttribute('aria-label','일본 후보 '+number(from)+'명');
+  count.setAttribute('aria-label','Japan candidates: '+number(from));
   layer=document.createElement('div');layer.className='scout-fx';layer.setAttribute('aria-hidden','true');
   layer.innerHTML='<div class="scout-flight"><div class="scout-speed"><i></i><i></i><i></i></div><img class="scout-flying-bird" src="/assets/scout-real/scout-eagle.png" alt=""></div>'
    +'<div class="scout-target"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="31"/><circle cx="50" cy="50" r="19"/><path d="M50 7v19m0 48v19M7 50h19m48 0h19"/><path class="scout-target-corners" d="M18 31V18h13m38 0h13v13m0 38v13H69m-38 0H18V69"/><circle class="scout-target-dot" cx="50" cy="50" r="3"/></svg></div>'
@@ -83,7 +74,7 @@ const scout=(()=>{
   later(()=>{
    if(token!==runId)return;
    metric.classList.add('scout-hit');
-   count.setAttribute('aria-label','일본 후보 '+number(to)+'명'+(delta>0?', '+number(delta)+'명 증가':''));
+   count.setAttribute('aria-label','Japan candidates: '+number(to)+(delta>0?', '+number(delta)+' added':''));
    if(!reduced.matches){
     animate(impact.querySelector('.scout-flash'),[{opacity:1,transform:'scale(.1)'},{opacity:.8,offset:.2,transform:'scale(1)'},{opacity:0,transform:'scale(1.8)'}],{duration:380});
     for(const [i,ring] of [...impact.querySelectorAll('.scout-ring')].entries())animate(ring,[{opacity:1,transform:'scale(.15)'},{opacity:0,transform:'scale('+(i?1.8:1.3)+')'}],{duration:650,delay:i*80,easing:'ease-out'});
@@ -143,31 +134,35 @@ function compact(v){
  return number(n);
 }
 function igUrl(v){try{const url=new URL(v);return url.protocol==='https:'&&/^(www\.)?instagram\.com$/.test(url.hostname)?url.href:'#'}catch{return '#'}}
-const categories={beauty:'뷰티',food:'맛집',lifestyle:'라이프스타일',fashion:'패션',travel:'여행'};
+const englishEvidence={"KFC 할인 상품 판매·할인 게시물 확인":"KFC promotional sales post","Instagram Reel에서 연락 근거 확인":"Contact evidence in Instagram Reel","Instagram Post에서 연락 근거 확인":"Contact evidence in Instagram post","육아용품 공동구매 게시물 확인":"Parenting products group-buy post","블러셔 공동구매 게시물 확인":"Blush group-buy post","메이크업 공동구매 게시물 확인":"Makeup group-buy post","Threads에서 연락 근거 확인":"Contact evidence on Threads","Instagram 프로필에서 계정 확인":"Instagram profile verified","장바구니 카트 공동구매 게시물 확인":"Shopping cart group-buy post","공동구매 진행 게시물 확인":"Active group-buy post","Instagram에서 크리에이터 프로필 확인":"Creator profile on Instagram","선풍기 공동구매 게시물 확인":"Fan group-buy post","타이중·신주 오프라인 매장 안내 확인":"Taichung and Hsinchu store information","Instagram에서 연락 근거 확인":"Contact evidence on Instagram","간편 육수를 활용한 요리 소개 확인":"Cooking post featuring instant broth","양말 공동구매 게시물 확인":"Socks group-buy post","타이중 음식점 방문 후기 확인":"Taichung restaurant review","간식 소개 게시물에서 연락 근거 확인":"Contact evidence in snack post","공동구매 판매 페이지 연결 확인":"Group-buy sales page link","메이크업 소개 게시물에서 연락 근거 확인":"Contact evidence in makeup post","Instagram·YouTube 활동 링크 확인":"Instagram and YouTube activity links","티셔츠 공동구매 게시물 확인":"T-shirt group-buy post","피부 미백 크림 제품 소개 확인":"Brightening cream product post","생크림 롤케이크 소개 게시물 확인":"Cream roll cake post","상품 주문 마감 안내 게시물 확인":"Order deadline post","클렌징 공동구매 게시물 확인":"Cleanser group-buy post","스킨케어 공동구매 게시물 확인":"Skincare group-buy post","매장 정기 운영 안내 게시물 확인":"Store operating schedule post","주방 세정제 증정 행사 안내 확인":"Kitchen cleaner giveaway post","생활용품 소개 게시물에서 연락 근거 확인":"Contact evidence in household goods post","아동용 백팩 신제품 소개 확인":"Children's backpack product post","요거트 제품 공동구매 게시물 확인":"Yogurt group-buy post","디저트 공동구매 게시물 확인":"Dessert group-buy post","방한 근거 미확인":"Korea visit unverified","서울 여행 콘텐츠 확인":"Seoul travel content","한국 여행·방문 관련 게시물 확인":"Korea travel or visit post","방한 관련 게시물 확인":"Korea visit post","한국 거주·체류 소개 확인":"Korea residence or stay mentioned","한국 거주 관련 단서 확인":"Evidence of Korea residence","부산 여행 콘텐츠 확인":"Busan travel content","한국 여행 관련 단서 확인":"Evidence of Korea travel","리빙":"Home & Living","뷰티":"Beauty","패션":"Fashion","푸드":"Food","라이프스타일":"Lifestyle","유아":"Baby","테크":"Tech","펫":"Pets","육아":"Parenting","건강식품":"Health Food","음악/영상 콘텐츠":"Music / Video","한국잡화":"Korean Goods","비건/식품":"Vegan / Food","친환경 라이프스타일":"Eco Lifestyle","굿즈":"Merchandise","게임":"Gaming","반려동물":"Pets","라이프스타일/엔터테인먼트":"Lifestyle / Entertainment","여행":"Travel","식품":"Food","생활용품/청소":"Home / Cleaning","주방/식품":"Kitchen / Food","가전":"Appliances","여행용품":"Travel Goods","잡화/생활용품":"Household Goods","맛집":"Food","키즈":"Kids","주방/식기":"Kitchenware"};
+const translateEvidence=v=>englishEvidence[v]||v;
+const categories={beauty:'Beauty',food:'Food',lifestyle:'Lifestyle',fashion:'Fashion',travel:'Travel'};
 const validDecisions=new Set(['PASS','REVIEW','REJECT','UNKNOWN']);
 function decision(x){const key=String(x.reviewDecision||'UNKNOWN').toUpperCase();return validDecisions.has(key)?key:'UNKNOWN'}
 function recommendation(x){
  // Display-only recommendation categories. Preserve the source reviewDecision as-is.
- // Requested mapping: old "연락 후보" -> "강력 추천", old "제외" -> "추천".
+ // Requested mapping: old "연락 후보" -> "Highly recommended", old "제외" -> "추천".
  return decision(x)==='REJECT'
-  ?{label:'추천',tier:'recommended'}
-  :{label:'강력 추천',tier:'strong'};
+  ?{label:'Recommended',tier:'recommended'}
+  :{label:'Highly recommended',tier:'strong'};
 }
 function status(x){const {label,tier}=recommendation(x);return '<span class="status '+tier+'">'+label+'</span>'}
-function contactEmails(x){
- const values=Array.isArray(x.emails)?x.emails:[x.email];
- return [...new Set(values.filter(value=>typeof value==='string'&&/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?\.[a-z]{2,}$/i.test(value)))];
+function avatar(x){
+ const initial=String(x.name||x.handle||'·').trim().charAt(0).toUpperCase();
+ if(x.profileImage&&/^https:\/\//.test(x.profileImage))return '<img class="avatar" loading="lazy" referrerpolicy="no-referrer" alt="" src="'+escapeHtml(x.profileImage)+'">';
+ return '<span class="avatar avatar-initial" aria-hidden="true">'+escapeHtml(initial)+'</span>';
 }
-function emailCell(x){
- const emails=contactEmails(x);
- if(!emails.length)return '<span class="email-missing" title="원본 자료에 확인된 이메일이 없습니다">—</span>';
- return '<div class="email-addresses">'+emails.map(address=>'<a class="email-link" href="mailto:'+encodeURIComponent(address).replace(/%40/g,'@')+'" title="'+escapeHtml(address)+'">'+escapeHtml(address)+'</a>').join('')+'</div>';
+function imageFallback(root){
+ root.querySelectorAll('img.avatar').forEach(img=>img.addEventListener('error',()=>{
+  const name=img.closest('.identity,.drawer-profile')?.querySelector('.name,h3')?.textContent||'·';
+  const span=document.createElement('span');span.className='avatar avatar-initial';span.textContent=name.trim().charAt(0).toUpperCase()||'·';img.replaceWith(span);
+ },{once:true}));
 }
 function buying(x,region=state.region){
- if(region==='fixup')return x.koreaEvidenceSummary||'방한 근거 미확인';
- if(x.evidenceSummary)return x.evidenceSummary;
- if(x.lastGroupbuy)return '공구 기록 '+String(x.lastGroupbuy).slice(0,10).replaceAll('-','.');
- if(Number(x.groupbuyCount)>0)return '공구 '+number(x.groupbuyCount)+'건';
+ if(region==='fixup')return translateEvidence(x.koreaEvidenceSummary)||'Korea visit unverified';
+ if(x.evidenceSummary)return translateEvidence(x.evidenceSummary);
+ if(x.lastGroupbuy)return 'Group-buy: '+String(x.lastGroupbuy).slice(0,10).replaceAll('-','.');
+ if(Number(x.groupbuyCount)>0)return 'Group buys: '+number(x.groupbuyCount)+' records';
  return null;
 }
 function merged(key){
@@ -182,46 +177,23 @@ function refreshNumbers(){
  $('#fixup-total').textContent=number(japan.length);
  $('#taiwan-total').textContent=number(taiwan.length);
  scout.update(japan.length);
- refreshFeedStatus();renderSavedTimeline();
-}
-function refreshFeedStatus(){
- const text=state.feedChecking?'일본 후보 확인 중':state.feedOK?'일본 후보 자동 갱신':state.feedReady?'저장 데이터 표시':'데이터 연결 확인 중';
+ $('#taiwan-pass-count').textContent=number(taiwan.filter(x=>recommendation(x).tier==='strong').length);
+ $('#contacted-total').textContent=number(taiwan.filter(x=>String(x.reviewStatus||'').toUpperCase()==='CONTACTED').length);
+ $('#new-total').textContent=number(state.liveCount);
+ $('#japan-agent-status').textContent=state.feedOK?'Checking every 60 seconds':'Saved data';
+ const text=state.feedOK?'Japan feed live':'Saved data';
  $('#feed-text').textContent=text;
  $('#agent-connection').textContent=text;
- for(const selector of ['.header-status','.agent-sync']){
-  const indicator=$(selector);indicator.classList.toggle('connected',state.feedOK);indicator.classList.toggle('checking',state.feedChecking);indicator.setAttribute('aria-busy',String(state.feedChecking));
- }
- const last=state.feedCheckedAt?new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(state.feedCheckedAt):'';
- $('#agent-last-check').textContent=state.feedChecking?'신규 후보를 조회하고 있어요':state.feedOK?'최근 확인 '+last+' · 60초 간격':state.feedReady?'연결 확인 필요 · 저장된 후보 표시':'신규 후보 연결 확인 중';
-}
-const timelineClock=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
-const timelineDay=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'long',day:'numeric',weekday:'short'});
-function renderSavedTimeline(){
- const records=state.savedActivity.flatMap(event=>(event.handles||[]).map(handle=>({handle,savedAt:event.savedAt,source:event.discoveryLabel||'저장된 후보',provided:true})));
- const supplied=new Set(records.map(item=>item.handle));
- for(const row of state.extra.fixup.values())if(row.createdAt&&!supplied.has(row.handle))records.push({handle:row.handle,savedAt:row.createdAt,source:'신규 후보 발견',provided:false});
- const groups=new Map(),seen=new Set();let total=0,hasLive=false;
- for(const record of records.sort((a,b)=>Date.parse(b.savedAt)-Date.parse(a.savedAt))){
-  if(!/^[a-zA-Z0-9._]{2,30}$/.test(record.handle)||!Number.isFinite(Date.parse(record.savedAt)))continue;
-  const unique=record.handle+':'+record.savedAt;if(seen.has(unique))continue;seen.add(unique);
-  const parts=Object.fromEntries(timelineClock.formatToParts(new Date(record.savedAt)).map(part=>[part.type,part.value]));
-  const day=parts.year+'-'+parts.month+'-'+parts.day,clock=parts.hour+':'+parts.minute,key=day+'|'+clock+'|'+record.source;
-  if(!groups.has(day))groups.set(day,new Map());
-  const events=groups.get(day);if(!events.has(key))events.set(key,{clock,savedAt:record.savedAt,source:record.source,handles:[]});
-  events.get(key).handles.push(record.handle);total++;if(!record.provided)hasLive=true;
- }
- $('#saved-activity-count').textContent=number(total)+'명';
- $('#saved-activity-source').textContent=hasLive?'전달받은 내역 + 실시간 · 한국 시간':'전달받은 내역 · 한국 시간';
- $('#saved-timeline').innerHTML=groups.size?[...groups].map(([day,events])=>'<section class="timeline-day"><h4>'+escapeHtml(timelineDay.format(new Date(day+'T12:00:00+09:00')))+'</h4><ol>'+[...events.values()].map(event=>'<li class="timeline-entry"><div class="timeline-entry-heading"><time datetime="'+escapeHtml(event.savedAt)+'">'+escapeHtml(event.clock)+'</time><span class="timeline-saved"><strong>'+number(event.handles.length)+'</strong>명 저장</span></div><p class="timeline-source">'+escapeHtml(event.source)+'</p><div class="timeline-handles">'+event.handles.map(handle=>'<a href="https://www.instagram.com/'+encodeURIComponent(handle)+'/" target="_blank" rel="noopener noreferrer" title="Instagram: @'+escapeHtml(handle)+'">@'+escapeHtml(handle)+'</a>').join('')+'</div></li>').join('')+'</ol></section>').join(''):'<p class="timeline-empty">새로 저장된 후보가 여기에 표시됩니다.</p>';
+ $('.header-status').classList.toggle('connected',state.feedOK);
+ $('.agent-sync').classList.toggle('connected',state.feedOK);
 }
 function showDetail(x){
- const stats=[['팔로워',compact(x.followers)],['Reels 평균',compact(x.reels)],['추천도',recommendation(x).label],[state.region==='fixup'?'방한 근거':'공동구매 이력',buying(x)||'근거 미확인']];
- const fields=[['최근 판매 카테고리',(x.categories||[]).map(c=>categories[c]||c).join(', ')||'미수집']];
- $('#detail-content').innerHTML='<div class="drawer-profile"><div><h3>'+escapeHtml(x.name||x.handle)+'</h3><a href="'+escapeHtml(igUrl(x.profileUrl))+'" target="_blank" rel="noopener noreferrer">@'+escapeHtml(x.handle)+'</a></div></div>'
+ const stats=[['Followers',compact(x.followers)],['Avg. Reels',compact(x.reels)],['Recommendation',recommendation(x).label],[state.region==='fixup'?'Korea Visit Evidence':'Group-buy History',buying(x)||'Unverified']];
+ const fields=[['Recent Categories',(x.categories||[]).map(c=>categories[c]||translateEvidence(c)).join(', ')||'Not collected'],['Email',x.email||'Not collected']];
+ $('#detail-content').innerHTML='<div class="drawer-profile">'+avatar(x)+'<div><h3>'+escapeHtml(x.name||x.handle)+'</h3><a href="'+escapeHtml(igUrl(x.profileUrl))+'" target="_blank" rel="noopener noreferrer">@'+escapeHtml(x.handle)+'</a></div></div>'
   +'<div class="drawer-metrics">'+stats.map(([label,value])=>'<div class="drawer-metric"><span>'+escapeHtml(label)+'</span><strong>'+escapeHtml(value)+'</strong></div>').join('')+'</div>'
-  +'<section class="drawer-field"><h4>이메일</h4>'+emailCell(x)+'</section>'
   +fields.map(([label,value])=>'<section class="drawer-field"><h4>'+escapeHtml(label)+'</h4><p>'+escapeHtml(value)+'</p></section>').join('');
- $('#detail').showModal();
+ imageFallback($('#detail-content'));$('#detail').showModal();
 }
 function metricValue(row,key){
  const raw=row[key];
@@ -266,8 +238,8 @@ function updateSortHeaders(){
   th.setAttribute('aria-sort',dir);
   button.classList.toggle('active',active);
   button.querySelector('.sort-indicator').textContent=active?(dir==='descending'?'↓':'↑'):'↕';
-  button.title=column==='followers'?'팔로워 '+(dir==='descending'?'적은순으로 전환':dir==='ascending'?'많은순으로 전환':'많은순으로 정렬'):
-   '추천도 '+(dir==='descending'?'낮은순으로 전환':dir==='ascending'?'높은순으로 전환':'높은순으로 정렬');
+  button.title=column==='followers'?'Followers '+(dir==='descending'?'Switch to ascending':dir==='ascending'?'Switch to descending':'Sort descending'):
+   'Recommendation '+(dir==='descending'?'Switch to ascending':dir==='ascending'?'Switch to descending':'Sort descending');
  }
 }
 function setSort(value){
@@ -280,31 +252,32 @@ document.querySelectorAll('.sort-trigger').forEach(button=>button.addEventListen
  setSort(next);
 }));
 function draw(){
- let results=merged(state.region).filter(x=>Number(x.followers||0)>=state.minFollowers&&(!state.query||[x.name,x.handle,...contactEmails(x),(x.categories||[]).join(' ')].join(' ').toLowerCase().includes(state.query)));
+ let results=merged(state.region).filter(x=>Number(x.followers||0)>=state.minFollowers&&(!state.query||[x.name,x.handle,(x.categories||[]).join(' ')].join(' ').toLowerCase().includes(state.query)));
  results.sort(compareCandidates);
  updateSortHeaders();
- $('#result-title').textContent=state.region==='core'?'대만 후보':'일본 후보';
- $('#evidence-heading').textContent=state.region==='core'?'공동구매 이력':'방한 근거';
+ $('#result-title').textContent=state.region==='core'?'Taiwan Candidates':'Japan Candidates';
+ $('#evidence-heading').textContent=state.region==='core'?'Group-buy History':'Korea Visit Evidence';
  $('#result-count').textContent=number(results.length);
- $('#table-count').textContent='표시 '+number(results.length)+'명';
- $('#table-footnote').textContent=state.region==='fixup'&&state.feedOK?'저장된 후보 + 신규 추가분':'기준 데이터 2026.10.23';
- if(replayPreview)results=results.slice(0,20);
+ $('#table-count').textContent=number(results.length)+' shown';
+ $('#table-footnote').textContent=state.region==='fixup'&&state.feedOK?'Saved + new candidates':'Snapshot: Oct 23, 2026';
  state.visibleRows=new Map(results.map(x=>[state.region+':'+x.handle,x]));
  const now=Date.now(),tbody=$('#rows');
+ if(new URLSearchParams(location.search).get('replay')==='1')results=results.slice(0,24);
  tbody.innerHTML=results.map((x,i)=>{
   const buy=buying(x,state.region);
   const verifiedEvidence=!(state.region==='fixup'&&(!x.koreaEvidenceKind||x.koreaEvidenceKind==='unverified'));
-  const cat=(x.categories||[]).length?x.categories.slice(0,3).map(c=>'<span class="chip">'+escapeHtml(categories[c]||c)+'</span>').join(''):'<span class="weak">—</span>';
+  const cat=(x.categories||[]).length?x.categories.slice(0,3).map(c=>'<span class="chip">'+escapeHtml(categories[c]||translateEvidence(c))+'</span>').join(''):'<span class="weak">—</span>';
   const fresh=(state.fresh.get(x.handle)||0)>now;
   const tag=x.origin==='live'&&fresh?'<span class="new-tag">NEW</span>':'';
   const key=state.region+':'+x.handle;
   const checked=state.selected.has(key);
-  return '<tr class="'+(fresh?'fresh ':'')+(checked?'is-selected':'')+'" data-key="'+escapeHtml(key)+'" aria-selected="'+checked+'" tabindex="0"><td class="check-column"><input class="row-check" type="checkbox" aria-label="@'+escapeHtml(x.handle)+' 선택" data-key="'+escapeHtml(key)+'" '+(checked?'checked':'')+'></td><td><div class="identity"><div class="profile-names"><div class="identity-primary"><a class="handle" href="'+escapeHtml(igUrl(x.profileUrl))+'" target="_blank" rel="noopener noreferrer">@'+escapeHtml(x.handle)+'</a>'+tag+'</div><button type="button" class="name" data-index="'+i+'" title="'+escapeHtml(x.name||x.handle)+'">'+escapeHtml(x.name||x.handle)+'</button></div></div></td>'
+  return '<tr class="'+(fresh?'fresh ':'')+(checked?'is-selected':'')+'" data-key="'+escapeHtml(key)+'" aria-selected="'+checked+'" tabindex="0"><td class="check-column"><input class="row-check" type="checkbox" aria-label="@'+escapeHtml(x.handle)+' selected" data-key="'+escapeHtml(key)+'" '+(checked?'checked':'')+'></td><td><div class="identity">'+avatar(x)+'<div class="profile-names"><div class="identity-primary"><a class="handle" href="'+escapeHtml(igUrl(x.profileUrl))+'" target="_blank" rel="noopener noreferrer">@'+escapeHtml(x.handle)+'</a>'+tag+'</div><button type="button" class="name" data-index="'+i+'" title="'+escapeHtml(x.name||x.handle)+'">'+escapeHtml(x.name||x.handle)+'</button></div></div></td>'
     +'<td class="numeric" title="'+escapeHtml(number(x.followers))+'">'+compact(x.followers)+'</td>'
     +'<td>'+status(x)+'</td>'
-    +'<td>'+(buy&&verifiedEvidence?'<span class="evidence" title="'+escapeHtml(buy)+'">'+escapeHtml(buy)+'</span>':'<span class="weak">'+(state.region==='fixup'?'방한 근거 미확인':'근거 미확인')+'</span>')+'</td>'
-    +'<td>'+cat+'</td><td class="email-cell">'+emailCell(x)+'</td></tr>';
+    +'<td>'+(buy&&verifiedEvidence?'<span class="evidence" title="'+escapeHtml(buy)+'">'+escapeHtml(buy)+'</span>':'<span class="weak">'+(state.region==='fixup'?'Korea visit unverified':'Unverified')+'</span>')+'</td>'
+    +'<td>'+cat+'</td></tr>';
  }).join('');
+ imageFallback(tbody);
  tbody.querySelectorAll('[data-index]').forEach(button=>button.addEventListener('click',()=>showDetail(results[Number(button.dataset.index)])));
  refreshSelectionUI();
  $('#empty').hidden=results.length>0;
@@ -324,10 +297,10 @@ function refreshSelectionUI(){
  const box=$('#selection-actions');
  box.hidden=size===0;
  if(size){
-  $('#selected-count').textContent=size+'명 선택';
+  $('#selected-count').textContent=size+' selected';
   const all=[...state.selected.values()];
   $('#selected-summary').textContent=all.length===1?'@'+all[0].candidate.handle:
-   '@'+all[0].candidate.handle+' 외 '+(size-1)+'명';
+   '@'+all[0].candidate.handle+' and '+(size-1)+' more';
   $('#selected-custom-dm').hidden=size!==1;
   $('#selected-distribute').hidden=size<2;
  }
@@ -350,7 +323,6 @@ function toggleCandidateSelection(key,forcedValue){
  refreshSelectionUI();
 }
 $('#rows').addEventListener('click',event=>{
- if(event.target.closest('a.email-link'))return;
  if(event.target.closest('input.row-check'))return;
  const row=event.target.closest('tr[data-key]');
  if(row)toggleCandidateSelection(row.dataset.key);
@@ -382,19 +354,19 @@ function selectedContext(){
 $('#selected-custom-dm').addEventListener('click',()=>{
  const selected=[...state.selected.values()];if(selected.length!==1)return;
  const {region,candidate}=selected[0];
- const local=region==='fixup'?'일본':'대만';
- const prompt=local+' 인스타그램 @'+candidate.handle+'에게 보낼 개인화된 첫 협업 DM을 작성해줘. 확인된 정보만 활용하고, 실제 발송은 하지 마. '+(local==='대만'?'대만식 번체 중국어 원문과 한국어 번역을 병기해줘.':'일본어 원문과 한국어 번역을 병기해줘.');
+ const local=region==='fixup'?'Japan':'Taiwan';
+ const prompt='Draft a personalized first collaboration DM for Instagram @'+candidate.handle+' in '+local+'. Use verified facts only. Do not send it. '+(local==='Taiwan'?'Provide Traditional Chinese (Taiwan) and English.':'Provide Japanese and English.');
  sendChat(prompt,selectedContext());
 });
 $('#selected-distribute').addEventListener('click',()=>{
  const selected=[...state.selected.values()];if(selected.length<2)return;
  const prepared=selectedContext();
- const limit=selected.length>20?' 우선 선택한 20명만 다뤄줘. 나머지 '+(selected.length-20)+'명은 이번 요청에 포함되지 않는다고 명시해줘.':'';
+ const limit=selected.length>20?' Cover only the first 20 selected creators; say that the remaining '+(selected.length-20)+' are excluded.':'';
  const regions=new Set(selected.map(v=>v.region));
  const language=regions.size===1?
-  (selected[0].region==='fixup'?'일본어 원문과 한국어 번역':'대만식 번체 중국어 원문과 한국어 번역'):
-  '대만 대상은 번체 중국어, 일본 대상은 일본어로 작성하고 각각 한국어 번역';
- const prompt='선택한 '+selected.length+'명에게 보낼 맞춤 협업 DM 초안과 발신 계정별 분배를 위한 대상 목록을 준비해줘. '+language+'을 포함해줘. 현재 연결된 Instagram 발신 계정이 없어 실제 발송이나 계정 배정은 불가능하므로 발송 완료로 표시하지 말고, 발신 계정은 미지정으로 표시해줘. 후보별 사실은 제공된 계정 데이터에 한정해줘.'+limit;
+  (selected[0].region==='fixup'?'Japanese with English translation':'Traditional Chinese (Taiwan) with English translation'):
+  'Traditional Chinese for Taiwan and Japanese for Japan, each with English translation';
+ const prompt='Prepare personalized collaboration DM drafts and a sender allocation list for '+selected.length+' selected creators. Include '+language+'. No Instagram sender is connected; do not mark messages sent or assign a sender. Use only supplied candidate facts.'+limit;
  sendChat(prompt,prepared);
 });
 
@@ -406,12 +378,11 @@ function changeRegion(region){
  draw();
 }
 function announceNew(count){
- const bar=$('#live-notice');bar.textContent='일본 후보 '+count+'명이 새로 추가되었습니다.';bar.hidden=false;
+ const bar=$('#live-notice');bar.textContent=number(count)+' new Japan candidates added.';bar.hidden=false;
  setTimeout(()=>{bar.hidden=true;draw()},6300);
 }
 async function checkFeed(){
- if(document.visibilityState==='hidden'||state.feedChecking)return;
- state.feedChecking=true;refreshFeedStatus();
+ if(document.visibilityState==='hidden')return;
  try{
   const res=await previewFetch('/api/live',{cache:'no-store'});
   if(!res.ok)throw Error('feed_error');
@@ -426,35 +397,30 @@ async function checkFeed(){
    if(first&&state.feedReady){state.fresh.set(row.handle,Date.now()+5800);added++;}
   }
   state.liveCount=Number.isFinite(payload.count)?payload.count:state.extra.fixup.size;
-  state.feedReady=true;state.feedOK=true;state.feedCheckedAt=new Date();refreshNumbers();draw();
+  state.feedReady=true;state.feedOK=true;refreshNumbers();draw();
   if(added)announceNew(added);
  }catch(e){state.feedReady=true;state.feedOK=false;refreshNumbers();draw();}
- finally{state.feedChecking=false;refreshFeedStatus();}
 }
 document.querySelectorAll('[data-region]').forEach(button=>button.addEventListener('click',()=>changeRegion(button.dataset.region)));
 $('#search').addEventListener('input',event=>{state.query=event.target.value.trim().toLowerCase();draw()});
 $('#close-detail').addEventListener('click',()=>$('#detail').close());
 $('#detail').addEventListener('click',event=>{if(event.target===$('#detail'))$('#detail').close()});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkFeed()});
+
 (async()=>{
  try{
-  const [tw,jp,excluded]=await Promise.all(['/data/kol-scout-taiwan.json','/data/fixup.json','/data/excluded-handles.json'].map(url=>previewFetch(url).then(r=>{if(!r.ok)throw Error(url);return r.json()})));
+  const [tw,jp,excluded]=await Promise.all(['/data/core-makers.json','/data/fixup.json','/data/excluded-handles.json'].map(url=>previewFetch(url).then(r=>{if(!r.ok)throw Error(url);return r.json()})));
   state.excludedHandles.core=new Set((excluded.core||[]).map(v=>String(v).toLowerCase()));
   state.excludedHandles.fixup=new Set((excluded.fixup||[]).map(v=>String(v).toLowerCase()));
   state.base.core=(tw.items||[]).filter(x=>!state.excludedHandles.core.has(String(x.handle).toLowerCase()));
   state.base.fixup=(jp.items||[]).filter(x=>!state.excludedHandles.fixup.has(String(x.handle).toLowerCase()));
   refreshNumbers();draw();window.scoutPreviewReady=true;window.dispatchEvent(new Event('scout:ready'));
- }catch(e){console.error('Snapshot load error',e);$('#empty').hidden=false;$('#empty').textContent='후보 데이터를 불러올 수 없습니다.'}
+ }catch(e){console.error('Snapshot load error',e);$('#empty').hidden=false;$('#empty').textContent='Unable to load candidate data.'}
 })();
-
-previewFetch('/data/saved-activity.json',{cache:'no-store'}).then(response=>{if(!response.ok)throw Error('saved_activity_unavailable');return response.json()})
- .then(data=>{state.savedActivity=Array.isArray(data.events)?data.events:[];renderSavedTimeline()})
- .catch(()=>{$('#saved-activity-source').textContent='저장 내역을 불러오지 못했습니다';});
 
 function addMessage(role,text){
  const node=document.createElement('div');node.className='message '+(role==='user'?'user-message':'assistant-message');
  const label=document.createElement('div');label.className='message-label';
- if(role==='user')label.textContent='나';
+ if(role==='user')label.textContent='You';
  else{
   const portrait=document.createElement('span');portrait.className='scout-chat-avatar';
   const image=document.createElement('img');image.src='/assets/scout-real/scout-standing.png?v=20261023-profile';image.alt='Scout';image.width=42;image.height=42;
@@ -465,15 +431,15 @@ function addMessage(role,text){
  $('#chat-messages').scrollTop=$('#chat-messages').scrollHeight;
  return node;
 }
-addMessage('assistant','안녕하세요, Scout예요.\n찾고 싶은 후보나 작성할 메시지를 알려주세요.');
+addMessage('assistant','Hi, I am Scout.\nTell me which creators to find or what message to draft.');
 function localFilterRequest(message){
  const text=message.toLowerCase();
- if(!/(찾아|보여|필터|선별|걸러)/.test(text)||/(dm|메시지|문구|작성|보내)/.test(text))return null;
- const region=/일본|japan|日本/.test(text)?'fixup':/대만|taiwan|台灣/.test(text)?'core':null;
+ if(!/\b(find|show|filter|list|select)\b/i.test(text)||/\b(dm|message|draft|send|write)\b/i.test(text))return null;
+ const region=/japan|japanese/i.test(text)?'fixup':/taiwan|taiwanese/i.test(text)?'core':null;
  if(!region)return null;
- const match=text.match(/(\d+(?:\.\d+)?)\s*(k|만|천)\s*(?:명|이상)?/i);
+ const match=text.match(/(\d+(?:\.\d+)?)\s*([km])?\s*(?:\+|followers|or more|and above|at least)?/i);
  if(!match)return null;
- const amount=Math.round(Number(match[1])*(match[2]==='k'?1000:match[2]==='만'?10000:1000));
+ const amount=Math.round(Number(match[1])*(match[2]?.toLowerCase()==='k'?1000:match[2]?.toLowerCase()==='m'?1000000:1));
  return amount>=1000&&amount<=1e8?{region,amount}:null;
 }
 async function sendChat(prompt,overrideCandidates=null){
@@ -484,33 +450,37 @@ async function sendChat(prompt,overrideCandidates=null){
  if(filter){
   changeRegion(filter.region);state.minFollowers=filter.amount;state.sort='followers_desc';draw();
   const count=merged(filter.region).filter(x=>Number(x.followers||0)>=filter.amount).length;
-  addMessage('assistant',(filter.region==='fixup'?'일본':'대만')+' 후보 중 팔로워 '+compact(filter.amount)+' 이상 '+number(count)+'명을 목록에 표시했습니다.');
+  addMessage('assistant','Showing '+number(count)+' '+(filter.region==='fixup'?'Japan':'Taiwan')+' candidates with at least '+compact(filter.amount)+' followers.');
+  previewFetch('/api/activity',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({request:text,region:filter.region,amount:filter.amount})})
+   .then(response=>{if(!response.ok)showActivityWarning()}).catch(showActivityWarning);
   return;
  }
  state.chatBusy=true;$('#chat-send').disabled=true;
- const pending=addMessage('assistant','답변을 작성하고 있습니다…');
+ const pending=addMessage('assistant','Preparing a reply…');
  pending.classList.add('is-thinking');
  const messages=[...state.chatHistory,{role:'user',content:text}].slice(-8);
  const candidates=overrideCandidates||merged(state.region).filter(x=>decision(x)!=='REJECT').sort((a,b)=>Number(b.followers||0)-Number(a.followers||0)).slice(0,20).map(x=>({
   region:state.region,name:x.name,handle:x.handle,followers:x.followers,categories:x.categories,reviewDecision:decision(x)
  }));
  try{
-  const response=await previewFetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages,candidates,model:state.chatModel})});
+  const response=await previewFetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages,candidates,model:state.chatModel,language:'en'})});
   const payload=await response.json();
+  if(response.headers.get('X-Scout-Activity')==='unavailable'||response.headers.get('X-Scout-Law-Activity')==='unavailable')showActivityWarning();
   if(!response.ok){
-   const errors={rate_limited:'현재 대화 요청 한도에 도달했습니다. 잠시 후 다시 시도해 주세요.',chat_not_configured:'대화 연결 설정을 확인할 수 없습니다.',unsupported_model:'선택한 모델을 사용할 수 없습니다. 모델을 다시 선택해 주세요.'};
-   pending.querySelector('.message-body').textContent=errors[payload.error]||'답변을 받아오지 못했습니다. 다시 요청해 주세요.';
+   const errors={rate_limited:'Chat rate limit reached. Please try again later.',chat_not_configured:'Chat connection is unavailable.',unsupported_model:'This model is unavailable. Please select another.'};
+   pending.querySelector('.message-body').textContent=errors[payload.error]||'No reply received. Please try again.';
   }else{
    pending.querySelector('.message-body').textContent=payload.reply;
    state.chatHistory=[...messages,{role:'assistant',content:payload.reply}].slice(-8);
   }
- }catch(e){pending.querySelector('.message-body').textContent='연결 오류가 발생했습니다. 다시 요청해 주세요.';}
+ }catch(e){pending.querySelector('.message-body').textContent='Connection error. Please try again.';}
  finally{pending.classList.remove('is-thinking');state.chatBusy=false;$('#chat-send').disabled=false;$('#chat-messages').scrollTop=$('#chat-messages').scrollHeight;}
 }
 $('#chat-form').addEventListener('submit',event=>{
  event.preventDefault();
  const box=$('#chat-input'),text=box.value;box.value='';sendChat(text);
 });
+function showActivityWarning(){const notice=$('#activity-warning');if(notice)notice.hidden=false}
 const modelPicker=$('#model-picker');
 const modelTrigger=$('#chat-model-trigger');
 const modelMenu=$('#chat-model-menu');
@@ -609,7 +579,7 @@ async function loadChatModels(){
    $('#chat-model-label').textContent=models.find(model=>model.id===state.chatModel).name;
    renderModelMenu();
   }
- }catch(e){modelTrigger.title='현재 기본 자동 모델을 사용합니다';}
+ }catch(e){modelTrigger.title='Using the default Auto model';}
 }
 loadChatModels();
 document.querySelectorAll('[data-example]').forEach(button=>button.addEventListener('click',()=>sendChat(button.dataset.example)));

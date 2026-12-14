@@ -145,7 +145,7 @@
   const meta = document.querySelector('meta[name="description"]');
   const titles = {
     ko: 'ChikLink | 박동호 포트폴리오',
-    en: 'ChikLink | Leo Park Portfolio'
+    en: 'ChikLink | Dongho Park Portfolio'
   };
   const descriptions = {
     ko: meta?.content || '',

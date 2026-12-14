@@ -9,19 +9,20 @@
  pauseStyle.textContent='html[data-playback="paused"] *,html[data-playback="paused"] *::before,html[data-playback="paused"] *::after{animation-play-state:paused!important}';
  document.head.append(pauseStyle);
  document.documentElement.dataset.playback='paused';
+ let lastStopped=null;
  function syncPlayback(){
   const stopped=paused||document.hidden||matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(stopped===lastStopped)return;lastStopped=stopped;
   document.documentElement.dataset.playback=stopped?'paused':'playing';
   if(stopped)clear();else start();
   parent.postMessage({type:'scout:playback',state:stopped?'paused':'playing'},location.origin);
  }
  function parentEvent(event,extra={}){parent.postMessage({type:'scout:phase',phase:event,...extra},location.origin)}
- function type(node,text,done){let n=0;const token=run;function step(){if(token!==run)return;node.textContent=text.slice(0,++n);if(node===document.querySelector('#chat-input'))node.value=text.slice(0,n);if(n<text.length)later(step,42);else done?.()}step()}
+ function type(node,text,done){let n=0;const token=run;function step(){if(token!==run)return;node.textContent=text.slice(0,++n);if(node===document.querySelector('#chat-input'))node.value=text.slice(0,n);if(n<text.length)later(step,node.id==='chat-input'?42:24);else done?.()}step()}
  function reset(){
   state.base.fixup=structuredClone(baseline);state.extra.fixup.clear();state.fresh.clear();state.selected.clear();state.chatHistory=[];state.chatBusy=false;
-  state.feedReady=true;state.feedOK=true;state.feedCheckedAt=new Date('2026-10-23T11:47:00Z');
-  state.savedActivity=structuredClone(window.SCOUT_PREVIEW_SNAPSHOT['saved-activity.json'].events||[]);
-  document.querySelector('#chat-messages').replaceChildren();addMessage('assistant','안녕하세요, Scout예요.\n찾고 싶은 후보나 작성할 메시지를 알려주세요.');
+  state.feedReady=true;state.feedOK=true;state.liveCount=Math.max(0,(window.SCOUT_PREVIEW_SNAPSHOT.liveCount||0)-held.length);
+  document.querySelector('#chat-messages').replaceChildren();addMessage('assistant','Hi, I am Scout.\nTell me which creators to find or what message to draft.');
   document.querySelector('#chat-input').value='';document.querySelector('#chat-send').disabled=false;
   changeRegion('core');refreshNumbers();document.querySelector('#table-container').scrollTop=0;
  }
@@ -36,10 +37,10 @@
   },350);
   later(()=>{
    parentEvent('chat');const input=document.querySelector('#chat-input');
-   type(input,'새 일본 후보의 협업 제안 DM 초안을 써줘.',()=>{
+   type(input,'Draft a collaboration DM for the new Japanese creators.',()=>{
     later(()=>{
-     const prompt=input.value;input.value='';addMessage('user',prompt);const response=addMessage('assistant','답변을 작성하고 있습니다…');response.classList.add('is-thinking');
-     later(()=>{response.classList.remove('is-thinking');const body=response.querySelector('.message-body');type(body,'일본 후보에게 보낼 제안 초안입니다.\n\nこんにちは。韓国でのコラボについて、ご相談したくご連絡しました。\n\n[업체명]과 [협업 내용]을 넣고, 후보의 콘텐츠에 맞게 제안 이유를 다듬어 주세요.\n\n※ 재생용 예시 답변입니다. 실제 AI 호출이나 DM 발송은 하지 않습니다.',()=>{document.querySelector('#chat-messages').scrollTop=document.querySelector('#chat-messages').scrollHeight;parentEvent('answered')})},900)
+     const prompt=input.value;input.value='';addMessage('user',prompt);const response=addMessage('assistant','Preparing a reply…');response.classList.add('is-thinking');
+     later(()=>{response.classList.remove('is-thinking');const body=response.querySelector('.message-body');type(body,'Here is a draft for Japanese creators.\n\nこんにちは。韓国でのコラボについて、ご相談したくご連絡しました。\n\nHello! We would love to discuss a collaboration in Korea.\n\nAdd your company and the collaboration details.\n\nRecorded demo only; no AI call or DM was sent.',()=>{document.querySelector('#chat-messages').scrollTop=document.querySelector('#chat-messages').scrollHeight;parentEvent('answered')})},900)
     },450)
    });
   },6500);

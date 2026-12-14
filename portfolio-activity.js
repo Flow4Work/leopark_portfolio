@@ -75,6 +75,8 @@
 
   function labelOf(link) {
     var name = link.querySelector('.service-name');
+    var project = link.getAttribute && link.getAttribute('data-project');
+    if (project) return project.trim().slice(0, 120);
     var text = (name && name.textContent ? name.textContent : link.getAttribute('aria-label') || '').trim();
     return text.replace(/\s+/g, ' ').slice(0, 120);
   }
@@ -129,7 +131,7 @@
       send('view_step', label ? '프로젝트 소개: ' + label : '프로젝트 소개 열기');
       return;
     }
-    var nav = target.closest('a.header-link, nav[data-project-navigation] a');
+    var nav = target.closest('a.header-link, a.back-link, a.header-brand, a.brand-name, nav[data-project-navigation] a');
     if (nav) {
       var navLabel = (nav.textContent || '').replace(/[↗\s]+/g, ' ').trim();
       if (navLabel) send('view_step', '이동: ' + navLabel);

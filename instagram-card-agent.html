@@ -1084,28 +1084,391 @@
       .theme-switch {grid-column:3;grid-row:1;min-width:72px;height:32px;font-size:11px;}
       .back-link {font-size:12px;}
     }
-  </style>
+  
+    /* Instagram case study: compact editorial hierarchy */
+    .site-header,.site-footer {max-width:1000px;}
+    main.case-study {max-width:1000px;padding-top:46px;}
+    .case-study .article-section {max-width:820px;margin:54px auto 0;padding:0;border:0;}
+    .case-study .context-section {margin-top:28px;}
+    .case-study .article-section > h2 {max-width:none;font-size:clamp(23px,2.5vw,29px);margin:0 0 12px;line-height:1.35;letter-spacing:-.035em;}
+    .case-study .section-copy,.case-study .user-flow,.case-study .hero-media,.case-study .process-media,.case-study .result-gallery {max-width:820px;width:100%;}
+    .case-study .body-copy {font-size:15px;line-height:1.8;text-wrap:pretty;margin:0;color:var(--editorial-body,var(--soft));}
+    .case-study .user-flow {margin:22px auto 0;}
+    .case-study .user-flow__item {padding:15px 0;}
+    .case-study .hero-media {margin:24px auto 0;}
+    .case-study .process-media {margin-top:22px;}
+    .case-study .editorial-decisions {list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--line);}
+    .case-study .editorial-decision {display:grid;grid-template-columns:26px minmax(0,1fr) minmax(0,1.5fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--line);align-items:start;}
+    .case-study .editorial-decision .decision-index {color:var(--muted);font-size:12px;line-height:1.6;font-variant-numeric:tabular-nums;}
+    .case-study .editorial-decision h3 {font-size:15px;font-weight:650;line-height:1.55;margin:0 0 5px;color:var(--text);}
+    .case-study .editorial-decision p {font-size:14px;line-height:1.75;margin:0;color:var(--editorial-body,var(--soft));overflow-wrap:break-word;}
+    .case-study .editorial-decision .decision-action {border-left:1px solid var(--line);padding-left:18px;}
+    .case-study .result-gallery {margin:22px auto 0;}
+    .case-study .result-gallery figcaption {text-align:left;}
+    .case-study .project-heading h1 {text-transform:none;}
+    @media(max-width:760px) {.case-study .article-section {margin-top:40px;} .case-study .context-section {margin-top:22px;} .case-study .editorial-decision {grid-template-columns:22px minmax(0,1fr);gap:10px;} .case-study .editorial-decision .decision-action {grid-column:2;border-left:0;padding:0;} }
+    @media(max-width:640px) {main.case-study {padding-top:30px;} .case-study .body-copy {font-size:14px;} .case-study .editorial-decision p {font-size:13px;} }
+
+  
+    /* Image-first editorial layout */
+    .case-study .project-heading {margin:0 auto;max-width:820px;}
+    .case-study .project-heading h1 {font-size:clamp(32px,4.2vw,48px);line-height:1.14;}
+    .case-study .project-heading .subtitle {font-size:clamp(16px,1.8vw,19px);margin:10px 0 0;line-height:1.5;}
+    .case-study .hero-media {margin:22px auto 0;}
+    .case-study .hero-media figcaption {display:none;}
+    .case-study .compact-facts {display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;max-width:820px;margin:15px auto 0;color:var(--muted);font-size:12px;line-height:1.6;}
+    .case-study .compact-facts a {color:var(--soft);text-decoration:underline;text-underline-offset:3px;}
+    .case-study .article-section {margin:40px auto 0;}
+    .case-study .context-section {margin-top:35px;}
+    .case-study .article-section > h2 {font-size:clamp(21px,2.3vw,26px);margin-bottom:10px;}
+    .case-study .user-flow {border:0;margin:12px 0 0;gap:0;}
+    .case-study .user-flow__item {border:0!important;padding:8px 0;grid-template-columns:26px minmax(145px,170px) minmax(0,1fr);}
+    .case-study .user-flow__number {color:var(--muted);}
+    .case-study .editorial-decisions {border:0;margin:12px 0 0;}
+    .case-study .editorial-decision {border:0;grid-template-columns:26px minmax(0,1fr) minmax(0,1.3fr);gap:16px;padding:13px 0;}
+    .case-study .editorial-decision .decision-action {border:0;padding:0;}
+    .case-study .decision-columns {display:grid;grid-template-columns:26px minmax(0,1fr) minmax(0,1.3fr);gap:16px;margin:17px 0 0;color:var(--muted);font-size:12px;font-weight:600;}
+    .case-study .decision-mobile-label {display:none;}
+    .case-study .editorial-decision h3 {margin:0 0 3px;}
+    .case-study .media-shell,.case-study .result-art {border:0;}
+    .case-study .result-gallery {margin-top:16px;}
+    .case-study nav[data-project-navigation] {border-top:0;}
+    @media(max-width:760px) {.case-study .user-flow__item {grid-template-columns:24px minmax(0,1fr);gap:3px 10px;}.case-study .user-flow__description {grid-column:2;}.case-study .decision-columns {display:none;}.case-study .decision-mobile-label {display:block;color:var(--muted);font-size:11px;margin:0 0 4px;}.case-study .editorial-decision {grid-template-columns:22px minmax(0,1fr);gap:9px 10px;padding:12px 0;}.case-study .editorial-decision .decision-action {grid-column:2;}.case-study .article-section {margin-top:32px;}}
+
+  
+    /* Final editorial system: one reading grid, restrained blue emphasis. */
+    .case-study {--ink-accent:#82aaff;--panel-fill:rgba(255,255,255,.035);--quiet-line:rgba(255,255,255,.09);}
+    html[data-theme="light"] .case-study {--ink-accent:#245ac6;--panel-fill:rgba(0,0,0,.025);--quiet-line:rgba(0,0,0,.09);}
+    main.case-study {max-width:1000px;padding-top:42px;}
+    .case-study .project-heading,.case-study .hero-media,.case-study .article-section {max-width:820px;margin-inline:auto;}
+    .case-study .project-heading h1 {font-size:clamp(34px,4.2vw,48px);letter-spacing:-.045em;font-weight:680;}
+    .case-study .project-heading .subtitle {font-size:17px;color:var(--soft);font-weight:450;letter-spacing:-.012em;margin-top:9px;}
+    .case-study .hero-media {margin-top:24px;}
+    .case-study .hero-media .media-shell {border-radius:12px;}
+    .case-study .article-section {margin-top:44px;}
+    .case-study .article-section > h2 {font-size:24px;font-weight:650;letter-spacing:-.025em;margin-bottom:13px;}
+    .case-study .body-copy {font-size:15px;line-height:1.8;max-width:730px;}
+    .case-study .copy-highlight {background:transparent!important;color:var(--ink-accent)!important;font-weight:650;padding:0;}
+    .case-study .user-flow {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:0;margin:17px 0 0;padding:19px 0;border-radius:10px;background:var(--panel-fill);}
+    .case-study .user-flow__item {position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:0 17px!important;min-width:0;border:0!important;}
+    .case-study .user-flow__item + .user-flow__item {border-left:1px solid var(--quiet-line)!important;}
+    .case-study .user-flow__number {color:var(--ink-accent);font-size:12px;font-weight:650;margin:0 0 12px;line-height:1.4;font-variant-numeric:tabular-nums;}
+    .case-study .user-flow__title {color:var(--text);font-size:15px;line-height:1.5;margin:0 0 6px;font-weight:650;white-space:normal!important;}
+    .case-study .user-flow__description {font-size:13px;line-height:1.65;color:var(--soft);word-break:normal;overflow-wrap:anywhere;}
+    .case-study .decision-columns {display:grid;grid-template-columns:1fr 1.2fr;gap:26px;margin:18px 0 0;font-size:12px;font-weight:650;}
+    .case-study .solution-column {color:var(--ink-accent);}
+    .case-study .editorial-decisions {margin:8px 0 0;border:0;}
+    .case-study .editorial-decision {display:grid;grid-template-columns:1fr 1.2fr;gap:26px;padding:15px 0;border:0;}
+    .case-study .editorial-decision + .editorial-decision {border-top:1px solid var(--quiet-line);}
+    .case-study .editorial-decision .decision-action {border:0;padding:0;}
+    .case-study .editorial-decision p {font-size:14px;line-height:1.7;text-wrap:pretty;}
+    .case-study .decision-problem p {color:var(--text);font-weight:520;}
+    .case-study .decision-action p {color:var(--soft);}
+    .case-study .result-gallery {gap:12px;margin-top:17px;}
+    .case-study .result-art {border-radius:9px;}
+    .case-study .result-gallery figcaption {display:none;}
+    @media(max-width:760px) {
+      .case-study .user-flow {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px;}
+      .case-study .user-flow__item:nth-child(3) {border-left:0!important;}
+      .case-study .decision-columns {display:none;}
+      .case-study .editorial-decision {grid-template-columns:1fr;gap:9px;padding:15px 0;}
+      .case-study .editorial-decision .decision-action {grid-column:1;}
+      .case-study .decision-mobile-label {display:block;color:var(--muted);font-size:11px;font-weight:650;margin-bottom:4px;}
+      .case-study .decision-action .decision-mobile-label {color:var(--ink-accent);}
+      .case-study .article-section {margin-top:34px;}
+      .case-study .article-section > h2 {font-size:21px;}
+    }
+    @media(max-width:640px) {main.case-study {padding-top:28px;}.case-study .project-heading .subtitle {font-size:15px;}.case-study .result-gallery {gap:8px;}}
+
+  
+/* Visual review: a consistent editorial grid, no decorative workflow card. */
+.site-header {max-width:884px;height:64px;gap:16px;}
+.header-brand {font-size:12px;font-weight:650;letter-spacing:.025em;}
+.header-right {gap:16px;}
+.theme-switch,.language-switch {height:30px;border-radius:7px;background:transparent;min-width:0;padding:0 9px;}
+main.case-study {max-width:884px;padding:35px 32px 62px;}
+.case-study .project-heading h1 {font-size:clamp(30px,4vw,41px);font-weight:650;line-height:1.16;letter-spacing:-.04em;}
+.case-study .project-heading .subtitle {font-size:16px;line-height:1.55;margin-top:8px;letter-spacing:0;}
+.case-study .hero-media {margin:22px 0 0;}
+.case-study .hero-media .media-shell {border-radius:8px;}
+.case-study .article-section {display:grid;grid-template-columns:150px minmax(0,1fr);align-items:start;column-gap:24px;margin:38px 0 0;}
+.case-study .article-section > h2 {grid-column:1;font-size:19px;line-height:1.4;font-weight:650;letter-spacing:-.025em;margin:0;}
+.case-study .section-copy {grid-column:2;margin:0;}
+.case-study .body-copy {font-size:15px;line-height:1.75;max-width:none;}
+.case-study .user-flow {grid-column:2;display:grid;grid-template-columns:1fr;background:none;margin:0;padding:0;border:0;border-radius:0;gap:13px;}
+.case-study .user-flow__item {display:grid;grid-template-columns:23px 82px minmax(0,1fr);gap:11px;padding:0!important;border:0!important;align-items:baseline;}
+.case-study .user-flow__item + .user-flow__item {border:0!important;}
+.case-study .user-flow__number {font-size:11px;margin:0;color:var(--ink-accent);}
+.case-study .user-flow__title {font-size:14px;margin:0;font-weight:650;}
+.case-study .user-flow__description {font-size:14px;line-height:1.6;}
+.case-study .decision-columns {grid-column:2;grid-row:1;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-self:start;margin:1px 0 0;font-size:12px;line-height:1.6;}
+.case-study .editorial-decisions {grid-column:2;margin:8px 0 0;display:grid;gap:0;}
+.case-study .editorial-decision {grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;padding:12px 0;border:0;}
+.case-study .editorial-decision + .editorial-decision {border-top:1px solid var(--quiet-line);}
+.case-study .editorial-decision p {font-size:14px;line-height:1.65;text-wrap:pretty;font-weight:400;}
+.case-study .decision-problem p {color:var(--text);}
+.case-study .result-gallery {grid-column:2;margin:0;gap:9px;}
+.case-study .result-art {border-radius:6px;}
+.case-study nav[data-project-navigation] {max-width:820px;margin:40px auto 0;padding-top:16px;}
+@media(max-width:760px) {
+ .site-header {height:60px;min-height:0;display:flex;gap:10px;padding:0 20px;}
+ .header-right {display:flex;gap:10px;}
+ .detail-nav {display:flex;}
+ .theme-switch,.language-switch {min-width:0;}
+ main.case-study {padding:28px 20px 48px;}
+ .case-study .article-section {grid-template-columns:1fr;gap:13px;margin:29px 0 0;}
+ .case-study .article-section > h2,.case-study .section-copy,.case-study .user-flow,.case-study .editorial-decisions,.case-study .result-gallery {grid-column:1;}
+ .case-study .decision-columns {display:none;}
+ .case-study .user-flow {gap:12px;}
+ .case-study .user-flow__item {grid-template-columns:22px 78px minmax(0,1fr);gap:8px;}
+ .case-study .user-flow__description {grid-column:3;}
+ .case-study .editorial-decisions {margin:0;}
+ .case-study .editorial-decision {grid-template-columns:1fr;gap:9px;padding:12px 0;}
+ .case-study .editorial-decision .decision-action {grid-column:1;}
+ .case-study .result-gallery {gap:7px;}
+}
+@media(max-width:360px){.site-header {padding:0 15px;}.header-right {gap:6px;}.header-brand {font-size:11px;}.theme-switch {font-size:10px;}.back-link {font-size:11px;}main.case-study {padding-inline:16px;}}
+
+
+.case-study .article-section[aria-labelledby="chapter5"] > h2 {grid-row:1 / 3;}
+.case-study .decision-columns {align-self:start;}
+.case-study .editorial-decisions {margin-top:4px;}
+.case-study .editorial-decision:first-child {padding-top:8px;}
+@media(max-width:760px) {
+ .case-study .article-section[aria-labelledby="chapter5"] > h2 {grid-row:auto;}
+ .case-study .user-flow__item {grid-template-columns:23px minmax(0,1fr);grid-template-rows:auto auto;column-gap:9px;row-gap:3px;}
+ .case-study .user-flow__number {grid-column:1;grid-row:1;}
+ .case-study .user-flow__title {grid-column:2;grid-row:1;}
+ .case-study .user-flow__description {grid-column:2;grid-row:2;}
+ .case-study .editorial-decisions {margin-top:0;}
+}
+
+</style>
   <link rel="stylesheet" href="/portfolio-fonts.css">
-  <script src="/portfolio-activity.js" defer></script>
-  <meta name="description" content="한국 음식점 발굴부터 일본어 인스타그램 카드뉴스 제작, 번역 검수, 이미지 교체와 결과 검증을 자동화한 AI 작업 흐름.">
-  <link rel="canonical" href="https://leopark-portfolio.vercel.app/instagram-card-agent">
-  <link rel="alternate" hreflang="ko" href="https://leopark-portfolio.vercel.app/instagram-card-agent">
-  <link rel="alternate" hreflang="en" href="https://leopark-portfolio.vercel.app/eng/instagram-card-agent">
-  <meta property="og:title" content="Instagram Card Agent | 박동호 포트폴리오">
-  <meta property="og:description" content="한국 음식점 발굴부터 일본어 인스타그램 카드뉴스 제작, 번역 검수, 이미지 교체와 결과 검증을 자동화한 AI 작업 흐름.">
-  <meta property="og:url" content="https://leopark-portfolio.vercel.app/instagram-card-agent">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="ko_KR">
-</head>
+<style id="detail-language-style">.language-switch.detail-language{display:inline-flex;align-items:center;justify-content:center;gap:0;min-width:0;width:max-content;height:30px;padding:2px;border:1px solid var(--line,#444);border-radius:7px;background:transparent;box-sizing:border-box;flex-shrink:0;white-space:nowrap}.detail-language a{display:flex;align-items:center;justify-content:center;line-height:24px;padding:0 8px;border-radius:4px;font-size:11px;font-weight:500;text-decoration:none;color:var(--muted,#888)}.detail-language a[aria-current="true"]{color:var(--text,#eee);background:var(--line,#444);font-weight:650}.detail-language a:focus-visible{outline:2px solid currentColor;outline-offset:2px}@media(max-width:460px){.language-switch.detail-language{height:30px}.detail-language a{font-size:10px;padding:0 5px}}</style>
+
+<style id="ig-routing-style">
+.case-study .article-section.ig-flow-section{display:block;margin-top:40px}
+.case-study .ig-flow-section>h2{margin:0 0 16px}
+.ig-routing{--canvas:#fafafa;--node:#fff;--sub:#f3f3f4;--edge:#dcdde0;--wire:#bfc1c6;--ink:#252529;--mut:#73747b;--dot:#ececee;--blue:#6175c8;--blue-bg:#eef0fa;--amber:#ad782f;--amber-bg:#f7f0e4;--purple:#8560b9;--purple-bg:#f1ebf9;color:var(--ink);font-family:Inter,Pretendard,sans-serif;border:1px solid var(--edge);border-radius:14px;overflow:hidden;background:var(--canvas);text-align:left}
+html:not([data-theme="light"]) .ig-routing{--canvas:#141416;--node:#1c1c1f;--sub:#252528;--edge:#37373b;--wire:#57585d;--ink:#efeff1;--mut:#a7a7ae;--dot:#29292d;--blue:#9ba9fa;--blue-bg:#292d48;--amber:#e1ad6c;--amber-bg:#3a3024;--purple:#c1a1ef;--purple-bg:#332742}
+.ig-routing .ig-bar{display:flex;align-items:center;gap:10px;padding:15px 20px;background:var(--node);border-bottom:1px solid var(--edge);font-size:14px;font-weight:650;letter-spacing:-.025em}
+.ig-bar>svg{width:18px;height:18px;color:var(--mut);flex-shrink:0}
+.ig-bar .ig-chevron{width:12px;height:12px;opacity:.75}
+.ig-routing .ig-canvas{position:relative;isolation:isolate;padding:25px 26px 29px;background-image:radial-gradient(var(--dot) .7px,transparent .9px);background-size:8px 8px}
+.ig-routing .ig-wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;overflow:visible}
+.ig-routing .ig-wires path{fill:none;stroke:var(--wire);stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+.ig-routing .ig-node{position:relative;min-width:0;background:var(--node);border:1px solid var(--edge);border-radius:12px;padding:10px;box-shadow:0 2px 4px #00000006}
+.ig-routing .ig-trigger{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 13px;margin-left:8px;font-size:13px;font-weight:550}
+.ig-routing .ig-top{display:flex;align-items:center;gap:12px}
+.ig-routing .ig-top .ig-source{font-size:11px;color:var(--mut);line-height:1.4}
+.ig-routing .ig-generation,.ig-routing .ig-condition{width:min(100% - 62px,365px);margin-left:48px;margin-top:23px}
+.ig-routing .ig-title{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:550;line-height:1.4}
+.ig-routing .ig-icon{width:25px;height:25px;border-radius:50%;display:inline-flex;justify-content:center;align-items:center;flex:0 0 25px;color:var(--purple);background:var(--purple-bg)}
+.ig-routing .ig-icon svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ig-routing .ig-icon.blue{color:var(--blue);background:var(--blue-bg)}
+.ig-routing .ig-icon.amber{color:var(--amber);background:var(--amber-bg)}
+.ig-routing .ig-icon.brand{background:#fff;border:1px solid #e7e7ea}
+.ig-routing .ig-icon img{width:17px;height:17px;object-fit:contain;display:block;border:0;box-shadow:none;border-radius:3px}
+.ig-routing .ig-value{font-size:12.5px;line-height:1.5;letter-spacing:-.015em;background:var(--sub);margin-top:7px;padding:7px 9px;border-radius:6px;overflow-wrap:anywhere}
+.ig-routing .ig-step{position:absolute;left:-45px;top:15px;display:flex;align-items:center;gap:4px;background:var(--node);border:1px solid var(--edge);border-radius:6px;padding:3px 5px;color:var(--mut);font-size:11px;line-height:16px}
+.ig-routing .ig-step svg{width:10px;height:14px;fill:currentColor}
+.ig-routing .ig-branches{margin-top:25px;margin-left:74px;display:grid;gap:22px}
+.ig-routing .ig-branch{display:grid;grid-template-columns:65px minmax(0,1fr) 22px minmax(0,1fr);gap:9px;align-items:center}
+.ig-routing .ig-branch-label{position:relative;justify-self:start;font-size:11px;font-weight:500;color:var(--mut);background:var(--sub);border-radius:5px;padding:4px 7px;white-space:nowrap;z-index:1}
+.ig-routing .ig-branch .ig-publish{grid-column:4}
+.ig-routing .ig-branch .ig-action{grid-column:2}
+.ig-routing .ig-branch .ig-node{min-height:78px}
+.ig-routing .ig-hold .ig-value{color:var(--mut)}
+.ig-routing .ig-hold .ig-icon{opacity:.75}
+.ig-routing [lang]{display:inline}
+html[lang="en"] .ig-routing [lang="ko"],html:not([lang="en"]) .ig-routing [lang="en"]{display:none}
+@media(max-width:650px){
+ .ig-routing .ig-canvas{padding:19px 14px 22px}
+ .ig-routing .ig-bar{padding:13px 14px;font-size:13px}
+ .ig-routing .ig-top{align-items:flex-start;flex-direction:column;gap:6px}
+ .ig-routing .ig-top .ig-source{margin-left:62px;max-width:calc(100% - 62px)}
+ .ig-routing .ig-generation,.ig-routing .ig-condition{margin-left:34px;width:calc(100% - 34px);margin-top:20px}
+ .ig-routing .ig-step{left:-32px;padding:2px 4px;gap:2px}
+ .ig-routing .ig-branches{margin-left:44px;gap:17px;margin-top:20px}
+ .ig-routing .ig-branch{grid-template-columns:57px minmax(0,1fr);gap:10px;align-items:center}
+ .ig-routing .ig-branch .ig-publish{grid-column:2;margin-top:8px}
+ .ig-routing .ig-branch .ig-node{min-height:0}
+ .ig-routing .ig-branch-label{font-size:10px;padding:4px 5px}
+ .ig-routing .ig-title{font-size:12px}
+ .ig-routing .ig-value{font-size:12px;padding:6px 7px}
+ .ig-routing .ig-trigger{font-size:12px}
+}
+
+.ig-routing{font-family:inherit;--canvas:#fafafa;--edge:#e2e2e3;--wire:#c9c9cc;--dot:#e9e9eb;--sub:#f5f5f5;border-radius:15px}
+.ig-routing .ig-bar{padding:17px 22px;font-size:15px;font-weight:600}
+.ig-routing .ig-canvas{padding:44px 32px 42px;background-size:9px 9px}
+.ig-routing .ig-node{border-radius:11px;padding:10px;box-shadow:0 1px 2px #00000005}
+.ig-routing .ig-trigger{padding:8px 14px;border-radius:999px;margin-left:0;font-size:14px}
+.ig-routing .ig-top{margin-left:40px}
+.ig-routing .ig-source,.ig-routing .ig-step{display:none}
+.ig-routing .ig-generation,.ig-routing .ig-condition{width:min(calc(100% - 92px),390px);margin-left:92px;margin-top:28px}
+.ig-routing .ig-title{font-size:14px;gap:9px}
+.ig-routing .ig-icon{width:26px;height:26px;flex:0 0 26px}
+.ig-routing .ig-icon.brand{background:transparent;border:0}
+.ig-routing .ig-icon img{width:20px!important;height:20px!important;max-width:none!important;max-height:none!important;object-fit:contain;display:block;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+.ig-routing .ig-icon.brand svg{width:20px;height:20px;stroke:none;display:block;flex-shrink:0}
+.ig-routing .ig-value{font-size:13.5px;line-height:1.45;padding:8px 10px;overflow-wrap:break-word}
+.ig-routing .ig-branches{margin-top:28px;margin-left:118px;gap:26px}
+.ig-routing .ig-branch{grid-template-columns:65px minmax(0,1fr) 22px minmax(0,1fr);gap:10px}
+.ig-routing .ig-branch-label{font-size:12px;background:var(--canvas);padding:3px 6px}
+.ig-routing .ig-branch .ig-node{min-height:86px}
+@media(max-width:700px){
+.ig-routing .ig-canvas{padding:28px 14px}
+.ig-routing .ig-bar{padding:14px;font-size:14px}
+.ig-routing .ig-top{margin-left:0}
+.ig-routing .ig-generation,.ig-routing .ig-condition{margin-left:34px;width:calc(100% - 34px);margin-top:24px}
+.ig-routing .ig-branches{margin-left:45px;gap:22px;margin-top:25px}
+.ig-routing .ig-branch{grid-template-columns:49px minmax(0,1fr);gap:8px;align-items:center}
+.ig-routing .ig-branch .ig-publish{grid-column:2;margin-top:15px}
+.ig-routing .ig-branch .ig-node{min-height:0}
+.ig-routing .ig-branch-label{font-size:10px;padding:3px 4px}
+.ig-routing .ig-title{font-size:13px}
+.ig-routing .ig-value{font-size:12px;padding:7px 8px}
+.ig-routing .ig-trigger{font-size:13px}
+.ig-routing .ig-node{padding:8px}
+}
+</style>
+
+
+
+<style id="project-top-style">/* Shared project overview, isolated from the editorial article. */
+.sticky-site-nav .site-header{max-width:1088px;height:80px;padding:0 32px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.sticky-site-nav .header-brand{font-size:14px;font-weight:750;letter-spacing:-.3px}
+.sticky-site-nav .header-right{gap:25px}.sticky-site-nav .detail-nav{gap:22px}.sticky-site-nav .back-link{font-size:13px;font-weight:600}
+.sticky-site-nav .theme-switch{height:34px;min-width:88px;padding:0 13px;gap:8px;font-size:12px;font-weight:600}
+.sticky-site-nav .language-switch{height:34px;min-width:61px;padding:0 10px;font-size:11px}
+.project-top{--pt-grid:#393939;--pt-cross:#888;--pt-dash:repeating-linear-gradient(90deg,var(--pt-grid) 0 5px,transparent 5px 10px);--pt-dash-v:repeating-linear-gradient(0deg,var(--pt-grid) 0 5px,transparent 5px 10px);position:relative;width:min(1038px,calc(100vw - 50px));max-width:none;margin:-35px 0 0;left:50%;transform:translateX(-50%);background:var(--pt-dash-v) left top/1px 100% no-repeat,var(--pt-dash-v) right top/1px 100% no-repeat;color:var(--text)}
+html[data-theme="light"] .project-top{--pt-grid:#d9d9d9;--pt-cross:#737373}
+.project-top .project-heading,.project-top .hero-media{max-width:none;margin:0}
+.project-top .pt-hero,.project-top .pt-stats,.project-top .pt-demo,.project-top .pt-facts,.project-top .hero-media{position:relative}
+.project-top .pt-hero::before,.project-top .pt-stats::before,.project-top .pt-demo::before,.project-top .pt-facts::before,.project-top .hero-media::before,.project-top::after{content:"";position:absolute;top:0;left:50%;width:100vw;height:1px;transform:translateX(-50%);background:var(--pt-dash);pointer-events:none;z-index:1}
+.project-top::after{top:auto;bottom:0}
+.project-top .pt-hero{min-height:300px;display:flex;align-items:center;isolation:isolate}
+.project-top .pt-copy{position:relative;z-index:2;width:68%;padding:44px 38px}
+.project-top .pt-hero h1{font-size:clamp(38px,4.4vw,56px);font-weight:680;letter-spacing:-.055em;line-height:1.1;margin:0;word-break:normal}
+.project-top .pt-hero .subtitle{font-size:15px;line-height:1.6;max-width:none;margin:14px 0 0;color:var(--muted);font-weight:400;letter-spacing:-.012em;text-wrap:pretty}
+.project-top .pt-art{position:absolute;right:clamp(24px,5%,56px);top:50%;transform:translateY(-50%);width:clamp(175px,23%,245px);height:auto;pointer-events:none;overflow:visible;color:var(--muted)}
+.project-top .pt-art .sheet{fill:var(--bg);stroke:currentColor;stroke-width:1}.project-top .pt-art .ink{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.5}.project-top .pt-art .paper{fill:var(--surface)}
+.project-top .pt-art .pt-layer{animation:pt-build 4s ease-in-out infinite;animation-delay:var(--delay,0s);transform-box:fill-box;transform-origin:center}
+@keyframes pt-build{0%,5%{opacity:.15;transform:translateY(9px)}20%,88%{opacity:1;transform:translateY(0)}100%{opacity:.15;transform:translateY(9px)}}
+.project-top .pt-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));min-height:154px}
+.project-top .pt-stat{position:relative;min-width:0;padding:25px 24px 24px;min-height:154px}
+.project-top .pt-stat+.pt-stat,.project-top .pt-fact+.pt-fact{background:var(--pt-dash-v) left top/1px 100% no-repeat}
+.project-top .pt-stat::before,.project-top .pt-stat:last-child::after,.project-top .pt-fact::before,.project-top .pt-fact:last-child::after,.project-top .pt-demo::after{content:"";position:absolute;width:12px;height:12px;top:0;left:0;transform:translate(-50%,-50%);background:linear-gradient(var(--pt-cross),var(--pt-cross)) center/100% 2px no-repeat,linear-gradient(var(--pt-cross),var(--pt-cross)) center/2px 100% no-repeat;z-index:3;pointer-events:none}
+.project-top .pt-stat:last-child::after,.project-top .pt-fact:last-child::after{left:auto;right:0;transform:translate(50%,-50%)}
+.project-top .pt-demo::after{top:auto;bottom:0;transform:translate(-50%,50%)}
+.project-top .pt-stat-top{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:22px;color:var(--muted);font-size:12px;line-height:1.4}
+.project-top .pt-stat-top svg{width:22px;height:22px;flex:0 0 22px;color:var(--muted);stroke-width:1.5;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.project-top .pt-value{font-size:30px;font-weight:450;letter-spacing:-.05em;line-height:1.2;margin:5px 0 6px;font-variant-numeric:tabular-nums}
+.project-top .pt-stat p{font-size:12px;line-height:1.5;color:var(--muted);margin:0;max-width:210px}
+.project-top .pt-demo{min-height:88px;padding:22px 38px;display:flex;align-items:center;justify-content:space-between;gap:16px;color:var(--text);text-decoration:none;font-size:16px;font-weight:500;line-height:1.5;letter-spacing:-.015em}
+.project-top .pt-demo:hover{background:color-mix(in srgb,var(--text) 3%,transparent)}.project-top .pt-cta{white-space:nowrap;flex-shrink:0}.project-top .pt-demo:focus-visible{outline-offset:-4px}
+.project-top .hero-media{padding:24px 38px;margin:0}
+.project-top .hero-media .pt-screen{position:relative;aspect-ratio:32/15;overflow:hidden;border:1px solid var(--pt-grid);border-radius:7px;background:#f4f4f4}
+.project-top .pt-screen>img{display:block;width:100%;height:100%;object-fit:contain}
+.project-top .pt-screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.project-top .pt-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:0}
+.project-top .pt-fact{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px;padding:20px 24px 21px;min-height:86px}
+.project-top .pt-fact:first-child{padding-left:38px}.project-top .pt-fact dt{font-size:12px;line-height:1.4;font-weight:500;color:var(--muted);margin:0}.project-top .pt-fact dd{font-size:14px;font-weight:570;line-height:1.5;overflow-wrap:anywhere;margin:0}
+@media(max-width:1000px){.project-top .pt-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.project-top .pt-stat:nth-child(3){background:var(--pt-dash) left top/100% 1px no-repeat}.project-top .pt-stat:nth-child(4){background:var(--pt-dash-v) left top/1px 100% no-repeat,var(--pt-dash) left top/100% 1px no-repeat}.project-top .pt-stat:nth-child(n+3)::before,.project-top .pt-stat:last-child::after{display:none}}
+@media(max-width:760px){.project-top{margin-top:-28px}.project-top .pt-hero{min-height:250px}.project-top .pt-copy{width:100%;padding:36px 24px}.project-top .pt-art{display:none}.project-top .pt-demo{min-height:76px;padding:18px 24px;gap:10px}.project-top .hero-media{padding:18px 0}.project-top .pt-fact,.project-top .pt-fact:first-child{padding:17px 16px;min-height:80px}}
+@media(max-width:640px){.sticky-site-nav .site-header{height:68px;padding:0 19px;gap:10px}.sticky-site-nav .header-right{gap:9px}.sticky-site-nav .detail-nav{gap:11px}.sticky-site-nav .back-link{font-size:12px}.sticky-site-nav .theme-switch{min-width:74px;padding:0 9px}.sticky-site-nav .language-switch{min-width:54px;padding:0 7px}}
+@media(max-width:560px){.project-top .pt-facts{grid-template-columns:1fr}.project-top .pt-fact,.project-top .pt-fact:first-child{display:grid;grid-template-columns:80px minmax(0,1fr);align-items:baseline;gap:12px;min-height:0;padding:14px 16px}.project-top .pt-fact+.pt-fact{background:var(--pt-dash) left top/100% 1px no-repeat}.project-top .pt-fact:nth-child(n+2)::before,.project-top .pt-fact:last-child::after{display:none}}
+@media(max-width:480px){.project-top{width:calc(100vw - 34px)}.project-top .pt-hero{min-height:220px}.project-top .pt-copy{padding:30px 16px}.project-top .pt-hero h1{font-size:38px}.project-top .pt-hero .subtitle{font-size:14px;margin-top:14px}.project-top .pt-stat{min-height:129px;padding:15px 12px}.project-top .pt-stat-top{font-size:11px;gap:3px}.project-top .pt-value{font-size:27px}.project-top .pt-stat p{font-size:11px}.project-top .pt-demo{min-height:116px;padding:16px;flex-wrap:wrap;gap:12px}.project-top .pt-cta{margin-left:auto}}
+@media(max-width:380px){.project-top .pt-stats{grid-template-columns:1fr}.project-top .pt-stat+.pt-stat{background:var(--pt-dash) left top/100% 1px no-repeat}.project-top .pt-stat:nth-child(n+2)::before{display:none}}
+@media(prefers-reduced-motion:reduce){.project-top .pt-art .pt-layer{animation:none}.project-top .pt-screen iframe{display:none}}
+
+/* Match reference navigation controls; keep the existing language event handler. */
+.sticky-site-nav .theme-switch{border-radius:100px;background:var(--control);border:1px solid var(--line)}
+.sticky-site-nav button#language-switch{display:inline-flex;gap:0;min-width:0;width:max-content;height:30px;padding:2px;border:1px solid var(--line);border-radius:7px;background:transparent;white-space:nowrap}
+.sticky-site-nav #language-switch .language-divider{display:none}.sticky-site-nav #language-switch .language-ko,.sticky-site-nav #language-switch .language-en{display:flex;align-items:center;justify-content:center;line-height:24px;padding:0 8px;border-radius:4px;font-size:11px;font-weight:500;color:var(--muted)}
+html[lang="en"] .sticky-site-nav #language-switch .language-en,html[lang="ko"] .sticky-site-nav #language-switch .language-ko{color:var(--text);background:var(--line);font-weight:650}
+@media(max-width:460px){.sticky-site-nav #language-switch .language-ko,.sticky-site-nav #language-switch .language-en{font-size:10px;padding:0 5px}}
+.project-top .hero-media{padding-bottom:25px}@media(max-width:760px){.project-top .hero-media{padding-bottom:19px}}
+
+html[lang="ko"] .project-top .pt-stat p{word-break:keep-all}
+</style>
+<style id="ig-case-worker2-css">
+.case-study .article-section.igc-section{display:block!important;box-sizing:border-box;width:100%;max-width:962px;margin:54px auto 0;padding:0!important;border:0!important;box-shadow:none;min-width:0}
+.igc-section [lang]{display:none!important}html[lang=en] .igc-section [lang=en],html[lang=ko] .igc-section [lang=ko]{display:inline!important}
+.igc-kicker{display:block;color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.035em;margin-bottom:12px}
+.case-study .igc-section h2{font-size:clamp(23px,2.5vw,29px);line-height:1.32;letter-spacing:-.035em;margin:0 0 14px;max-width:none;text-wrap:pretty}
+.case-study .igc-section p{font-size:15px;line-height:1.8;color:var(--soft);margin:0;max-width:860px;word-break:keep-all;overflow-wrap:break-word}
+.igc-section h3{font-size:19px;line-height:1.4;margin:0 0 7px;letter-spacing:-.025em}
+.igc-index{font-size:12px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+.igc-decision{margin-top:28px}.igc-decision-copy{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:baseline}
+.igc-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.igc-gallery img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;border-radius:6px}
+main.case-study{box-sizing:border-box;max-width:1040px;width:calc(100% - 48px);padding:35px 38px 54px;margin-inline:auto}
+.case-study .article-section.igc-section{margin-inline:auto}
+.project-top{width:calc(100% + 76px);max-width:1040px;left:auto;transform:none;margin-inline:-38px}
+.project-top .pt-hero::before,.project-top .pt-stats::before,.project-top .pt-demo::before,.project-top .pt-facts::before,.project-top .hero-media::before,.project-top::after{width:100%;left:0;transform:none}
+.project-top .pt-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.project-top .pt-stat{min-height:130px;padding-inline:38px}.project-top .pt-stat p{max-width:none}
+.project-top .pt-screen iframe{opacity:0}.project-top .pt-screen iframe[data-ready]{opacity:1}
+.project-top .pt-art .pt-layer{animation-name:ig-float;animation-duration:5s}
+@keyframes ig-float{0%,100%{translate:0 0;opacity:1}50%{translate:0 -3px;opacity:1}}
+@media(max-width:760px){main.case-study{width:calc(100% - 32px);padding:28px 16px 44px}.project-top{width:calc(100% + 32px);margin-inline:-16px}.case-study .article-section.igc-section{margin-top:40px}.case-study .igc-section p{font-size:14px}.igc-decision-copy{grid-template-columns:22px minmax(0,1fr);gap:8px}.igc-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.project-top .pt-stat{padding-inline:16px;min-height:120px}}
+@media(prefers-reduced-motion:reduce){.project-top .pt-art .pt-layer{animation:none}}
+
+.project-top{width:calc(100% + 74px);margin-inline:-37px}.project-top .pt-stat{min-height:130px}.project-top .pt-stats{min-height:130px}.project-top .pt-screen>img{object-position:center}.project-top .pt-art{filter:drop-shadow(0 8px 12px rgb(0 0 0 / .10))}@media(max-width:760px){.project-top{width:calc(100% + 30px);margin-inline:-15px}.project-top .pt-stat,.project-top .pt-stats{min-height:120px}}</style><script id="ig-preview-ready">(()=>{function check(){const f=document.querySelector(".project-top .pt-screen iframe");try{if(f?.contentDocument?.body?.dataset.stage&&f.contentDocument.querySelector("canvas")?.width>0){f.dataset.ready="true";return true}}catch(_){}return false}window.addEventListener("message",e=>{const f=document.querySelector(".project-top .pt-screen iframe");if(f&&e.source===f.contentWindow&&e.origin===location.origin&&e.data?.type==="instagram-camera:ready")check()});document.addEventListener("DOMContentLoaded",()=>{if(check())return;let n=0;const timer=setInterval(()=>{if(check()||++n>=40)clearInterval(timer)},125)})})();</script><style id="igs-solution-style">
+.igs-solution{--igs-ink:var(--text,#171717);--igs-muted:var(--soft,#666);--igs-edge:rgba(120,120,120,.22);--igs-wash:rgba(125,125,125,.045);--igs-accent:#a36d3a;--igs-green:#398469}
+.igs-solution .igs-part{margin-top:36px}.igs-solution .igs-visual{box-sizing:border-box;width:100%;margin-top:20px;border:1px solid var(--igs-edge);border-radius:12px;padding:20px;overflow:hidden;color:var(--igs-ink);background:transparent;font-size:12px;line-height:1.35}.igs-solution .igs-visual *{box-sizing:border-box}.igs-visual b{font-weight:600;letter-spacing:-.015em}.igs-visual small{display:block;color:var(--igs-muted);font-size:11px;line-height:1.4}.igs-visual svg{width:18px;height:18px;flex:none}.igs-label{font-size:11px;font-weight:600;color:var(--igs-muted);margin-bottom:11px}.igs-node{display:flex;align-items:center;gap:10px;min-width:0;min-height:54px;border:1px solid var(--igs-edge);border-radius:9px;padding:8px 10px;background:var(--igs-wash)}.igs-node b,.igs-node small{display:block}.igs-icon{display:grid;place-items:center;flex:none;width:30px;height:30px;border:1px solid var(--igs-edge);border-radius:8px}.igs-brand.naver{font-family:Arial,sans-serif;font-size:17px;line-height:1;font-weight:900;color:#03b95b}.igs-beam-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,.55fr) minmax(0,1fr);column-gap:clamp(30px,9vw,106px);align-items:center;min-height:220px}.igs-beam-lines{position:absolute;inset:0;width:100%!important;height:100%!important;pointer-events:none;overflow:visible}.igs-wire,.igs-pulse{fill:none;stroke:var(--igs-edge);stroke-width:1.35;vector-effect:non-scaling-stroke}.igs-pulse{stroke:url(#igs-gradient);stroke-width:1.8;stroke-dasharray:24 220;animation:igs-move 3.6s linear infinite;stroke-linecap:round}@keyframes igs-move{from{stroke-dashoffset:244}to{stroke-dashoffset:0}}.igs-col{display:grid;gap:18px;position:relative;z-index:1}.igs-hub{position:relative;z-index:1;text-align:center;display:grid;justify-items:center;gap:7px;align-content:center;min-height:105px;background:var(--igs-wash);border:1px solid var(--igs-edge);border-radius:12px;padding:10px 5px}.igs-hub-icon,.igs-story-agent>span{display:grid;place-items:center;width:39px;height:39px;border-radius:11px;background:var(--igs-ink);color:var(--bg,#fff)}.igs-hub-icon svg,.igs-story-agent>span svg{width:22px;height:22px}.igs-visual-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.igs-visual-head b{font-size:14px}.igs-inline-icon{color:var(--igs-muted)}.igs-photo-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(84px,1fr) minmax(0,1.22fr);gap:18px;align-items:center}.igs-thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.igs-thumb{position:relative;min-width:0;border-radius:8px;overflow:hidden;background:var(--igs-wash);border:1px solid var(--igs-edge)}.igs-thumb img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}.igs-thumb>span{position:absolute;bottom:5px;left:5px;display:flex;align-items:center;gap:3px;background:rgba(20,20,20,.83);color:#fff;border-radius:4px;padding:4px 6px;font-size:10px;white-space:nowrap}.igs-thumb>span svg{width:12px;height:12px}.igs-selected{outline:1px solid var(--igs-green);outline-offset:2px}.igs-selected>span{background:#28644f}.igs-photo-gate{display:grid;justify-items:center;gap:5px;text-align:center;align-content:center}.igs-photo-gate>span{display:grid;place-items:center;border:1px solid var(--igs-edge);border-radius:10px;width:36px;height:36px;color:var(--igs-accent)}.igs-story{display:grid;grid-template-columns:minmax(0,1.08fr) 104px minmax(0,2.15fr);gap:17px;align-items:center}.igs-story-left .igs-node{margin-bottom:7px;min-height:44px;padding:6px;gap:7px}.igs-story-left .igs-node:last-child{margin-bottom:0}.igs-story-left .igs-icon{width:25px;height:25px}.igs-story-left .igs-icon svg{width:15px;height:15px}.igs-story-agent{display:grid;justify-items:center;gap:7px;text-align:center;position:relative}.igs-story-agent:before,.igs-story-agent:after{content:"";width:12px;height:1px;position:absolute;top:19px;background:var(--igs-accent)}.igs-story-agent:before{left:-13px}.igs-story-agent:after{right:-13px}.igs-story-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.igs-story-cards img{width:100%;height:auto;display:block;border-radius:5px;aspect-ratio:4/5;object-fit:contain;border:1px solid var(--igs-edge)}.igs-story-title{font-size:10px;min-height:24px;display:flex;align-items:center;gap:4px;white-space:nowrap}.igs-story-title>span:first-child{font-size:9px;color:var(--igs-muted)}.igs-repair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:26px}.igs-module{display:flex;align-items:center;gap:9px;min-height:35px;padding:5px 8px;border-radius:7px}.igs-module-icon{display:grid;place-items:center;width:23px;height:23px;color:var(--igs-muted)}.igs-module-icon svg{width:16px;height:16px}.igs-module-focus{margin-left:auto;color:var(--igs-accent);font-size:10px}.igs-active{background:var(--igs-wash);outline:1px solid var(--igs-edge)}.igs-active .igs-module-icon{color:var(--igs-accent)}.igs-trace{display:grid;gap:13px}.igs-trace-event{display:grid;grid-template-columns:24px minmax(0,1fr);gap:9px;align-items:center;position:relative}.igs-trace-event:not(:last-child):after{content:"";position:absolute;width:1px;height:14px;top:27px;left:11px;background:var(--igs-edge)}.igs-dot{width:23px;height:23px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--igs-edge)}.igs-dot:empty:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--igs-accent)}.igs-dot svg{width:13px;height:13px}.igs-trace-focus .igs-dot{color:var(--igs-accent)}.igs-trace-event:last-child .igs-dot{color:var(--igs-green)}.igs-repair-pages{margin-top:15px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}.igs-repair-pages>span{display:flex;align-items:center;gap:3px;border-radius:5px;background:var(--igs-wash);padding:5px 6px;border:1px solid var(--igs-edge);color:var(--igs-muted)}.igs-repair-pages svg{width:11px;height:11px}.igs-repair-pages>b{font-size:10px;margin-left:3px;color:var(--igs-muted)}
+html[data-theme=dark] .igs-hub-icon,html[data-theme=dark] .igs-story-agent>span{color:#1c1c1c;background:#ececec}
+@media(max-width:760px){.igs-solution .igs-visual{padding:13px;margin-top:16px}.igs-solution .igs-part{margin-top:29px}.igs-beam-grid{grid-template-columns:minmax(0,1fr);gap:14px;min-height:0}.igs-beam-lines{display:none}.igs-col{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.igs-node{flex-direction:column;text-align:center;padding:7px 3px;gap:5px;min-height:74px;font-size:10px}.igs-node small{font-size:9px}.igs-hub{min-height:74px}.igs-photo-grid{grid-template-columns:1fr;gap:13px}.igs-photo-gate{display:flex;justify-content:center;flex-wrap:wrap;gap:7px}.igs-photo-gate>span{width:24px;height:24px}.igs-photo-gate>span svg{width:14px;height:14px}.igs-photo-gate small{font-size:10px}.igs-picked{max-width:46%;margin:0 auto;width:100%}.igs-story{grid-template-columns:1fr;gap:13px}.igs-story-left{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.igs-story-left .igs-label{grid-column:1/-1;margin-bottom:2px}.igs-story-left .igs-node{margin:0;min-height:77px}.igs-story-agent:before,.igs-story-agent:after{display:none}.igs-story-title{white-space:normal;font-size:9px;gap:2px}.igs-repair{grid-template-columns:1fr;gap:16px}.igs-repair-left{display:grid;grid-template-columns:1fr 1fr;gap:3px}.igs-repair-left>.igs-label{grid-column:1/-1}.igs-module{font-size:10px;padding:4px 3px;gap:4px}.igs-module-focus{display:none}.igs-module-icon{width:18px}.igs-repair-pages>b{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.igs-pulse{animation:none;opacity:0}}
+
+.igs-story{grid-template-columns:minmax(170px,.75fr) minmax(0,2fr);gap:25px}.igs-story-left{display:block}.igs-story-left .igs-node{min-height:44px}.igs-story-left .igs-node:first-of-type{outline:1px solid var(--igs-accent)}.igs-story-output-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.igs-story-output-head b{font-size:13px}.igs-plan-chip{color:var(--igs-muted);font-size:11px;white-space:nowrap}.igs-story-cards{gap:9px}.igs-story-title{font-size:11px}.igs-beam-grid .igs-node,.igs-hub{background:var(--bg,#fff)}html[data-theme=dark] .igs-beam-grid .igs-node,html[data-theme=dark] .igs-hub{background:#191919}.igs-beam-lines .igs-wire{stroke:rgba(130,130,130,.38)}.igs-icon img{width:17px;height:17px;object-fit:contain;display:block}.igs-pulse{stroke-dasharray:18 190;animation-duration:3.2s}
+@media(max-width:760px){.igs-story{grid-template-columns:1fr;gap:14px}.igs-story-left{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.igs-story-title{font-size:9px}.igs-story-cards{gap:5px}.igs-plan-chip{font-size:10px}.igs-story-output-head b{font-size:12px}}
+.igs-story-left .igs-angle-active{outline:1px solid var(--igs-accent);background:transparent}.igs-angle-active .igs-icon{color:var(--igs-accent)}
+.igp-photo,.igp-story,.igp-repair{margin:20px 0 0 38px;color:var(--igs-ink,var(--text));font-size:13px;line-height:1.45;box-sizing:border-box}.igp-photo{display:grid;grid-template-columns:minmax(0,3fr) 32px minmax(0,1fr);gap:15px;align-items:end}.igp-label{font-size:12px;font-weight:600;letter-spacing:-.015em;margin-bottom:9px;display:flex;align-items:baseline;gap:7px}.igp-num{color:var(--muted);font-variant-numeric:tabular-nums;font-size:11px}.igp-three,.igp-story{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.igp-photo img,.igp-story img{display:block;width:100%;height:auto;object-fit:cover;border-radius:6px}.igp-photo img{aspect-ratio:4/3}.igp-arrow{align-self:center;margin-top:22px;color:var(--muted);display:grid;place-items:center}.igp-arrow svg{width:26px;height:18px}.igp-story{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.igp-page{min-width:0}.igp-page img{aspect-ratio:4/5}.igp-repair{display:grid;gap:13px;padding:5px 0 3px}.igp-repair-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1.15fr);column-gap:20px;align-items:baseline}.igp-repair-head{color:var(--muted);font-size:11px;font-weight:600}.igp-repair-row:not(.igp-repair-head)>span:first-child{font-weight:600}.igp-repair-row:not(.igp-repair-head)>span:last-child{color:var(--soft)}@media(max-width:760px){.igp-photo,.igp-story,.igp-repair{margin:16px 0 0 30px}.igp-photo{grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}.igp-arrow{display:none}.igp-chosen{width:calc((100% - 20px)/3)}.igp-chosen .igp-label{white-space:nowrap}.igp-story{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 9px}.igp-label{font-size:11px}.igp-repair-row{grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr) minmax(0,1fr);column-gap:8px;font-size:11px}.igp-repair-head{font-size:10px}}</style>
+<style id="ig-continuous-rails">main.case-study{--ig-rail-color:#393939;--ig-rail:repeating-linear-gradient(to bottom,var(--ig-rail-color) 0 5px,transparent 5px 10px);background-image:var(--ig-rail),var(--ig-rail);background-position:1px 0,calc(100% - 1px) 0;background-size:1px 100%;background-repeat:no-repeat}html[data-theme="light"] main.case-study{--ig-rail-color:#d9d9d9}.case-study .project-top{background-image:none}</style><style id="ig-kol-editorial-rhythm">
+/* Match the KOL Scout editorial column and section rhythm, without changing content or overview. */
+main.case-study{--ig-reading-width:860px;--ig-context-gap:54px;--ig-section-gap:96px;--ig-after-context:102px}
+main.case-study>article>.article-section.igc-section,
+main.case-study>article>.article-section.ig-flow-section{width:calc(100% - 2px);max-width:var(--ig-reading-width);margin-inline:auto;min-width:0}
+main.case-study>article>.article-section.igc-section{margin-top:var(--ig-section-gap);padding:0!important}
+main.case-study>article>.igc-section[aria-labelledby="chapter1"]{margin-top:var(--ig-context-gap)}
+main.case-study>article>.igc-section[aria-labelledby="chapter5"]{margin-top:var(--ig-after-context)}
+main.case-study>article>.ig-flow-section{margin-top:40px;padding:0!important}
+main.case-study>article>.igc-section>.igc-kicker{font-size:12px;font-weight:600;letter-spacing:.015em;margin:0 0 12px}
+main.case-study>article>.igc-section>h2{font-size:clamp(27px,2.8vw,32px);font-weight:700;line-height:1.4;letter-spacing:-.044em;margin:0 0 18px;max-width:none}
+main.case-study>article>.igc-section>p{font-size:16px;line-height:1.8;letter-spacing:-.017em;max-width:none}
+main.case-study>article>.igc-section::before,main.case-study>article>.igc-section::after{content:none!important;display:none!important}
+main.case-study nav[data-project-navigation]{max-width:var(--ig-reading-width)}
+@media(max-width:760px){
+main.case-study{width:calc(100% - 48px);--ig-context-gap:36px;--ig-section-gap:68px;--ig-after-context:70px}
+main.case-study>article>.article-section.igc-section,main.case-study>article>.article-section.ig-flow-section{width:calc(100% - 10px)}
+main.case-study>article>.igc-section>h2{font-size:25px}
+main.case-study>article>.igc-section>p{font-size:14px;line-height:1.82}
+main.case-study>article>.ig-flow-section{margin-top:32px}
+}
+@media(max-width:600px){
+main.case-study{--ig-section-gap:64px;--ig-after-context:68px}
+main.case-study>article>.igc-section:not([aria-labelledby="chapter1"]){width:calc(100% - 2px)}
+}
+@media(max-width:480px){
+main.case-study{width:calc(100% - 32px);--ig-context-gap:32px;--ig-after-context:64px}
+main.case-study>article>.article-section.igc-section,main.case-study>article>.article-section.ig-flow-section{width:calc(100% - 2px)}
+}
+</style>  <link rel="icon" type="image/png" href="/assets/instagram-card-agent-favicon-v2.png">
+<script src="/portfolio-activity.js" defer></script></head>
 <body>
   <div class="sticky-site-nav">
   <header class="site-header">
-    <a href="/" class="header-brand" aria-label="포트폴리오 메인으로 이동">PORTFOLIO</a>
+    <a href="/eng" class="header-brand" aria-label="포트폴리오 메인으로 이동">PORTFOLIO</a>
     <div class="header-right">
       <nav class="detail-nav" aria-label="상단 메뉴">
-        <a class="back-link" href="/">← 프로젝트 목록</a>
+        <a class="back-link" href="/eng">← 프로젝트 목록</a>
       </nav>
-            <button id="theme-switch" class="theme-switch" aria-label="화이트 모드로 전환" aria-pressed="false" type="button">
+            
+      <button id="theme-switch" class="theme-switch" aria-label="화이트 모드로 전환" aria-pressed="false" type="button">
         <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
         <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1 9 9 0 1 0 20.9 13.2Z"/></svg>
         <span id="theme-label">LIGHT</span>
@@ -1116,237 +1479,72 @@
 
   <main class="case-study">
     <article>
-      <header class="project-heading">
-        <p class="eyebrow">01 WEB PROJECT · AI AUTOMATION</p>
-        <h1>instagram card agent</h1>
-        <p class="subtitle">한국 맛집을 일본어 카드뉴스로 제작하는 자동화 도구</p>
-        <dl class="project-facts" aria-label="프로젝트 정보">
-          <div class="project-fact">
-            <dt>프로젝트</dt>
-            <dd>개인 프로젝트</dd>
-          </div>
-          <div class="project-fact">
-            <dt>담당 역할</dt>
-            <dd>서비스 기획 · 바이브코딩</dd>
-          </div>
-          <div class="project-fact">
-            <dt>제작 기간</dt>
-            <dd>2026. 2 ~ 진행 중 (유지 보수)</dd>
-          </div>
-          <div class="project-facts__action">
-            <a class="project-facts__link" data-activity-service="" href="https://ai-instagram-agent.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="서비스 새 창에서 열기">
-              <span class="project-facts__label">서비스 보기</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-            </a>
-          </div>
-        </dl>
-      </header>
-
-      <figure class="hero-media">
-        <div class="media-shell hero-visual">
-          <img src="/assets/instagram-card-agent-1.webp" width="1440" height="900" alt="실제 Instagram Card Agent 서비스 화면" fetchpriority="high" />
-          <div class="stage-window" aria-hidden="true">
-            <div class="stage-track">
-              <img src="/assets/instagram-card-agent-slide-1.webp" alt="" />
-              <img src="/assets/instagram-card-agent-slide-2.webp" alt="" />
-              <img src="/assets/instagram-card-agent-slide-3.webp" alt="" />
-              <img src="/assets/instagram-card-agent-slide-1.webp" alt="" />
-            </div>
-          </div>
-        </div>
-        <figcaption>서비스 화면</figcaption>
-      </figure>
-
-      <section class="article-section" aria-labelledby="chapter1">
-        <span class="section-no">01 BACKGROUND</span>
-        <h2 id="chapter1">이전의 카드뉴스 제작 경험</h2>
-        <div class="section-copy">
-          <p class="body-copy">5년 전, 카드뉴스로 인스타그램 계정을 운영했다. 3주 만에 팔로워 500명을 모았지만, 한 편을 만드는 데 시간이 너무 오래 걸려 접었다.<br class="editorial-break">매번 가게를 찾고, 사진을 고르고, 글을 쓰는 일을 반복해야 했다.</p>
-          <p class="body-copy">올해 초 AI가 발전하면서 이 반복 작업을 에이전트화하면 어떨까 생각했다. AI 에이전트와 바이브코딩을 깊이 익히고, 개발자가 아닌 내가 어디까지 만들 수 있는지 확인해 보고 싶었다.</p>
-        </div>
-      </section>
-
-      <section class="article-section" aria-labelledby="chapter2">
-        <span class="section-no">02 WHY JAPAN</span>
-        <h2 id="chapter2">한국 맛집을 일본에 소개하기까지</h2>
-        <div class="section-copy">
-          <p class="body-copy">평소 자영업과 자동화에 관심이 많았다. AI를 활용하면 혼자서도 새로운 시장에 도전할 수 있겠다는 생각이 들었다. 이에 한국을 찾는 외국인 관광객이 늘어나는 것을 보며, 일본인 여행자에게 한국의 동네 맛집을 소개해 보기로 했다. 5년 전에는 작업 시간이 길어 포기했던 것을 이번에는 자동화 도구로 다시 시작해 제작보다 운영과 성과에 시간을 써보고 싶었다.</p>
-        </div>
-        <ul class="evidence-list">
-          <li><strong>시장 규모</strong><p><span class="reason-arrow" aria-hidden="true">→</span>2025년 한국을 찾은 외국인은 1,880만 명이였다. 그중 <b>일본인 관광객은 약 365만</b> 명이었다. <a class="stat-inline-source" href="https://www.heraldk.com/article/2026012104453209138" target="_blank" rel="noopener noreferrer" aria-label="방한 관광객 통계 관련 기사 열기">방한 관광객 통계 ↗</a></p></li>
-          <li><strong>내게 필요한 자동화 도구를 제작</strong><p><span class="reason-arrow" aria-hidden="true">→</span><b>내가 원하는 자동화 툴</b>을 만들고자 했다. 직접 만들고, 운영하며 필요한 기능을 개선하며, 바이브 코딩을 조금씩 알아가게 되었다.</p></li>
-          <li><strong>AI가 넓힌 가능성</strong><p><span class="reason-arrow" aria-hidden="true">→</span>예전에는 불가능하였던 영역들을 이제는 도전할 수 있게 되었다. 그 중, <b>언어의 영역</b>은 AI를 잘 활용할 수 있는 구간 중 하나였다.</p></li>
-        </ul>
-      </section>
-
-      <section class="article-section" aria-labelledby="chapter3">
-        <span class="section-no">03 USER FLOW</span>
-        <h2 id="chapter3">맛집 4곳을 고르면 생성되는 카드뉴스</h2>
-        <div class="section-copy">
-          <p class="body-copy">맛집 탐색부터 카드뉴스 게시까지의 과정을 네 단계로 연결했다. AI가 후보 정리와 제작을 맡고, 사용자는 소개할 가게를 고른 뒤 완성된 결과를 확인하고 게시를 승인한다. 이와 같은 흐름은 아래에서 확인이 가능하다.</p>
-        </div>
-        <ol class="user-flow" aria-label="카드뉴스 제작 사용자 흐름">
-          <li class="user-flow__item">
-            <span class="user-flow__number" aria-hidden="true">01</span>
-            <strong class="user-flow__title">가게 탐색</strong>
-            <span class="user-flow__description">Naver와 Kakao의 지도 API로 음식점을 찾고, 폐업한 매장은 제외하여 보여준다.</span>
-          </li>
-          <li class="user-flow__item">
-            <span class="user-flow__number" aria-hidden="true">02</span>
-            <strong class="user-flow__title">후보 정리</strong>
-            <span class="user-flow__description">한 번에 4~6가량의 후보들을 노출시켜 고를 수 있게 보여준다.</span>
-          </li>
-          <li class="user-flow__item">
-            <span class="user-flow__number" aria-hidden="true">03</span>
-            <strong class="user-flow__title">카드뉴스 제작</strong>
-            <span class="user-flow__description">선택한 가게의 사진과 정보를 바탕으로 일본어 카드뉴스를 만든다.</span>
-          </li>
-          <li class="user-flow__item user-flow__item--manual">
-            <span class="user-flow__number" aria-hidden="true">04</span>
-            <strong class="user-flow__title">확인 후 게시</strong>
-            <span class="user-flow__description">완성된 결과를 미리 보고 승인하면, Make.com과 Meta API를 통해 인스타그램에 자동 게시된다.</span>
-          </li>
-        </ol>
-        <div class="process-media">
-          <figure>
-            <div class="media-shell">
-              <div class="candidate-demo" aria-label="맛집 후보 탐색 결과 화면과 순서를 설명하는 반복 애니메이션">
-                <img src="/assets/instagram-card-agent-candidates.webp" width="755" height="690" loading="lazy" alt="실제 맛집 후보 탐색 결과 화면" />
-                <div class="demo-mask" aria-hidden="true"></div>
-                <div class="demo-status" aria-hidden="true">
-                  <span class="demo-status-title">후보 찾기 → 매장 검토</span>
-                  <span class="demo-status-line">지역과 음식 키워드로 탐색 중...</span>
-                  <div class="demo-line"></div>
-                </div>
-                <span class="demo-ready" aria-hidden="true">후보 목록 확인</span>
-              </div>
-            </div>
-            <figcaption>후보 찾기 | 지역과 음식으로 검색한 가게들</figcaption>
-          </figure>
-          <figure>
-            <div class="media-shell"><img class="card-art" src="/assets/instagram-card-agent-slide-1.webp" width="502" height="649" loading="lazy" alt="실제 제작된 부산 서면 맛집 카드뉴스 표지" /></div>
-            <figcaption>제작 결과 | 부산 서면 맛집 카드뉴스 표지</figcaption>
-          </figure>
-        </div>
-        <div class="section-copy automation-note">
-          <p class="body-copy">자동화의 기준은 기능의 수보다 <mark class="copy-highlight">실제로 줄일 수 있는 작업 시간</mark>에 두었다. 사용자는 소개할 가게를 고르고 게시를 결정하는 데 집중하고, 도구는 그 사이의 조사와 제작을 맡도록 설계했다. 하지만 전체 흐름을 연결한 뒤에도 사진이 맞지 않거나 일본어가 어색하면 결국 다시 손을 봐야 했다. 기능이 작동하는 것만으로는 제작의 부담이 충분히 줄어들지 않았던 것이다.</p>
-        </div>
-      </section>
-
-      <section class="article-section problem-section" aria-labelledby="chapter4">
-        <span class="section-no">PROBLEM</span>
-        <h2 id="chapter4">계속된 에이전트 제작의 실패</h2>
-        <div class="problem-grid">
-          <article class="problem-card case-reveal">
-            <div class="problem-card__meta"><span class="problem-card__number">01</span><span class="problem-icon" role="img" aria-label="카드에 맞지 않는 사진"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 24H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h18a2 2 0 0 1 2 2v8"/><circle cx="10" cy="11" r="2"/><path d="m4 21 7-7 5 5 3-3 2 2"/><circle cx="23" cy="23" r="5"/><path d="m21.4 21.4 3.2 3.2m0-3.2-3.2 3.2"/></svg></span></div>
-            <h3><span>사진은 모였지만,</span><span>카드에 맞지는 않았다</span></h3>
-            <p>사진을 수십 장 모아도 음식과 관계없는 이미지가 섞이거나, 정작 카드에 쓸 사진이 부족했다. AI에게 수정을 요청해도 비슷한 문제가 반복됐고, 한 부분을 고치면 다른 부분에서 오류가 생기기도 했다.</p>
-          </article>
-          <article class="problem-card case-reveal">
-            <div class="problem-card__meta"><span class="problem-card__number">02</span><span class="problem-icon" role="img" aria-label="일본어 표현과 내용의 문제"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 23h-5l-6 4V7a3 3 0 0 1 3-3h17a3 3 0 0 1 3 3v8"/><text x="15" y="18" text-anchor="middle">あ</text><circle cx="23" cy="23" r="5"/><path d="M23 20.5v2.7m0 2v.1"/></svg></span></div>
-            <h3><span>일본어를 다듬어도,</span><span>내용은 부족했다</span></h3>
-            <p>문법과 표현을 고치는 것만으로는 충분하지 않았다. 문장은 자연스러워져도 어느 가게에 붙여도 비슷한 소개가 나왔다. 작성 방식의 문제인지, 처음부터 주어진 정보가 부족한 것인지 확인할 필요가 있었다.</p>
-          </article>
-          <article class="problem-card case-reveal">
-            <div class="problem-card__meta"><span class="problem-card__number">03</span><span class="problem-icon" role="img" aria-label="반복 검사와 검증 오류"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M10 6H7a2 2 0 0 0-2 2v17a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3"/><rect x="10" y="3" width="10" height="6" rx="2"/><path d="m11.5 14 7 7m0-7-7 7"/></svg></span></div>
-            <h3><span>검사를 늘렸지만,</span><span>시간과 오류도 늘었다</span></h3>
-            <p>조건과 검사를 추가할수록 제작은 느려지고 잘 되던 기능까지 실패했다. 수정 요청을 반복하는 동안, 내가 서비스 구조를 이해하지 못하면 무엇을 바꾸고 줄여야 하는지도 정확히 지시하기 어렵다는 것을 알게 됐다.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="article-section solution-section" aria-labelledby="chapter5">
-        <span class="section-no">SOLUTION</span>
-        <h2 id="chapter5">문제점들을 작게 쪼개어 해결한 경험</h2>
-        <div class="section-copy">
-          <p class="body-copy">문제는 사용자로서 직접 발견했고, 수정할 코드는 AI가 작성했다. 하지만 수정 요청만으로 오류가 해결되지는 않았다. 이후에는 기능을 나눠 직접 실행해 보고, 성공한 수정만 서비스에 반영하는 방식으로 바꿨다.</p>
-        </div>
-        <ol class="solution-list" aria-label="직접 사용하며 바꾼 세 가지 개발 방식">
-          <li class="solution-item case-reveal">
-            <span class="solution-number" aria-hidden="true">01</span>
-            <div class="solution-text">
-              <h3>문제가 있는 기능을 모듈로 떼어 수정했다</h3>
-              <p>전체 서비스에서 수정을 반복하는 대신, 문제가 생긴 기능을 별도 모듈로 분리했다. 해당 기능만 업데이트하고 <strong>직접 실행하면서 원하는 결과가 나오는지 확인했다.</strong> 그중 <mark class="copy-highlight">성공한 수정부터 서비스에 다시 붙이며</mark>, 한 번에 바꾸는 범위를 좁혀 개발을 진행했다.</p>
-            </div>
-            <div class="decision-visual" role="img" aria-label="문제가 생긴 기능만 따로 고치고, 잘 되는지 확인한 뒤 서비스에 다시 붙였다">
-              <div class="decision-flow" aria-hidden="true">
-                <div class="decision-flow__step">문제 기능만 따로 고치기</div>
-                <div class="decision-flow__step">잘 되면 서비스에 다시 붙이기</div>
-              </div>
-            </div>
-          </li>
-          <li class="solution-item case-reveal">
-            <span class="solution-number" aria-hidden="true">02</span>
-            <div class="solution-text">
-              <h3>직접 소스를 넣어 보며, 원고가 빈약해지는 이유를 찾았다</h3>
-              <p>소개할 내용이 부족한 경우에는 내가 직접 소스를 가져와 AI에게 원고를 작성시켰다. 어떤 정보를 줬을 때 내용이 구체적으로 나오는지 비교하면서, 입력 정보와 작성 방식 중 어디에 문제가 있는지 확인했다. <strong>반복해서 필요한 정보와 구성은 <mark class="copy-highlight">일부 템플릿으로 정리해</mark></strong>, 매번 AI가 처음부터 판단해야 하는 범위를 줄였다.</p>
-            </div>
-            <div class="decision-visual" role="img" aria-label="직접 찾은 자료로 글을 쓰게 하고, 잘 나온 구성을 반복해서 쓸 틀로 정리했다">
-              <div class="decision-flow" aria-hidden="true">
-                <div class="decision-flow__step">찾아온 자료로 글 써 보기</div>
-                <div class="decision-flow__step">잘 나온 구성을 틀로 만들기</div>
-              </div>
-            </div>
-          </li>
-          <li class="solution-item case-reveal">
-            <span class="solution-number" aria-hidden="true">03</span>
-            <div class="solution-text">
-              <h3>서비스 구조를 이해한 뒤, 줄일 단계를 직접 정했다</h3>
-              <p>기능을 나누고 다시 붙이는 과정을 거치며, 각 단계가 어떤 역할을 하고 어디에서 시간이 걸리는지 이해하게 됐다. 이를 바탕으로 중복되는 작업이나 필요 이상으로 반복되는 검사를 찾아 조정했다. <strong><mark class="copy-highlight">줄일 부분과 남길 부분을 내가 정하고</mark></strong>, 속도와 품질의 균형을 잡도록 개발 방향을 지시했다.</p>
-            </div>
-            <div class="decision-visual" role="img" aria-label="어디에서 시간이 오래 걸리는지 확인하고 겹치는 작업과 검사를 줄였다">
-              <div class="decision-flow" aria-hidden="true">
-                <div class="decision-flow__step">시간이 오래 걸리는 곳 찾기</div>
-                <div class="decision-flow__step">겹치는 작업과 검사 줄이기</div>
-              </div>
-            </div>
-          </li>
-        </ol>
-      </section>
-
-      <section class="article-section lessons-section" aria-labelledby="chapter7">
-        <span class="section-no">LESSONS</span>
-        <h2 id="chapter7">시행착오에서 얻게된 점</h2>
-        <ol class="lesson-journal" aria-label="직접 만들고 사용하며 얻은 세 가지 배움">
-          <li class="lesson-entry">
-            <div class="lesson-label"><span aria-hidden="true">01</span><strong>도구 선택</strong></div>
-            <div>
-              <h3>무료 모델들의 연결</h3>
-              <p>OpenCode와 OpenRouter 등을 활용하면서, 제공처별로 무료 LLM 모델을 찾아 쓰는 법을 익혔다. 여러 모델을 직접 써 보며 결과와 속도를 비교했고, 필요한 작업에 맞춰 비용을 최적화하는 경험을 쌓았다.</p>
-            </div>
-          </li>
-          <li class="lesson-entry">
-            <div class="lesson-label"><span aria-hidden="true">02</span><strong>문제 분해</strong></div>
-            <div>
-              <h3>“해줘”로 안 풀릴 때는, 문제를 더 작게 나눴다</h3>
-              <p>전체를 한 번에 고치려 할 때보다, 문제가 있는 부분만 떼어 업데이트했을 때 원인과 결과를 확인하기 쉬웠다. 막힌 일을 작게 나누고 하나씩 확인하는 방식은 바이브 코딩뿐 아니라 다른 문제를 풀 때도 적용할 수 있겠다고 느꼈다.</p>
-            </div>
-          </li>
-          <li class="lesson-entry">
-            <div class="lesson-label"><span aria-hidden="true">03</span><strong>직접 검증</strong></div>
-            <div>
-             <h3>직접 돌려 봐야 알 수 있었다</h3>
-              <p>수정된 기능을 직접 실행하고, 이전에 잘 되던 결과도 다시 확인했다. 오류를 반복해서 찾다 보니 어디를 의심하고 어떤 조건에서 다시 돌려 봐야 하는지 조금씩 보이기 시작했다. QA 실력도 나날이 늘어가는 중이다.</p>
-            </div>
-          </li>
-        </ol>
-        <div class="pm-takeaway">
-          <h3>PM으로서, 개발을 지휘하는 기준도 구체적이어야 했다</h3>
-          <p>이 프로젝트에서 내가 맡은 일은 사용하면서 생긴 불편을 수정할 수 있는 문제로 바꾸는 것이었다. “사진이 이상하다”에서 멈추면 다음 요청도 막연해졌다. 어떤 사진이 필요한지, 어느 단계에서 잘못됐는지, 무엇을 확인하면 해결됐다고 볼 수 있는지를 구체적으로 정해야 했다. <strong>문제를 정의하고, 수정 범위를 정하고, 결과를 확인하는 일</strong>이 개발 방향을 결정했다.</p>
-          <p>도구를 고를 때도 결과와 속도, 비용을 함께 봐야 했고, 오류가 생기면 영향이 큰 부분부터 나눠 고쳐야 했다. 이런 과정을 거치며 기획과 검증이 별개의 일이 아니라는 것을 배웠다. <strong>직접 써 보고, 문제를 좁히고, 고친 결과를 다시 확인하는 짧은 반복</strong>을 만드는 것이 앞으로도 내가 제품을 개선할 때 가져갈 기준이다.</p>
-        </div>
-        <blockquote class="project-reflection">
-          <p><em>다행인지, 아직은 AI에게 ‘딸깍’, “해줘”만으로 <br>끝나지 않는 영역들이 있었다.</em></p>
-          <p><em>정확히는 안 된다기보다, 내가 무엇을 원하는지 구체적으로 말할수록 <br>원하는 결과가 나올 가능성도 높아졌다.</em></p>
-          <p><em>물론 같은 요청에도 결과가 달라져, 어느 정도는 ‘뽑기운’도 있었다. <br>결국 그 운에만 기대지 않으려면, 내가 원하는 것을 정확히 알고 <br>직접 돌려 보며 확인해야 했다.</em></p>
-        </blockquote>
-        <p class="gallery-caption">실제 카드뉴스 제작 결과</p>
-        <div class="result-gallery" aria-label="생성된 카드뉴스 3장">
-          <figure><div class="result-art"><img src="/assets/instagram-card-agent-slide-1.webp" width="502" height="649" loading="lazy" alt="부산 서면 맛집 카드뉴스 표지" /></div><figcaption>01 표지</figcaption></figure>
-          <figure><div class="result-art"><img src="/assets/instagram-card-agent-slide-2.webp" width="502" height="649" loading="lazy" alt="부산 서면 맛집 첫 번째 소개 카드" /></div><figcaption>02 맛집 소개</figcaption></figure>
-          <figure><div class="result-art"><img src="/assets/instagram-card-agent-slide-3.webp" width="502" height="649" loading="lazy" alt="부산 서면 맛집 두 번째 소개 카드" /></div><figcaption>03 맛집 소개</figcaption></figure>
-        </div>
-      </section>
+      <!-- PROJECT-TOP:START --><div class="project-top"><header class="project-heading pt-hero"><div class="pt-copy"><h1>Instagram Card Agent</h1><p class="subtitle"><span data-pt-en="Create Japanese carousels for Korean restaurants and fix individual cards without rebuilding the set." data-pt-ko="한국 맛집을 일본어 카드뉴스로 만들고, 수정이 필요한 카드만 고칩니다.">한국 맛집을 일본어 카드뉴스로 만들고, 수정이 필요한 카드만 고칩니다.</span></p></div><svg class="pt-art" viewBox="0 0 260 232" aria-hidden="true"><defs><linearGradient id="pt-ig" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#ffc65b"/><stop offset=".5" stop-color="#f04d84"/><stop offset="1" stop-color="#a43fca"/></linearGradient><clipPath id="pt-photo"><rect x="8" y="27" width="72" height="65" rx="2"/></clipPath></defs><g class="pt-layer"><path class="paper" stroke="currentColor" stroke-width=".8" d="M22 176 106 139 242 174 158 213 22 183Z"/><path class="sheet" d="M22 176 106 139 242 174 158 207Z"/></g><g class="pt-layer" style="--delay:.15s" transform="translate(40 64) skewY(12)"><rect class="paper" x="0" y="0" width="91" height="108" rx="5" stroke="currentColor"/><rect class="sheet" x="5" y="5" width="81" height="98" rx="3"/><path class="ink" d="M13 16h43M13 22h31M13 61h64M13 67h48M13 76h59M13 82h41"/><rect class="paper" x="13" y="31" width="64" height="22" rx="2"/></g><g class="pt-layer" style="--delay:.35s" transform="translate(107 30) skewY(12)"><rect class="sheet" width="88" height="127" rx="4"/><rect x="8" y="7" width="14" height="14" rx="4" fill="url(#pt-ig)"/><rect x="11" y="10" width="8" height="8" rx="2" fill="none" stroke="white" stroke-width=".8"/><circle cx="15" cy="14" r="2" fill="none" stroke="white" stroke-width=".8"/><path class="ink" d="M27 14h43"/><image href="/assets/instagram-card-agent-slide-1.webp" x="8" y="27" width="72" height="65" preserveAspectRatio="xMidYMid slice" clip-path="url(#pt-photo)"/><path class="ink" d="M8 100h70M8 108h53M8 116h37"/></g><g class="pt-layer" style="--delay:.55s" transform="translate(167 82) skewY(12)"><rect class="sheet" width="65" height="89" rx="4"/><rect class="paper" x="6" y="6" width="53" height="43" rx="2"/><image href="/assets/instagram-card-agent-slide-2.webp" x="6" y="6" width="53" height="43" preserveAspectRatio="xMidYMid slice"/><path class="ink" d="M7 56h51M7 63h41M7 70h48M7 77h33"/></g></svg></header><a class="pt-demo" href="https://ai-instagram-agent.vercel.app/" target="_blank" rel="noopener noreferrer" data-activity-service="Instagram Card Agent"><span data-pt-en="Explore the restaurant content creation workspace." data-pt-ko="맛집 콘텐츠 제작 도구를 직접 확인할 수 있습니다.">맛집 콘텐츠 제작 도구를 직접 확인할 수 있습니다.</span><span class="pt-cta"><span data-pt-en="Live demo" data-pt-ko="Live demo">Live demo</span> ↗</span></a><figure class="hero-media" id="project-preview"><div class="pt-screen hero-visual"><img src="/assets/instagram-card-agent-1.webp" alt="Instagram Card Agent 매장 선택 및 카드뉴스 편집 화면" width="1440" height="900" fetchpriority="high"><iframe title="Instagram Card Agent product walkthrough" tabindex="-1" aria-hidden="true" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Instagram Card Agent — product walkthrough&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#f4f4f4}canvas{display:block;width:100%;height:100%}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;canvas role=&quot;img&quot; aria-label=&quot;Actual Instagram Card Agent screenshots: restaurant candidate selection, Japanese carousel cover, and restaurant detail pages.&quot;&gt;&lt;/canvas&gt;
+&lt;script&gt;
+(async()=&gt;{
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d',{alpha:false}),label=null;
+const load=src=&gt;new Promise((resolve,reject)=&gt;{const i=new Image();i.onload=()=&gt;resolve(i);i.onerror=reject;i.src=src});
+const [base,...slides]=await Promise.all(['instagram-card-agent-1.webp','instagram-card-agent-slide-1.webp','instagram-card-agent-slide-2.webp','instagram-card-agent-slide-3.webp'].map(x=&gt;load('/assets/'+x)));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const smooth=t=&gt;t*t*(3-2*t);
+let w=0,h=0,ratio=1,start=performance.now();
+function resize(){w=canvas.clientWidth;h=canvas.clientHeight;ratio=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio)}
+new ResizeObserver(resize).observe(canvas);resize();
+const overview=[720,450,1440,900],candidate=[215,350,470,530],preview=[1110,515,550,685],copy=[1110,700,500,300],controls=[1100,760,720,270];
+// Camera centers and framing are in original screenshot pixels. Each move is eased and has a reading hold.
+const frames=[
+[0,overview,0,'Workspace overview'],[1.5,overview,0,'Workspace overview'],
+[3.1,candidate,0,'Select a restaurant guide'],[4.7,candidate,0,'Select a restaurant guide'],
+[6.1,overview,0,'From candidates to carousel'],[7.7,preview,0,'Review the Japanese cover'],
+[9.15,preview,0,'Review the Japanese cover'],[9.6,preview,1,'Review restaurant detail'],
+[10.6,preview,1,'Review restaurant detail'],[11.9,copy,1,'Check Japanese copy'],
+[13.35,copy,1,'Check Japanese copy'],[14.65,preview,1,'Review restaurant detail'],
+[15.1,preview,2,'Review the next page'],[16.3,preview,2,'Review the next page'],
+[17.7,controls,2,'Review before publishing'],[18.6,controls,2,'Review before publishing'],
+[20.2,overview,2,'Workspace overview'],[20.7,overview,0,'Workspace overview'],[21.2,overview,0,'Workspace overview']
+];
+function camera(box){return [box[0],box[1],Math.min(w/box[2],h/box[3])]}
+function draw(t){
+if(!w||!h)return;
+let j=1;while(j&lt;frames.length-1&amp;&amp;frames[j][0]&lt;t)j++;
+const a=frames[j-1],b=frames[j],p=smooth(Math.max(0,Math.min(1,(t-a[0])/(b[0]-a[0]))));
+const A=camera(a[1]),B=camera(b[1]),c=A.map((v,k)=&gt;v+(B[k]-v)*p),s=c[2];
+let x=w/2-c[0]*s,y=h/2-c[1]*s;
+if(1440*s&gt;=w)x=Math.min(0,Math.max(w-1440*s,x));else x=(w-1440*s)/2;
+if(900*s&gt;=h)y=Math.min(0,Math.max(h-900*s,y));else y=(h-900*s)/2;
+ctx.setTransform(ratio,0,0,ratio,0,0);ctx.fillStyle='#f4f4f4';ctx.fillRect(0,0,w,h);
+ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.imageSmoothingQuality='high';ctx.drawImage(base,0,0);
+const overlay=(i,alpha)=&gt;{if(!i||alpha&lt;=0)return;ctx.globalAlpha=alpha;ctx.drawImage(slides[i-1],860,191,502,649);ctx.globalAlpha=1};
+if(a[2]===b[2])overlay(a[2],1);else{overlay(a[2],1);if(b[2]===0){ctx.globalAlpha=p;ctx.drawImage(base,860,191,502,649,860,191,502,649);ctx.globalAlpha=1}else overlay(b[2],p)}
+ctx.restore();document.body.dataset.stage=p&lt;.5?a[3]:b[3];
+}
+function tick(now){draw(reduced.matches?0:((now-start)/1000)%21.2);requestAnimationFrame(tick)}
+draw(0);parent.postMessage({type:'instagram-camera:ready'},parent.location.origin);requestAnimationFrame(tick);
+})().catch(console.error);
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div></figure><dl class="pt-facts" aria-label="프로젝트 정보"><div class="pt-fact"><dt><span data-pt-en="Project" data-pt-ko="프로젝트">프로젝트</span></dt><dd><span data-pt-en="AI content automation" data-pt-ko="AI 콘텐츠 제작 자동화">AI 콘텐츠 제작 자동화</span></dd></div><div class="pt-fact"><dt><span data-pt-en="Role" data-pt-ko="담당 역할">담당 역할</span></dt><dd><span data-pt-en="Planning &amp; development" data-pt-ko="서비스 기획 및 개발">서비스 기획 및 개발</span></dd></div><div class="pt-fact"><dt><span data-pt-en="Development" data-pt-ko="제작 기간">제작 기간</span></dt><dd><span data-pt-en="2026.07 – 2026.10" data-pt-ko="2026.07 ~ 2026.10">2026.07 ~ 2026.10</span></dd></div></dl></div><!-- PROJECT-TOP:END --><section class="article-section igc-section" aria-labelledby="chapter1"><span class="igc-kicker">01 <span lang="en">CONTEXT</span><span lang="ko">배경</span></span><h2 id="chapter1"><span lang="en">Turn local restaurant research into Japanese content</span><span lang="ko">국내 맛집 정보를 일본어 콘텐츠로 전환</span></h2><p><span lang="en">I built a production tool for Japanese readers planning a trip to Korea. Instead of researching each restaurant, rewriting Korean sources in Japanese and assembling cards by hand, the editor can work from one restaurant-specific set of evidence, photos and draft pages.</span><span lang="ko">한국 여행을 준비하는 일본 독자를 위한 카드뉴스 제작 도구를 만들었다. 매장별 조사, 한국어 자료의 일본어 원고 작성, 카드 편집을 따로 반복하는 대신 매장별 근거와 사진, 원고를 한 작업 공간에서 다룰 수 있도록 설계했다.</span></p></section>
+<section class="article-section ig-flow-section" aria-labelledby="chapter3">
+<h2 id="chapter3">제작 과정</h2>
+<div class="ig-routing">
+<div class="ig-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-12h-7l1-8z"/></svg><svg class="ig-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg><span lang="en">Instagram Publishing</span><span lang="ko">인스타그램 게시 자동화</span></div>
+<div class="ig-canvas">
+<svg class="ig-wires" aria-hidden="true"></svg>
+<div class="ig-top"><div class="ig-node ig-trigger" id="ig-trigger"><span class="ig-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-12h-7l1-8z"/></svg></span><span lang="en">Restaurant selected</span><span lang="ko">맛집 선택 완료</span></div></div>
+<div id="ig-generate" class="ig-node ig-generation"><div class="ig-title"><span class="ig-icon " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span><span lang="en">Action</span><span lang="ko">실행</span></div><div class="ig-value"><span lang="en">Generate Japanese carousel from photos and details</span><span lang="ko">사진과 정보로 일본어 카드뉴스 생성</span></div></div>
+<div id="ig-condition" class="ig-node ig-condition"><div class="ig-title"><span class="ig-icon amber" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M6 8v11m0-9c0 5 12 2 12 5"/></svg></span><span lang="en">Condition</span><span lang="ko">조건</span></div><div class="ig-value"><span lang="en">Has the carousel been approved?</span><span lang="ko">카드뉴스가 승인되었나요?</span></div></div>
+<div class="ig-branches">
+<div class="ig-branch"><span class="ig-branch-label" id="ig-yes"><span lang="en">If true</span><span lang="ko">승인</span></span>
+<div id="ig-make" class="ig-node ig-action"><div class="ig-title"><span class="ig-icon brand"><img src="/assets/case-tool-make.svg" alt="Make.com" width="17" height="17"></span>Make.com</div><div class="ig-value"><span lang="en">Send via Meta API</span><span lang="ko">Meta API로 전달</span></div></div>
+<div id="ig-publish" class="ig-node ig-publish"><div class="ig-title"><span class="ig-icon brand"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ig-brand-gradient" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".62" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="1" y="1" width="22" height="22" rx="6" style="fill:url(#ig-brand-gradient)"/><rect x="5.5" y="5.5" width="13" height="13" rx="4" fill="none" style="stroke:white;stroke-width:1.7"/><circle cx="12" cy="12" r="3.2" fill="none" style="stroke:white;stroke-width:1.7"/><circle cx="16.3" cy="7.8" r="1" style="fill:white"/></svg></span>Instagram</div><div class="ig-value"><span lang="en">Publish carousel</span><span lang="ko">카드뉴스 게시</span></div></div></div>
+<div class="ig-branch ig-hold"><span class="ig-branch-label" id="ig-no"><span lang="en">If false</span><span lang="ko">미승인</span></span>
+<div id="ig-hold" class="ig-node ig-action"><div class="ig-title"><span class="ig-icon " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span><span lang="en">Action</span><span lang="ko">실행</span></div><div class="ig-value"><span lang="en">Hold for manual review</span><span lang="ko">수동 검토 대기</span></div></div></div>
+</div></div></div></section>
+<section class="article-section igc-section" aria-labelledby="chapter5"><span class="igc-kicker">02 <span lang="en">CHALLENGE</span><span lang="ko">문제</span></span><h2 id="chapter5"><span lang="en">A plausible draft was not enough</span><span lang="ko">그럴듯한 원고만으로는 부족했다</span></h2><p><span lang="en">Early generation could assign the same restaurant detail to multiple pages, pair a headline with the wrong dish, or require an entire new run after a single field failed. Adding more prompt rules did not address these distinct failure modes. I needed the pipeline to make editorial decisions using verified material and isolate repairs.</span><span lang="ko">초기 생성 과정에서는 같은 매장 정보가 여러 카드에 반복되거나 제목과 다른 음식 사진이 연결됐다. 한 필드의 오류로 전체 작업을 다시 실행하는 문제도 있었다. 프롬프트 규칙을 늘리는 대신 검증된 자료에 근거해 편집을 판단하고 오류의 수정 범위를 분리해야 했다.</span></p></section><section class="article-section igc-section igs-solution" aria-labelledby="igc-solution"><span class="igc-kicker">03 <span lang="en">SOLUTION</span><span lang="ko">해결</span></span><h2 id="igc-solution"><span lang="en">Design editorial decisions around verified evidence</span><span lang="ko">검증된 근거를 중심으로 편집 구조 재설계</span></h2><div class="igc-decision igs-part igs-part-01"><div class="igc-decision-copy"><span class="igc-index">01</span><div><h3><span lang="en">Separate editorial judgment from deterministic checks</span><span lang="ko">AI 편집 판단과 코드 검증의 역할 분리</span></h3><p><span lang="en">Early rule-based planning could choose the first acceptable fact–photo combination without considering the whole carousel. I separated source collection, AI editorial planning and deterministic validation. The model assigns each page a purpose; code retains source identity, checks required fields and renders the approved structure.</span><span lang="ko">초기 규칙 기반 기획은 전체 카드의 흐름을 고려하지 않고 조건에 맞는 정보와 사진부터 배정했다. 자료 수집, AI의 편집 판단, 코드 기반 검증을 분리했다. AI는 카드별 역할을 결정하고 코드는 출처와 필수 필드를 검증해 정해진 구조로 출력한다.</span></p></div></div><div class="igs-visual igs-beam" role="group" aria-label="Editorial architecture"><div class="igs-beam-grid"><svg class="igs-beam-lines" viewBox="0 0 900 220" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="igs-gradient"><stop stop-color="#b99d75"/><stop offset="1" stop-color="#a36d3a"/></linearGradient></defs><path d="M240 38 C320 38 320 110 390 110" class="igs-wire"/><path d="M240 38 C320 38 320 110 390 110" class="igs-pulse" style="animation-delay:0s"/><path d="M240 110 H390" class="igs-wire"/><path d="M240 110 H390" class="igs-pulse" style="animation-delay:0.48s"/><path d="M240 182 C320 182 320 110 390 110" class="igs-wire"/><path d="M240 182 C320 182 320 110 390 110" class="igs-pulse" style="animation-delay:0.96s"/><path d="M510 110 C580 110 580 38 660 38" class="igs-wire"/><path d="M510 110 C580 110 580 38 660 38" class="igs-pulse" style="animation-delay:1.44s"/><path d="M510 110 H660" class="igs-wire"/><path d="M510 110 H660" class="igs-pulse" style="animation-delay:1.92s"/><path d="M510 110 C580 110 580 182 660 182" class="igs-wire"/><path d="M510 110 C580 110 580 182 660 182" class="igs-pulse" style="animation-delay:2.4s"/></svg><div class="igs-col"><div class="igs-node"><span class="igs-icon"><img src="/assets/ig-solution-naver.svg" alt="Naver" width="17" height="17"></span><span><b><span lang="en">Naver</span><span lang="ko">네이버</span></b><small><span lang="en">Reviews &amp; photos</span><span lang="ko">리뷰 및 사진</span></small></span></div><div class="igs-node"><span class="igs-icon"><img src="/assets/ig-solution-kakao.svg" alt="Kakao" width="17" height="17"></span><span><b><span lang="en">Kakao Maps</span><span lang="ko">카카오맵</span></b><small><span lang="en">Place identity</span><span lang="ko">매장 식별</span></small></span></div><div class="igs-node"><span class="igs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg></span><span><b><span lang="en">Source material</span><span lang="ko">원문 자료</span></b><small><span lang="en">Verified details</span><span lang="ko">검증된 정보</span></small></span></div></div><div class="igs-hub"><span class="igs-hub-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M19 5l-3 3m-8 8-3 3"/><circle cx="12" cy="12" r="5"/></svg></span><b><span lang="en">Editorial agent</span><span lang="ko">편집 에이전트</span></b><small><span lang="en">Choose story &amp; photos</span><span lang="ko">소재와 사진 결정</span></small></div><div class="igs-col"><div class="igs-node"><span class="igs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span><b><span lang="en">Fact validation</span><span lang="ko">사실 검증</span></b><small><span lang="en">Source &amp; required fields</span><span lang="ko">출처 및 필수 필드</span></small></span></div><div class="igs-node"><span class="igs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 6-6 4 4 3-3 5 5"/></svg></span><span><b><span lang="en">Photo matching</span><span lang="ko">사진 매칭</span></b><small><span lang="en">Subject &amp; duplication</span><span lang="ko">소재 및 중복</span></small></span></div><div class="igs-node"><span class="igs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/></svg></span><span><b><span lang="en">Card renderer</span><span lang="ko">카드 렌더링</span></b><small><span lang="en">Four-page output</span><span lang="ko">4장 카드 출력</span></small></span></div></div></div></div></div><div class="igc-decision igs-part igs-part-02"><div class="igc-decision-copy"><span class="igc-index">02</span><div><h3><span lang="en">Make photo selection a constraint on writing</span><span lang="ko">사진 검증 결과를 콘텐츠 기획에 반영</span></h3><p><span lang="en">Writing first left the agent looking for photos to fit claims it had already made. I moved image review before final drafting: check the subject, usable composition and overlap with other pages. If no photo supports a planned page, search again or change that page rather than force a mismatch.</span><span lang="ko">원고를 먼저 만들면 이미 작성된 내용에 억지로 사진을 맞추게 된다. 사진의 소재, 구도, 다른 카드와의 중복을 먼저 검토한 뒤 원고를 확정하도록 순서를 바꿨다. 적합한 사진이 없으면 추가 탐색하거나 해당 카드의 기획을 수정한다.</span></p></div></div><div class="igp-photo" role="group" aria-label="Restaurant photo selection example"><div class="igp-source"><div class="igp-label"><span lang="en">IO Gimbap / Collected photos</span><span lang="ko">이오김밥 / 수집 사진</span></div><div class="igp-three"><img src="/assets/ig-solution-candidate-1.webp" alt="Restaurant photo 1" width="480" height="360" loading="lazy"><img src="/assets/ig-solution-candidate-2.webp" alt="Restaurant photo 2" width="480" height="360" loading="lazy"><img src="/assets/ig-solution-candidate-3.webp" alt="Restaurant photo 3" width="480" height="360" loading="lazy"></div></div><div class="igp-arrow" aria-hidden="true"><svg viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10h27m-6-6 6 6-6 6"/></svg></div><div class="igp-chosen"><div class="igp-label"><span lang="en">Preferred photo</span><span lang="ko">선별 우선 사진</span></div><img src="/assets/ig-solution-candidate-2.webp" alt="Gimbap slices arranged on a plate" width="480" height="360" loading="lazy"></div></div></div><div class="igc-decision igs-part igs-part-03"><div class="igc-decision-copy"><span class="igc-index">03</span><div><h3><span lang="en">Give each page a different job</span><span lang="ko">카드별 정보 전달 목적 분리</span></h3><p><span lang="en">A translation workflow could produce four fluent pages that all repeated the same restaurant feature. I separated the editorial roles before generating Japanese copy, using verified facts and available photos to decide what belongs on each page. The planner can focus on the dish, the dining experience or practical visit information without repeating the cover.</span><span lang="ko">단순 번역 방식은 일본어가 자연스럽더라도 동일한 매장 특징을 네 장에 반복할 수 있다. 일본어 원고를 생성하기 전에 카드별 역할을 정하고, 검증된 정보와 확보된 사진에 따라 소재를 배분하도록 설계했다. 대표 메뉴, 식사 경험, 방문 정보를 각각 전달하면서 표지의 내용을 반복하지 않게 했다.</span></p></div></div><div class="igp-story" role="group" aria-label="Sanggu-ne exported carousel"><div class="igp-page"><div class="igp-label"><span class="igp-num">01</span><span lang="en">Cover</span><span lang="ko">표지</span></div><img src="/assets/ig-case-sanggu-1.jpg" alt="Sanggu-ne exported page 1" width="1260" height="1575" loading="lazy"></div><div class="igp-page"><div class="igp-label"><span class="igp-num">02</span><span lang="en">Dining experience</span><span lang="ko">식사 경험</span></div><img src="/assets/ig-case-sanggu-2.jpg" alt="Sanggu-ne exported page 2" width="1260" height="1575" loading="lazy"></div><div class="igp-page"><div class="igp-label"><span class="igp-num">03</span><span lang="en">Menu</span><span lang="ko">메뉴</span></div><img src="/assets/ig-case-sanggu-3.jpg" alt="Sanggu-ne exported page 3" width="1260" height="1575" loading="lazy"></div><div class="igp-page"><div class="igp-label"><span class="igp-num">04</span><span lang="en">Visit information</span><span lang="ko">방문 정보</span></div><img src="/assets/ig-case-sanggu-4.jpg" alt="Sanggu-ne exported page 4" width="1260" height="1575" loading="lazy"></div></div></div><div class="igc-decision igs-part igs-part-04"><div class="igc-decision-copy"><span class="igc-index">04</span><div><h3><span lang="en">Limit the scope of each repair</span><span lang="ko">오류에 따라 수정 범위 제한</span></h3><p><span lang="en">Repeated iterations revealed that image selection, headline duplication and text overflow needed different fixes. I separated validation and repair from generation so a failed field could be corrected while retaining accepted material. This makes it possible to improve individual parts of the pipeline without restarting the entire content job.</span><span lang="ko">반복 개선 과정에서 사진 불일치, 제목 중복, 텍스트 영역 초과는 서로 다른 방식으로 수정해야 한다는 점을 확인했다. 검증과 오류 수정 단계를 생성 과정에서 분리해 정상 결과를 유지하면서 문제가 발생한 필드만 수정할 수 있도록 설계했다. 전체 작업을 다시 시작하지 않고 개별 기능을 개선할 수 있는 구조다.</span></p></div></div><div class="igp-repair" role="table" aria-label="Repair scope"><div class="igp-repair-row igp-repair-head" role="row"><span role="columnheader"><span lang="en">Failure</span><span lang="ko">오류 유형</span></span><span role="columnheader"><span lang="en">Repair scope</span><span lang="ko">수정 범위</span></span><span role="columnheader"><span lang="en">Preserved</span><span lang="ko">유지 대상</span></span></div><div class="igp-repair-row" role="row"><span role="cell"><span lang="en">Wrong photo</span><span lang="ko">사진 불일치</span></span><span role="cell"><span lang="en">Review or replace the image</span><span lang="ko">사진 재검토 또는 교체</span></span><span role="cell"><span lang="en">Accepted copy</span><span lang="ko">확정 원고</span></span></div><div class="igp-repair-row" role="row"><span role="cell"><span lang="en">Duplicate headline</span><span lang="ko">제목 중복</span></span><span role="cell"><span lang="en">Revise the conflicting headline</span><span lang="ko">중복 제목 수정</span></span><span role="cell"><span lang="en">Other headlines and photos</span><span lang="ko">다른 제목과 사진</span></span></div><div class="igp-repair-row" role="row"><span role="cell"><span lang="en">Text overflow</span><span lang="ko">텍스트 영역 초과</span></span><span role="cell"><span lang="en">Adjust the affected copy</span><span lang="ko">해당 원고 수정</span></span><span role="cell"><span lang="en">Unaffected pages</span><span lang="ko">정상 카드</span></span></div></div></div></section>
+<section class="article-section igc-section" aria-labelledby="chapter7"><span class="igc-kicker">04 <span lang="en">OUTCOME</span><span lang="ko">결과</span></span><h2 id="chapter7"><span lang="en">From a saved draft to usable carousel files</span><span lang="ko">저장된 원고에서 카드뉴스 출력물까지</span></h2><p><span lang="en">I exported 40 cards from 10 saved restaurant drafts. The Lee Jae-mo Pizza Busan Station set exported as a ZIP of four cards with photos and Japanese copy.</span><span lang="ko">저장된 식당 원고 10건을 카드 40장으로 내보냈다. 이재모피자 부산역점 카드 4장은 사진과 일본어 문구를 담아 ZIP으로 출력했다.</span></p><div class="igc-gallery"><img src="/assets/ig-outcome-leejaemo-1.jpg" alt="Lee Jae-mo Pizza Busan Station exported carousel, page 1" loading="lazy" width="1260" height="1575"><img src="/assets/ig-outcome-leejaemo-2.jpg" alt="Lee Jae-mo Pizza Busan Station exported carousel, page 2" loading="lazy" width="1260" height="1575"><img src="/assets/ig-outcome-leejaemo-3.jpg" alt="Lee Jae-mo Pizza Busan Station exported carousel, page 3" loading="lazy" width="1260" height="1575"><img src="/assets/ig-outcome-leejaemo-4.jpg" alt="Lee Jae-mo Pizza Busan Station exported carousel, page 4" loading="lazy" width="1260" height="1575"></div></section>
       <nav data-project-navigation="instagram-card-agent" aria-label="다른 프로젝트"></nav>
     </article>
   </main>
@@ -1384,145 +1582,176 @@
 
   // Keep rich-text emphasis, outbound citations and original Korean content intact.
   const englishHTML = [
-    ['.detail-nav .back-link:first-child', '← Projects'],
-    ['.subtitle', 'An automated tool for creating Japanese-language Instagram carousels featuring Korean restaurants'],
-    ['.project-fact:nth-child(1) dt', 'Project'],
-    ['.project-fact:nth-child(1) dd', 'Personal project'],
-    ['.project-fact:nth-child(2) dt', 'My role'],
-    ['.project-fact:nth-child(2) dd', 'Planning & AI-assisted development'],
-    ['.project-fact:nth-child(3) dt', 'Timeline'],
-    ['.project-fact:nth-child(3) dd', 'Feb 2026 – Present (ongoing maintenance)'],
-    ['.project-facts__link .project-facts__label', 'View live service'],
-    ['.hero-media figcaption', 'Service interface'],
-
-    ['#chapter1', 'Why I came back to making Instagram carousels'],
-    ['#chapter1 + .section-copy .body-copy:nth-child(1)',
-      'Five years ago, I ran an Instagram account featuring restaurant carousels. I gained 500 followers in three weeks but stopped because making each post took too much time.<br class="editorial-break">Every time, I had to find restaurants, choose photos and write the copy from scratch.'],
-    ['#chapter1 + .section-copy .body-copy:nth-child(2)',
-      'Earlier this year, as AI tools improved, I wondered whether I could automate that repetitive work with an AI agent. I also wanted to learn about AI agents and vibe coding and see what I could build without a traditional development background.'],
-
-    ['#chapter2', 'Why I chose Japanese travelers'],
-    ['#chapter2 + .section-copy .body-copy',
-      'I have always been interested in small businesses and automation. With AI, exploring a new market on my own felt more achievable. As more international travelers visited Korea, I decided to introduce neighborhood restaurants to Japanese visitors. I wanted to give my old Instagram idea another try, this time spending less time producing posts and more time running the account and tracking its performance.'],
-    ['.evidence-list li:nth-child(1) strong', 'Market size <a class="stat-inline-source" href="https://www.heraldk.com/article/2026012104453209138" target="_blank" rel="noopener noreferrer" aria-label="Open the source for visitor statistics">Visitor statistics ↗</a>'],
-    ['.evidence-list li:nth-child(1) p',
-      '<span class="reason-arrow" aria-hidden="true">→</span>2025: <b>18.8 million international visitors to Korea, 3.65 million from Japan.</b>'],
-    ['.evidence-list li:nth-child(2) strong', 'Building the tool I needed'],
-    ['.evidence-list li:nth-child(2) p',
-      '<span class="reason-arrow" aria-hidden="true">→</span>I built <b>an automation tool</b> and refined it while learning vibe coding.'],
-    ['.evidence-list li:nth-child(3) strong', 'New possibilities with AI'],
-    ['.evidence-list li:nth-child(3) p',
-      '<span class="reason-arrow" aria-hidden="true">→</span>AI made it easier to <b>work across languages</b> and reach Japanese travelers.'],
-
-    ['#chapter3', 'From four selected restaurants to a finished carousel'],
-    ['#chapter3 + .section-copy .body-copy',
-      'I organized the process from restaurant discovery to Instagram publishing into four steps. AI handles the research and content creation, while I select the restaurants, review the results and approve each post.'],
-    ['.user-flow__item:nth-child(1) .user-flow__title', 'Find restaurants'],
-    ['.user-flow__item:nth-child(1) .user-flow__description',
-      'Uses Naver and Kakao Maps APIs to find restaurants and filter out closed businesses.'],
-    ['.user-flow__item:nth-child(2) .user-flow__title', 'Review candidates'],
-    ['.user-flow__item:nth-child(2) .user-flow__description',
-      'Displays four to six candidates at a time so I can choose which restaurants to feature.'],
-    ['.user-flow__item:nth-child(3) .user-flow__title', 'Create the carousel'],
-    ['.user-flow__item:nth-child(3) .user-flow__description',
-      'Generates Japanese-language carousel slides from the selected restaurants’ photos and details.'],
-    ['.user-flow__item:nth-child(4) .user-flow__title', 'Review and publish'],
-    ['.user-flow__item:nth-child(4) .user-flow__description',
-      'Once I review and approve the slides, Make.com and the Meta API publish them to Instagram.'],
-    ['.demo-status-title', 'Finding candidates → Reviewing places'],
-    ['.demo-status-line', 'Searching by area and food keywords...'],
-    ['.demo-ready', 'Review candidate list'],
-    ['.process-media figure:nth-child(1) figcaption', 'Restaurant search | Candidates by area and cuisine'],
-    ['.process-media figure:nth-child(2) figcaption', 'Created carousel | Cover featuring restaurants in Seomyeon, Busan'],
-    ['.automation-note .body-copy',
-      'For me, the value of automation lay in <mark class="copy-highlight">the time it actually saved</mark>, not the number of features. I wanted to focus on choosing restaurants and approving posts, while the tool handled research and production. But even when the workflow ran successfully, unsuitable photos and unnatural Japanese still required manual revisions. Working software did not automatically mean less work.'],
-
-    ['#chapter4', 'Why my first agent attempts kept failing'],
-    ['.problem-card:nth-child(1) h3', 'I had plenty of photos, but few were usable'],
-    ['.problem-card:nth-child(1) p',
-      'Even after collecting dozens of photos, unrelated images slipped in and I still lacked good options for the slides. AI-generated fixes often repeated the same mistakes, and fixing one issue sometimes broke something else.'],
-    ['.problem-card:nth-child(2) h3', 'The Japanese improved, but the content stayed generic'],
-    ['.problem-card:nth-child(2) p',
-      'Correcting grammar and phrasing was not enough. Even when the Japanese sounded natural, the descriptions could have applied to almost any restaurant. I needed to find out whether the problem was the writing instructions or the lack of source information.'],
-    ['.problem-card:nth-child(3) h3', 'More checks led to slower runs and more errors'],
-    ['.problem-card:nth-child(3) p',
-      'Adding more conditions and checks slowed production and sometimes broke features that had worked before. I realized that unless I understood the system, I could not clearly decide what to change, simplify or remove.'],
-
-    ['#chapter5', 'Breaking down problems to find better solutions'],
-    ['#chapter5 + .section-copy .body-copy',
-      'I found the problems by using the product myself, while AI wrote the code for the fixes. But repeatedly asking for changes did not resolve everything. I began isolating individual features, testing them myself and reintegrating only the changes that worked.'],
-    ['.solution-item:nth-child(1) .solution-text h3', 'I fixed failing features in isolation'],
-    ['.solution-item:nth-child(1) .solution-text p',
-      'Instead of repeatedly modifying the whole service, I separated the failing feature into its own module. I changed only that feature and <strong>ran it myself to check whether the output matched what I wanted.</strong> I then <mark class="copy-highlight">reintegrated fixes that had passed my tests</mark>, keeping each round of changes small.'],
-    ['.solution-item:nth-child(1) .decision-flow__step:nth-child(1)', 'Fix the failing feature separately'],
-    ['.solution-item:nth-child(1) .decision-flow__step:nth-child(2)', 'Reintegrate it after testing'],
-    ['.solution-item:nth-child(2) .solution-text h3', 'I investigated why the drafts lacked substance'],
-    ['.solution-item:nth-child(2) .solution-text p',
-      'When a draft lacked substance, I gathered restaurant information myself and asked AI to write from it. Comparing the results helped me see whether the issue came from the source material or the writing instructions. I <strong>turned the information and structures that worked consistently into <mark class="copy-highlight">reusable templates</mark></strong>, reducing what the AI had to figure out from scratch each time.'],
-    ['.solution-item:nth-child(2) .decision-flow__step:nth-child(1)', 'Draft from researched sources'],
-    ['.solution-item:nth-child(2) .decision-flow__step:nth-child(2)', 'Turn effective structures into templates'],
-    ['.solution-item:nth-child(3) .solution-text h3', 'I learned the system, then decided what to simplify'],
-    ['.solution-item:nth-child(3) .solution-text p',
-      'Taking features apart and putting them back together helped me understand what each step did and where time was being spent. I used that understanding to identify redundant tasks and excessive checks. <strong><mark class="copy-highlight">I chose which steps to keep and which to cut</mark></strong>, then directed changes to balance speed and quality.'],
-    ['.solution-item:nth-child(3) .decision-flow__step:nth-child(1)', 'Find the slow steps'],
-    ['.solution-item:nth-child(3) .decision-flow__step:nth-child(2)', 'Reduce duplicate work and checks'],
-
-    ['#chapter7', 'What I learned through trial and error'],
-    ['.lesson-entry:nth-child(1) .lesson-label strong', 'Tool choices'],
-    ['.lesson-entry:nth-child(1) h3', 'Working with free AI models'],
-    ['.lesson-entry:nth-child(1) p',
-      'Using OpenCode, OpenRouter and other providers, I learned to find and use free language models from different sources. I tested models, compared their quality and speed, and learned to manage costs based on the task.'],
-    ['.lesson-entry:nth-child(2) .lesson-label strong', 'Problem breakdown'],
-    ['.lesson-entry:nth-child(2) h3', 'When “just fix it” failed, I broke the problem down'],
-    ['.lesson-entry:nth-child(2) p',
-      'When I isolated and updated one problem area instead of changing everything at once, it became easier to see what caused the failure and whether the fix worked. I realized this way of breaking a difficult problem into smaller tests applies well beyond vibe coding.'],
-    ['.lesson-entry:nth-child(3) .lesson-label strong', 'Hands-on testing'],
-    ['.lesson-entry:nth-child(3) h3', 'Testing it myself made the difference'],
-    ['.lesson-entry:nth-child(3) p',
-      'I tested each updated feature and checked that previously working features still behaved as expected. Repeatedly investigating failures taught me where to look and what to retest. I continue to improve my QA skills with each iteration.'],
-    ['.pm-takeaway h3', 'Being a PM meant defining exactly what needed to change'],
-    ['.pm-takeaway p:nth-of-type(1)',
-      'My role was to turn the issues I found while using the product into actionable changes. Saying “the photos look wrong” was too vague. I had to specify which photos were needed, where the problem began and how to verify that the fix worked. <strong>Defining the problem, limiting the scope and validating the result</strong> shaped the development direction.'],
-    ['.pm-takeaway p:nth-of-type(2)',
-      'Choosing tools meant balancing quality, speed and cost. When something failed, I needed to start with the highest-impact issues. I learned that planning and testing belong together. I want to keep <strong>using the product, narrowing down problems and verifying fixes in short cycles</strong> as I build and improve products.'],
-    ['.project-reflection p:nth-child(1)',
-      '<em>For better or worse, AI still cannot do everything with a single “just do it” prompt.</em>'],
-    ['.project-reflection p:nth-child(2)',
-      '<em>More precisely, the clearer I am about what I want, the more likely I am to get a useful result.</em>'],
-    ['.project-reflection p:nth-child(3)',
-      '<em>Of course, the same prompt can produce different results, so some luck is involved. The best way to rely on it less is to know what I want, test the output myself and check what actually works.</em>'],
-    ['.gallery-caption', 'Examples of finished Instagram carousel slides'],
-    ['.result-gallery figure:nth-child(1) figcaption', '01 Cover'],
-    ['.result-gallery figure:nth-child(2) figcaption', '02 Restaurant feature'],
-    ['.result-gallery figure:nth-child(3) figcaption', '03 Restaurant feature'],
-    ['nav[data-project-navigation] > a:not(.project-list-link)', 'Kokochizu ↗'],
-    ['nav[data-project-navigation] .project-list-link', 'Back to projects ↗']
-  ];
+  [
+    ".detail-nav .back-link:first-child",
+    "← All projects"
+  ],
+  [
+    ".result-gallery figure:nth-child(1) figcaption",
+    "01 Cover"
+  ],
+  [
+    ".result-gallery figure:nth-child(2) figcaption",
+    "02 Restaurant feature"
+  ],
+  [
+    ".result-gallery figure:nth-child(3) figcaption",
+    "03 Restaurant feature"
+  ],
+  [
+    "nav[data-project-navigation] > a:not(.project-list-link)",
+    "Kokochizu ↗"
+  ],
+  [
+    "nav[data-project-navigation] .project-list-link",
+    "Back to projects ↗"
+  ],
+  [
+    ".problem-column",
+    "Problem"
+  ],
+  [
+    ".solution-column",
+    "Solution"
+  ],
+  [
+    "#chapter3",
+    "Workflow"
+  ],
+  [
+    ".user-flow__item:nth-child(1) .user-flow__title",
+    "Discover"
+  ],
+  [
+    ".user-flow__item:nth-child(1) .user-flow__description",
+    "Find open restaurants via Naver and Kakao Maps."
+  ],
+  [
+    ".user-flow__item:nth-child(2) .user-flow__title",
+    "Select"
+  ],
+  [
+    ".user-flow__item:nth-child(2) .user-flow__description",
+    "Choose from 4–6 candidates."
+  ],
+  [
+    ".user-flow__item:nth-child(3) .user-flow__title",
+    "Generate"
+  ],
+  [
+    ".user-flow__item:nth-child(3) .user-flow__description",
+    "Create Japanese slides from photos and restaurant details."
+  ],
+  [
+    ".user-flow__item:nth-child(4) .user-flow__title",
+    "Publish"
+  ],
+  [
+    ".user-flow__item:nth-child(4) .user-flow__description",
+    "Approve and publish via Make.com and the Meta API."
+  ],
+  [
+    ".editorial-decision:nth-child(1) .decision-problem p",
+    "Collected photos included unrelated images."
+  ],
+  [
+    ".editorial-decision:nth-child(1) .decision-action p",
+    "Isolated and tested photo selection before reintegrating fixes."
+  ],
+  [
+    ".editorial-decision:nth-child(1) .decision-problem .decision-mobile-label",
+    "Problem"
+  ],
+  [
+    ".editorial-decision:nth-child(1) .decision-action .decision-mobile-label",
+    "Solution"
+  ],
+  [
+    ".editorial-decision:nth-child(2) .decision-problem p",
+    "Japanese descriptions lacked restaurant-specific details."
+  ],
+  [
+    ".editorial-decision:nth-child(2) .decision-action p",
+    "Compared drafts using researched inputs and made reusable templates."
+  ],
+  [
+    ".editorial-decision:nth-child(2) .decision-problem .decision-mobile-label",
+    "Problem"
+  ],
+  [
+    ".editorial-decision:nth-child(2) .decision-action .decision-mobile-label",
+    "Solution"
+  ],
+  [
+    ".editorial-decision:nth-child(3) .decision-problem p",
+    "Repeated checks slowed runs and broke working features."
+  ],
+  [
+    ".editorial-decision:nth-child(3) .decision-action p",
+    "Identified bottlenecks and removed redundant checks."
+  ],
+  [
+    ".editorial-decision:nth-child(3) .decision-problem .decision-mobile-label",
+    "Problem"
+  ],
+  [
+    ".editorial-decision:nth-child(3) .decision-action .decision-mobile-label",
+    "Solution"
+  ]
+];
 
   const englishAttrs = [
-    ['.header-brand', 'aria-label', 'Go to portfolio home'],
-    ['.detail-nav', 'aria-label', 'Main navigation'],
-    ['.project-facts', 'aria-label', 'Project details'],
-    ['.project-facts__link', 'aria-label', 'Open the live service in a new tab'],
-    ['.hero-visual > img', 'alt', 'Screenshot of the Instagram Card Agent service'],
-    ['.user-flow', 'aria-label', 'Four steps for creating Instagram carousel posts'],
-    ['.candidate-demo', 'aria-label', 'Looping animation of restaurant candidate search results'],
-    ['.candidate-demo > img', 'alt', 'Screenshot of restaurant candidates returned by the search'],
-    ['.process-media figure:nth-child(2) img', 'alt', 'Cover slide for a carousel about restaurants in Seomyeon, Busan'],
-    ['.problem-card:nth-child(1) .problem-icon', 'aria-label', 'Photo mismatch'],
-    ['.problem-card:nth-child(2) .problem-icon', 'aria-label', 'Japanese copy quality issue'],
-    ['.problem-card:nth-child(3) .problem-icon', 'aria-label', 'Repeated validation failures'],
-    ['.solution-list', 'aria-label', 'Three changes to my development process'],
-    ['.solution-item:nth-child(1) .decision-visual', 'aria-label', 'Isolate and fix a failing feature, test it, then reintegrate it'],
-    ['.solution-item:nth-child(2) .decision-visual', 'aria-label', 'Write from researched sources and turn successful structures into templates'],
-    ['.solution-item:nth-child(3) .decision-visual', 'aria-label', 'Identify slow steps and reduce redundant work and checks'],
-    ['.lesson-journal', 'aria-label', 'Three lessons from building and using the product'],
-    ['.result-gallery', 'aria-label', 'Three generated Instagram carousel slides'],
-    ['.result-gallery figure:nth-child(1) img', 'alt', 'Cover slide about restaurants in Seomyeon, Busan'],
-    ['.result-gallery figure:nth-child(2) img', 'alt', 'First restaurant feature slide from Seomyeon, Busan'],
-    ['.result-gallery figure:nth-child(3) img', 'alt', 'Second restaurant feature slide from Seomyeon, Busan'],
-    ['nav[data-project-navigation]', 'aria-label', 'Other projects']
-  ];
+  [
+    ".header-brand",
+    "aria-label",
+    "Go to portfolio home"
+  ],
+  [
+    ".detail-nav",
+    "aria-label",
+    "Main navigation"
+  ],
+  [
+    ".hero-visual > img",
+    "alt",
+    "Screenshot of the Instagram Card Agent service"
+  ],
+  [
+    ".user-flow",
+    "aria-label",
+    "Four steps for creating Instagram carousel posts"
+  ],
+  [
+    ".result-gallery",
+    "aria-label",
+    "Three generated Instagram carousel slides"
+  ],
+  [
+    ".result-gallery figure:nth-child(1) img",
+    "alt",
+    "Cover slide about restaurants in Seomyeon, Busan"
+  ],
+  [
+    ".result-gallery figure:nth-child(2) img",
+    "alt",
+    "First restaurant feature slide from Seomyeon, Busan"
+  ],
+  [
+    ".result-gallery figure:nth-child(3) img",
+    "alt",
+    "Second restaurant feature slide from Seomyeon, Busan"
+  ],
+  [
+    "nav[data-project-navigation]",
+    "aria-label",
+    "Other projects"
+  ],
+  [
+    ".editorial-decisions",
+    "aria-label",
+    "Problems and solutions"
+  ]
+];
 
   const missing = [];
   const htmlTargets = englishHTML.map(([selector, english]) => {
@@ -1546,7 +1775,7 @@
       else if (ko === null) el.removeAttribute(attribute);
       else el.setAttribute(attribute, ko);
     });
-    document.title = english ? 'Instagram Card Agent | Portfolio' : '포트폴리오';
+    document.title = english ? 'Instagram Card Agent | Dongho Park Portfolio' : 'Instagram Card Agent | 박동호 포트폴리오';
     toggle.setAttribute('aria-label', english ? 'Switch to Korean' : 'Switch to English');
     toggle.setAttribute('title', english ? 'Switch to Korean' : 'Switch to English');
     toggle.setAttribute('aria-pressed', String(english));
@@ -1608,6 +1837,39 @@
       });
     })();
   </script>
+  
+<script id="detail-language-routing">(()=>{const projects=["law-project","kol-scout","instagram-card-agent","kokochizu","tonament","chiklink","ownerbe"];const sync=()=>{const lang=document.documentElement.lang;for(const a of document.querySelectorAll("a[href]")){const u=new URL(a.href,location.href);if(u.origin!==location.origin)continue;const key=u.pathname.replace(/^\/eng(?=\/|$)/,"").replace(/^\/|\/$/g,"").replace(/\.html$/,"");if(projects.includes(key)){u.pathname=(lang==="en"?"/eng/":"/")+key;a.href=u.pathname+u.search+u.hash;}else if(key===""||key==="index"){u.pathname="/eng/";u.searchParams.set("lang",lang);a.href=u.pathname+u.search+u.hash;}}};const init=()=>{sync();new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();})();</script>
 
+<script id="ig-routing-script">
+(()=>{const c=document.querySelector('.ig-canvas'),s=c?.querySelector('.ig-wires');if(!s)return;
+const draw=()=>{const b=c.getBoundingClientRect();if(!b.width||!b.height)return;
+const pos=id=>{const r=document.getElementById(id).getBoundingClientRect();return {x:r.left-b.left,y:r.top-b.top,w:r.width,h:r.height}};
+const p=pos('ig-trigger'),g=pos('ig-generate'),q=pos('ig-condition'),a=pos('ig-make'),z=pos('ig-publish'),h=pos('ig-hold'),yes=pos('ig-yes'),no=pos('ig-no');
+const mid=r=>r.y+r.h/2, bottom=r=>r.y+r.h, center=r=>r.x+r.w/2;
+const path=(d,end=false)=>'<path d="'+d+'"'+(end?' marker-end="url(#ig-arrow)"':'')+'/>';
+const trunk=p.x+14, branch=q.x+8, r=6;
+const join=(x,y,ex,ey)=>'M '+x+' '+y+' V '+(ey-r)+' Q '+x+' '+ey+' '+(x+r)+' '+ey+' H '+ex;
+const row=(from,label,target)=>path('M '+from+' '+mid(target)+' H '+(label.x-2))+path('M '+(label.x+label.w+2)+' '+mid(target)+' H '+(target.x-4),true);
+s.setAttribute('viewBox','0 0 '+b.width+' '+b.height);
+s.innerHTML='<defs><marker id="ig-arrow" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="10" refX="7" refY="5" orient="auto"><path d="M2 2 L7 5 L2 8"/></marker></defs>'+
+path(join(trunk,bottom(p),g.x-4,mid(g)),true)+
+path('M '+(g.x+14)+' '+bottom(g)+' V '+(q.y-4),true)+
+path('M '+branch+' '+bottom(q)+' V '+(mid(h)-r)+' Q '+branch+' '+mid(h)+' '+(branch+r)+' '+mid(h)+' H '+(no.x-2))+
+row(branch,yes,a)+path('M '+(no.x+no.w+2)+' '+mid(h)+' H '+(h.x-4),true)+
+(z.x>a.x+a.w?path('M '+(a.x+a.w+4)+' '+mid(a)+' H '+(z.x-4),true):path('M '+center(a)+' '+(bottom(a)+3)+' V '+(z.y-4),true));
+};new ResizeObserver(draw).observe(c);new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['lang','data-theme']});document.fonts?.ready.then(draw);window.addEventListener('resize',draw);draw();})();
+</script>
+<script id="portfolio-language-position">(()=>{const key='portfolio-language-position-v1';const main=()=>document.querySelector('main')||document.querySelector('.page')||document.body;
+const candidates=()=>[...main().querySelectorAll('h1,h2,h3,h4,p,figure,section,article,[data-case-copy]')].filter(e=>{const r=e.getBoundingClientRect();return r.height>0&&r.width>0&&getComputedStyle(e).visibility!=='hidden'});
+const sections=()=>[...main().querySelectorAll('section')].filter(e=>e.getBoundingClientRect().height>0);
+const route=u=>u.pathname.replace(/\/index\.html$/,'/').replace(/\.html$/,'').replace(/\/$/,'')||'/';
+function capture(){const y=Math.min(115,innerHeight*.2),all=candidates();const leaves=all.filter(e=>!e.matches("section,article,figure"));const near=leaves.filter(e=>Math.abs(e.getBoundingClientRect().top-y)<=36).sort((a,b)=>Math.abs(a.getBoundingClientRect().top-y)-Math.abs(b.getBoundingClientRect().top-y));const hit=near[0]||leaves.filter(e=>{const r=e.getBoundingClientRect();return r.top<=y&&r.bottom>y}).sort((a,b)=>a.getBoundingClientRect().height-b.getBoundingClientRect().height)[0]||leaves.find(e=>e.getBoundingClientRect().top>=y)||all.find(e=>e.getBoundingClientRect().top>=y);if(!hit)return {y:scrollY};const r=hit.getBoundingClientRect(),s=hit.closest('section'),sr=s?.getBoundingClientRect();return {id:hit.id||null,copy:hit.dataset.caseCopy||null,tag:hit.tagName,index:all.filter(e=>e.tagName===hit.tagName).indexOf(hit),sectionId:s?.id||null,sectionLabel:s?.getAttribute('aria-labelledby')||null,sectionIndex:sections().indexOf(s),localIndex:s?[...s.querySelectorAll(hit.tagName)].indexOf(hit):-1,offset:r.top,ratio:sr?Math.max(0,Math.min(1,(y-sr.top)/sr.height)):0,probe:y,y:scrollY};}
+function restore(a){const all=candidates(),ss=sections();let s=(a.sectionId&&document.getElementById(a.sectionId))||ss.find(e=>a.sectionLabel&&e.getAttribute('aria-labelledby')===a.sectionLabel)||ss[a.sectionIndex];let e=(a.id&&document.getElementById(a.id))||all.find(e=>a.copy&&e.dataset.caseCopy===a.copy);if(!e&&s&&a.localIndex>=0)e=s.querySelectorAll(a.tag)[a.localIndex];let top=e?scrollY+e.getBoundingClientRect().top-a.offset:s?scrollY+s.getBoundingClientRect().top+s.getBoundingClientRect().height*a.ratio-a.probe:a.y;window.scrollTo({top:Math.max(0,top),behavior:'instant'});}
+document.addEventListener('click',ev=>{const link=ev.target.closest('a[data-detail-lang]'),button=ev.target.closest('[data-home-lang],button#language-switch');if(ev.button!==0||ev.metaKey||ev.ctrlKey||ev.altKey||ev.shiftKey)return;if(link&&link.getAttribute('aria-current')!=='true'){try{sessionStorage.setItem(key,JSON.stringify({target:route(new URL(link.href)),time:Date.now(),anchor:capture()}));}catch(_){} }else if(button&&(button.id==='language-switch'||button.getAttribute('aria-pressed')!=='true')){const a=capture();requestAnimationFrame(()=>restore(a));}},true);
+let saved;try{saved=JSON.parse(sessionStorage.getItem(key)||'null');if(saved&&saved.target===route(location)){sessionStorage.removeItem(key)}else saved=null;}catch(_){}if(saved&&Date.now()-saved.time<30000){history.scrollRestoration='manual';let cancelled=false;const cancel=()=>{cancelled=true};for(const type of ['wheel','touchstart','pointerdown','keydown'])window.addEventListener(type,cancel,{once:true,passive:true});const run=()=>{if(!cancelled)restore(saved.anchor)};requestAnimationFrame(run);if(document.fonts)document.fonts.ready.then(()=>requestAnimationFrame(run));window.addEventListener('load',()=>requestAnimationFrame(run),{once:true});}})();</script>
+
+
+<script id="project-top-language">(()=>{const root=document.documentElement;function sync(){const lang=root.lang==="en"?"en":"ko";document.querySelectorAll("[data-pt-en]").forEach(e=>e.textContent=e.getAttribute("data-pt-"+lang));}sync();new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:["lang"]});})();</script>
+<script id="igs-beam-script">(()=>{const g=document.querySelector('.igs-beam-grid');if(!g)return;const s=g.querySelector('.igs-beam-lines'),h=g.querySelector('.igs-hub'),cols=g.querySelectorAll('.igs-col');function update(){if(!g.clientWidth||getComputedStyle(s).display==='none')return;const a=g.getBoundingClientRect(),b=h.getBoundingClientRect();s.setAttribute('viewBox','0 0 '+a.width+' '+a.height);const paths=s.querySelectorAll('path'),y=r=>r.top-a.top+r.height/2;let i=0;for(const [j,col] of [...cols].entries())for(const n of col.querySelectorAll('.igs-node')){const c=n.getBoundingClientRect();const x1=j?b.right-a.left:c.right-a.left,x2=j?c.left-a.left:b.left-a.left,y1=j?y(b):y(c),y2=j?y(c):y(b),dx=(x2-x1)*.52;const d='M'+x1+' '+y1+' C'+(x1+dx)+' '+y1+' '+(x2-dx)+' '+y2+' '+x2+' '+y2;paths[i++].setAttribute('d',d);paths[i++].setAttribute('d',d)}}new ResizeObserver(update).observe(g);new ResizeObserver(update).observe(h);document.fonts.ready.then(update);new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang','data-theme']});update()})();</script>
 </body>
 </html>

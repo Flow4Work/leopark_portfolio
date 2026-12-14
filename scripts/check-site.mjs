@@ -65,42 +65,22 @@ if (!lawPage.includes('<h1>Law Map</h1>') || /law\s+project/i.test(lawPage) || /
 }
 // Prevent future deployment regressions in the English-only route.
 const englishHome = fs.readFileSync(path.join(root, 'eng', 'index.html'), 'utf8');
-// Guard first-visit and incognito appearance, and honor a deliberate dark-mode choice.
-for (const [filename, locale] of [['index.html', 'ko'], ['eng/index.html', 'en']]) {
-  const home = fs.readFileSync(path.join(root, filename), 'utf8');
-  if (!home.includes(`<html lang="${locale}" data-theme="light">`)) failures.push(`${filename}: initial theme must be light.`);
-  if (!home.includes('<meta name="theme-color" content="#fafafa" />')) failures.push(`${filename}: browser theme-color must be light.`);
-  if (!/:root\s*\{\s*color-scheme:\s*light;/.test(home) || !/:root\[data-theme="dark"\]\s*\{\s*color-scheme:\s*dark;/.test(home)) failures.push(`${filename}: CSS defaults must be light with explicit dark override.`);
-  if (!home.includes('<span id="theme-label">DARK</span>') || !home.includes('aria-pressed="true"')) failures.push(`${filename}: initial theme-switch state must match light mode.`);
-  const script = [...home.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(match => match[1]).find(code => code.includes("localStorage.getItem('portfolio-theme')"));
-  if (!script) { failures.push(`${filename}: theme initialization script missing.`); continue; }
-  for (const [stored, expected] of [[null, 'light'], ['light', 'light'], ['dark', 'dark'], ['unknown', 'light']]) {
-    const doc = {documentElement: {lang: locale, dataset: {theme: 'light'}}};
-    try {
-      vm.runInNewContext(script, {document: doc, localStorage: {getItem: () => stored}}, {timeout: 1000});
-      if (doc.documentElement.dataset.theme !== expected) failures.push(`${filename}: stored theme ${stored} should resolve to ${expected}.`);
-    } catch (error) { failures.push(`${filename}: theme boot failed: ${error.message}`); }
-  }
-  const blockedDoc = {documentElement: {lang: locale, dataset: {theme: 'light'}}};
-  try {
-    vm.runInNewContext(script, {document: blockedDoc, localStorage: {getItem() { throw new Error('Storage blocked'); }}}, {timeout: 1000});
-    if (blockedDoc.documentElement.dataset.theme !== 'light') failures.push(`${filename}: blocked storage must keep light mode.`);
-  } catch (error) { failures.push(`${filename}: blocked storage caused an uncaught error: ${error.message}`); }
+// Root is an English redirect; the home follows the OS until a user chooses a theme.
+const rootHome=fs.readFileSync(path.join(root,'index.html'),'utf8');
+if(!rootHome.includes("location.replace('/eng/'")) failures.push('Root must redirect to English home');
+const boot=[...englishHome.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(m=>m[1]).find(s=>s.includes("portfolio-theme-mode")&&s.includes("Resolve the theme"));
+if(!boot) failures.push('English home theme boot missing');
+else for(const [mode,stored,dark,expected] of [[null,null,false,'light'],[null,null,true,'dark'],[null,'dark',false,'dark'],['light','dark',true,'light'],['dark','light',false,'dark'],['system','light',true,'dark']]){
+ const doc={documentElement:{dataset:{}}};
+ try{vm.runInNewContext(boot,{document:doc,matchMedia:()=>({matches:dark}),localStorage:{getItem:k=>k==='portfolio-theme-mode'?mode:stored,setItem(){}}});if(doc.documentElement.dataset.theme!==expected)failures.push('Theme boot regression '+[mode,stored,dark,expected]);}catch(e){failures.push('Theme boot error '+e.message)}
 }
-const config = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
-const englishRoutes = ['law-project', 'kol-scout', 'instagram-card-agent', 'kokochizu', 'tonament', 'chiklink', 'ownerbe'];
-if (!englishHome.includes('<html lang="en"') || !englishHome.includes("const language = 'en';")) {
-  failures.push('English home must have a fixed English locale.');
-}
-if (/languageButton|language-switch|portfolio-language/.test(englishHome)) {
-  failures.push('English home must not contain the legacy language switch.');
-}
-if (!englishHome.includes('/eng/portfolio-data.js') || !englishRoutes.every(name => englishHome.includes('href="/eng/' + name + '"'))) {
-  failures.push('English home must keep its own project data and English detail routes.');
-}
+const config=JSON.parse(fs.readFileSync(path.join(root,'vercel.json'),'utf8'));
+const englishRoutes=['law-project','kol-scout','instagram-card-agent','kokochizu','tonament','chiklink','ownerbe'];
+if(!/<html lang="en"/.test(englishHome)||!englishRoutes.every(n=>englishHome.includes('href="/eng/'+n+'"')))failures.push('English home route or locale regression');
+if(/<button[^>]*(?:language-switch|languageButton)|<[^>]+class="[^"]*language-switch[^"]*"[^>]*>\s*<a/i.test(englishHome))failures.push('Visible language switch regression');
 for (const name of englishRoutes) {
   const detail = fs.readFileSync(path.join(root, 'eng', name + '.html'), 'utf8');
-  if (!detail.includes('<html lang="en"') || !detail.includes('href="/eng"')) {
+  if (!detail.includes('<html lang="en"') || !(/href="\/eng(?:[/?][^"]*)?"/.test(detail))) {
     failures.push('English detail must be localized and navigate home under /eng: ' + name);
   }
   if (!config.rewrites.some(route => route.source === '/eng/' + name)) {

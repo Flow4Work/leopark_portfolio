@@ -300,7 +300,7 @@ window.TONAMENT_EN_ATTRS = {
     attributes.forEach(({element, key, original, english}) => {
       element.setAttribute(key, isEnglish ? english : original);
     });
-    document.title = isEnglish ? 'Tonament | Leo Park Portfolio' : originalTitle;
+    document.title = isEnglish ? 'Tonament | Dongho Park Portfolio' : originalTitle;
     if (description) description.content = isEnglish
       ? 'Tonament, a Telegram voting and rewards mini app. Product leadership across design, development, GA4 analysis, A/B testing, and partnerships with 79 mini apps.'
       : originalDescription;
