@@ -825,7 +825,69 @@ main .ks-impact .ks-impact-stat>span,main .ks-impact .ks-impact-detail .body-cop
   html body .sticky-site-nav :is(.theme-switch,#theme-switch) {min-width:60px;padding-inline:7px}
 }
 </style>
-</head>
+<style id="scout-agent-visuals-v2">
+.sat-scene,.saw-scene{--av-panel:#fff;--av-fill:#f6f6f7;--av-edge:#e9e9eb;--av-inset:#ededf0;--av-text:#222326;--av-muted:#686b72;--av-line:#c1d6ec;--av-accent:#3782ce;--av-active:#edf5fd;--av-done:#eaf2fa;--av-port:#9fbfdf;color:var(--av-text);margin:26px 0 0;font-size:12px;line-height:1.45;box-sizing:border-box}
+:root[data-theme="dark"] :is(.sat-scene,.saw-scene){--av-panel:#191a1c;--av-fill:#222326;--av-edge:#323438;--av-inset:#292b2e;--av-text:#eeeef0;--av-muted:#b2b5bd;--av-line:#425b77;--av-accent:#83b9f5;--av-active:#23364b;--av-done:#233447;--av-port:#6b8eaf}
+.sat-scene *,.saw-scene *{box-sizing:border-box}
+.sat-scene{display:flex;justify-content:center;padding:5px 0}
+.sat-card{width:min(100%,400px);border:1px solid var(--av-edge);border-radius:10px;background:var(--av-panel);padding:11px 12px;box-shadow:0 1px 3px #00000005}
+.sat-top,.sat-tools,.sat-switch,.saw-head{display:flex;align-items:center}
+.sat-top{justify-content:space-between;gap:8px;margin-bottom:9px}.sat-title{font-weight:650;font-size:12px}
+.sat-tools{gap:5px}.sat-switch{background:var(--av-fill);border-radius:6px;padding:2px;gap:2px}
+.sat-switch button,.sat-replay{border:0;background:transparent;color:var(--av-muted);font:inherit;cursor:pointer;padding:3px 7px;border-radius:4px;line-height:1.3}
+.sat-switch button[aria-pressed="true"]{background:var(--av-panel);color:var(--av-text);box-shadow:0 0 0 1px var(--av-edge)}
+.sat-replay{display:grid;place-items:center;width:22px;height:22px;padding:4px;flex:none}
+.sat-replay:hover{background:var(--av-fill)}.sat-replay:focus-visible,.sat-switch button:focus-visible{outline:2px solid var(--av-accent);outline-offset:2px}
+.sat-replay img,.sat-icon{width:14px;height:14px;object-fit:contain;flex:none}
+.sat-body{position:relative}.sat-wire,.saw-wire{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}
+.sat-wire{z-index:0}.sat-steps{position:relative;list-style:none!important;padding:0!important;margin:0!important;display:grid;gap:0}
+.sat-steps>li{display:grid;grid-template-columns:16px 14px minmax(0,1fr) auto;align-items:center;gap:7px;min-height:27px;position:relative;padding:0!important;margin:0!important;color:var(--av-muted);font-size:12px;line-height:1.35}
+.sat-steps>li::before,.sat-steps>li::after{content:none!important}.sat-steps>li::marker{content:""}
+.sat-dot{display:grid;place-items:center;width:16px;height:16px;position:relative;z-index:1;color:var(--av-port)}
+.sat-dot svg{width:15px;height:15px;display:block;overflow:visible}
+.sat-steps>li[data-state="done"] .sat-dot{color:var(--av-accent)}
+.sat-steps>li[data-state="active"]{color:var(--av-text)}
+.sat-steps>li[data-state="active"] .sat-dot{color:var(--av-accent)}
+.sat-arc{transform-origin:center;animation:sat-spin 900ms linear infinite}
+.sat-check{stroke-dasharray:1;stroke-dashoffset:0;animation:sat-draw 360ms ease-out both}
+@keyframes sat-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes sat-spin{to{transform:rotate(360deg)}}
+.sat-steps>li.sat-branch{grid-template-columns:16px minmax(0,1fr) auto;padding-left:15px!important;min-height:23px;font-size:11px}
+.sat-branch .sat-dot svg{width:7px;height:7px}.sat-branch .sat-label{grid-column:2}
+.sat-meta{color:var(--av-muted);font-size:11px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sat-status{color:var(--av-accent);background:var(--av-active);border-radius:4px;padding:2px 6px}
+.sat-wire path,.saw-wire path{fill:none;stroke:var(--av-line);stroke-width:1;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.sat-wire .wire-done{stroke:var(--av-accent);opacity:.75}.sat-wire .wire-glow,.saw-wire .wire-glow{stroke:var(--av-accent);stroke-width:1.6;stroke-dasharray:14 100;animation:av-flow 700ms linear infinite}
+.sat-wire .wire-glow{animation-duration:2400ms}.saw-wire .wire-glow{filter:drop-shadow(0 0 2px var(--av-accent))}
+@keyframes av-flow{from{stroke-dashoffset:15}to{stroke-dashoffset:-100}}
+.saw-scene{position:relative;max-width:760px;margin-left:auto;margin-right:auto;padding:4px 0}
+.saw-top,.saw-bottom{display:grid;gap:24px;position:relative;align-items:center;z-index:1}
+.saw-top{grid-template-columns:minmax(0,1fr) minmax(0,1.44fr) minmax(0,1fr)}
+.saw-bottom{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;margin-top:55px;gap:14px}
+.saw-card{position:relative;min-width:0;border:1px solid var(--av-edge);border-radius:10px;background:var(--av-panel);padding:11px 12px;box-shadow:0 1px 3px #00000006}
+.saw-head{gap:8px;min-height:28px;align-items:center}.saw-titlewrap{display:flex;flex:1;min-width:0;flex-direction:column;gap:0}
+.saw-title{font-weight:650;font-size:12px;line-height:1.3;overflow-wrap:normal}.saw-sub{font-size:10.5px;color:var(--av-muted);line-height:1.4}
+.saw-iconbox{width:25px;height:25px;display:grid;place-items:center;flex:none;border-radius:7px;background:var(--av-panel);border:1px solid var(--av-inset);box-shadow:0 1px 2px #00000004}
+.saw-iconbox img{width:16px;height:16px;object-fit:contain}.saw-head .sat-replay{margin-left:0;width:18px;height:18px;padding:3px}
+.saw-inset{margin-top:8px;padding:8px 9px;border:1px solid var(--av-inset);border-radius:7px;background:var(--av-fill);font-size:11.5px;line-height:1.45}
+.saw-request{min-height:65px;display:flex;align-items:center}
+.saw-activity{display:grid;gap:6px;padding:8px}
+.saw-activity>div{display:grid;grid-template-columns:12px minmax(0,1fr) 13px;gap:5px;align-items:center;color:var(--av-muted);font-size:11px;line-height:1.35}
+.saw-activity>div[data-state="active"]{color:var(--av-text)}
+.saw-activity>div>img,.saw-records img{width:13px;height:13px;object-fit:contain}
+.saw-mark{display:grid;place-items:center;color:var(--av-accent);width:12px;height:12px}.saw-mark svg{width:12px;height:12px}
+.saw-records{display:grid;gap:7px;margin-top:9px;font-size:11px;color:var(--av-muted)}
+.saw-records>div{display:flex;align-items:center;gap:7px}
+.saw-detail{font-size:11px;color:var(--av-muted);line-height:1.45;margin-top:9px}
+.saw-badge{font-size:10px;font-weight:550;padding:2px 5px;border-radius:4px;background:var(--av-fill);color:var(--av-muted);white-space:nowrap;flex:none}
+.saw-badge[data-state="active"]{background:var(--av-active);color:var(--av-accent)}
+.saw-badge[data-state="done"]{background:var(--av-done);color:var(--av-accent)}
+.saw-wire circle{fill:var(--av-panel);stroke:var(--av-port);stroke-width:1.1;vector-effect:non-scaling-stroke}
+.saw-wire circle.port-active{stroke:var(--av-accent);stroke-width:1.4}
+:root[data-theme="dark"] :is(.sat-replay img,.sat-icon:not([alt="Instagram"]),.saw-scout-logo,.saw-db,.saw-records img,.saw-activity img[src*="message-square"],.saw-iconbox img[src*="message-square"]){filter:invert(.86)}
+@media(max-width:760px){.saw-top{gap:15px}.saw-bottom{gap:10px}.saw-card{padding:9px}.saw-head{gap:5px}.saw-iconbox{width:22px;height:22px}.saw-title{font-size:11px}.saw-sub{font-size:10px}}
+@media(max-width:620px){.sat-scene,.saw-scene{margin-top:18px}.sat-card{padding:10px}.sat-steps>li{gap:5px;font-size:11px}.sat-meta{font-size:10px}.saw-scene{max-width:390px}.saw-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}.saw-input{grid-area:1/1}.saw-output{grid-area:1/2}.saw-agent{grid-area:2/1/3/3}.saw-top .saw-card{height:100%}.saw-bottom{grid-template-columns:1fr;margin:25px 0 0 18px;gap:12px}.saw-card{padding:10px}.saw-title{font-size:12px}.saw-detail{margin-top:7px}.saw-inset{padding:7px}.saw-records{font-size:10px}.saw-request{min-height:0}.saw-head{gap:6px}}
+@media(prefers-reduced-motion:reduce){.sat-arc,.sat-check,.sat-wire .wire-glow,.saw-wire .wire-glow{animation:none}}
+</style></head>
 <body>
   <div class="sticky-site-nav">
   <header class="site-header">
@@ -936,10 +998,29 @@ main .ks-impact .ks-impact-stat>span,main .ks-impact .ks-impact-detail .body-cop
   <path d="M18 6 6 18" />
   <path d="m6 6 12 12" />
 </svg>
-</span><span class="scout-beam-label"><span data-case-copy="b04-exclude" data-case-en="Exclude">제외</span></span></div></div></div><div class="kf-part scout-revised-three ks20-search" id="scout-deduplication"><h3><span class="kf-heading-index" aria-hidden="true">03</span><span class="kf-heading-text"><span data-case-copy="ks20-h3" data-case-en="Prioritize searches that uncover new creators">신규 후보 발견을 중심으로 검색 전략 개선</span></span></h3><p class="body-copy"><span data-case-copy="ks20-b3" data-case-en="Repeated searches consumed API calls without expanding the creator pool. Rather than relying on duplicate removal alone, I used the proportion of newly discovered accounts to guide the Taiwan search engine. It switches queries when discovery slows and explores related search terms when results are productive. Tests verified both decisions: 1 new account out of 12 triggered a switch, while 6 out of 10 triggered expansion.">반복 검색으로 이미 수집한 계정에 API 호출이 낭비됐다. 중복 제거에 그치지 않고 신규 계정 발견 비율을 대만 발굴 엔진의 의사결정 기준으로 삼았다. 신규 발견이 줄면 검색어를 전환하고, 발견률이 높으면 관련 검색어로 탐색을 확장하도록 설계했다. 로직 테스트에서 12개 중 1개가 신규일 때 검색 전환, 10개 중 6개가 신규일 때 검색 확장을 확인했다.</span></p></div><div class="kf-part scout-revised-four" id="scout-modular-iteration">
+</span><span class="scout-beam-label"><span data-case-copy="b04-exclude" data-case-en="Exclude">제외</span></span></div></div></div><div class="kf-part scout-revised-three ks20-search" id="scout-deduplication"><h3><span class="kf-heading-index" aria-hidden="true">03</span><span class="kf-heading-text"><span data-case-copy="ks20-h3" data-case-en="Prioritize searches that uncover new creators">신규 후보 발견을 중심으로 검색 전략 개선</span></span></h3><p class="body-copy"><span data-case-copy="ks20-b3" data-case-en="Repeated searches consumed API calls without expanding the creator pool. Rather than relying on duplicate removal alone, I used the proportion of newly discovered accounts to guide the Taiwan search engine. It switches queries when discovery slows and explores related search terms when results are productive. Tests verified both decisions: 1 new account out of 12 triggered a switch, while 6 out of 10 triggered expansion.">반복 검색으로 이미 수집한 계정에 API 호출이 낭비됐다. 중복 제거에 그치지 않고 신규 계정 발견 비율을 대만 발굴 엔진의 의사결정 기준으로 삼았다. 신규 발견이 줄면 검색어를 전환하고, 발견률이 높으면 관련 검색어로 탐색을 확장하도록 설계했다. 로직 테스트에서 12개 중 1개가 신규일 때 검색 전환, 10개 중 6개가 신규일 때 검색 확장을 확인했다.</span></p><div class="sat-scene" id="scout-agent-trail-v1" data-agent-demo="trail" aria-label="Taiwan search controller test replay">
+<div class="sat-card"><div class="sat-top"><span class="sat-title">Search controller</span><div class="sat-tools"><span class="sat-switch" role="group" aria-label="Test case"><button type="button" data-case="low" aria-pressed="true">Switch</button><button type="button" data-case="high" aria-pressed="false">Expand</button></span><button type="button" class="sat-replay" aria-label="Replay search test" title="Replay"><img src="/assets/kol-flow/refresh-cw.svg" alt=""></button></div></div>
+<div class="sat-body"><svg class="sat-wire" aria-hidden="true"></svg><ol class="sat-steps">
+<li data-step="0"><span class="sat-dot"></span><img class="sat-icon" src="/assets/kol-flow/instagram.svg" alt="Instagram"><span class="sat-label">Collect search results</span><span class="sat-meta" data-result="total">12 accounts</span></li>
+<li data-step="1"><span class="sat-dot"></span><img class="sat-icon sat-brand" src="/assets/case-tool-supabase.svg" alt="Supabase"><span class="sat-label">Compare with saved profiles</span><span class="sat-meta" data-result="new">1 new</span></li>
+<li class="sat-branch" data-step="2"><span class="sat-dot"></span><span class="sat-label">New account discovery</span><span class="sat-meta" data-result="ratio">1 / 12</span></li>
+<li data-step="3"><span class="sat-dot"></span><img class="sat-icon" src="/assets/kol-flow/scan-search.svg" alt=""><span class="sat-label" data-result="decision">Switch search query</span><span class="sat-meta sat-status" data-result="state">Switch</span></li>
+</ol></div></div></div></div><div class="kf-part scout-revised-four" id="scout-modular-iteration">
 <h3><span class="kf-heading-index" aria-hidden="true">04</span><span class="kf-heading-text"><span data-case-copy="r-04title" data-case-en="Modularize the product for faster iterations">반복 개선을 위한 기능 모듈화</span></span></h3>
 <p class="body-copy"><span data-case-copy="r-04body" data-case-en="I split the frequently updated features into separate modules and implemented them myself. I could then fix and test each one independently, which helped me make changes faster without disrupting the rest of the product.">자주 업데이트하는 기능을 독립된 모듈로 나눠 직접 개발했다. 변경이 필요한 모듈만 수정하고 테스트할 수 있어, 다른 기능에 영향을 주지 않으면서 더 빠르게 개선할 수 있었다.</span></p>
-<ul class="ks21-bullets"><li><span data-case-copy="ks17-mod-body0" data-case-en="Candidate discovery: if new creators stop appearing, fix and test the search module without changing saved profiles or message drafting.">후보 발굴: 신규 크리에이터 검색이 멈추면 기존 후보 데이터와 메시지 작성 기능은 유지하고 검색 모듈만 수정하고 테스트한다.</span></li><li><span data-case-copy="ks17-mod-body1" data-case-en="Market data: if irrelevant creators enter the list, correct the affected candidate records without changing search or message drafting.">시장별 데이터: 부적합한 후보가 목록에 포함되면 검색과 메시지 작성 기능은 유지하고 해당 후보 데이터만 수정한다.</span></li><li><span data-case-copy="ks17-mod-body2" data-case-en="Outreach drafting: if a proposal uses the wrong profile details, fix and test message generation without rebuilding the search pipeline.">협업 제안 작성: 잘못된 프로필 정보가 제안문에 반영되면 검색 구조는 유지하고 메시지 생성 기능만 수정하고 테스트한다.</span></li></ul></div></div></section>
+<div class="saw-scene" id="scout-agent-workbench-v1" data-agent-demo="bench" aria-label="KOL Scout module architecture replay">
+<svg class="saw-wire" aria-hidden="true"></svg>
+<div class="saw-top">
+ <div class="saw-card saw-input"><div class="saw-head"><span class="saw-iconbox"><img src="/assets/kol-flow/instagram.svg" alt="Instagram"></span><div class="saw-titlewrap"><span class="saw-title">Creator discovery</span></div></div><div class="saw-inset saw-request">Find relevant creators using market-specific criteria.</div></div>
+ <div class="saw-card saw-agent"><div class="saw-head"><span class="saw-iconbox"><img class="saw-scout-logo" src="/assets/kol-scout-favicon-v2.png" alt=""></span><div class="saw-titlewrap"><span class="saw-title">KOL Scout</span><span class="saw-sub">Independent modules</span></div><span class="saw-badge" data-agent-status>Done</span><button type="button" class="sat-replay" aria-label="Replay module flow" title="Replay"><img src="/assets/kol-flow/refresh-cw.svg" alt=""></button></div>
+ <div class="saw-inset saw-activity"><div data-activity="0"><span class="saw-mark"></span><span>Search for creators</span><img src="/assets/kol-flow/instagram.svg" alt=""></div><div data-activity="1"><span class="saw-mark"></span><span>Validate candidate records</span><img class="saw-db" src="/assets/case-tool-supabase.svg" alt=""></div><div data-activity="2"><span class="saw-mark"></span><span>Prepare outreach drafts</span><img src="/assets/kol-flow/message-square-text.svg" alt=""></div></div></div>
+ <div class="saw-card saw-output"><div class="saw-head"><span class="saw-iconbox"><img class="saw-db" src="/assets/case-tool-supabase.svg" alt="Supabase"></span><div class="saw-titlewrap"><span class="saw-title">Creator profiles</span><span class="saw-sub">Market data</span></div></div><div class="saw-records"><div><img src="/assets/kol-flow/database.svg" alt=""><span>Saved candidates</span></div><div><img src="/assets/kol-flow/list-filter.svg" alt=""><span>Screening criteria</span></div><div><img src="/assets/kol-flow/message-square-text.svg" alt=""><span>Proposal drafts</span></div></div></div>
+</div>
+<div class="saw-bottom">
+ <div class="saw-card" data-module="0"><div class="saw-head"><span class="saw-iconbox"><img src="/assets/case-tool-playwright.svg" alt="Playwright"></span><div class="saw-titlewrap"><span class="saw-title">Discovery</span><span class="saw-sub">Search module</span></div><span class="saw-badge" data-module-status>Used</span></div><div class="saw-detail">Fix and test search independently.</div></div>
+ <div class="saw-card" data-module="1"><div class="saw-head"><span class="saw-iconbox"><img class="saw-db" src="/assets/case-tool-supabase.svg" alt="Supabase"></span><div class="saw-titlewrap"><span class="saw-title">Market data</span><span class="saw-sub">Candidate records</span></div><span class="saw-badge" data-module-status>Used</span></div><div class="saw-detail">Correct affected profiles only.</div></div>
+ <div class="saw-card" data-module="2"><div class="saw-head"><span class="saw-iconbox"><img src="/assets/kol-flow/message-square-text.svg" alt=""></span><div class="saw-titlewrap"><span class="saw-title">Outreach drafting</span><span class="saw-sub">Message generation</span></div><span class="saw-badge" data-module-status>Used</span></div><div class="saw-detail">Fix proposal details independently.</div></div>
+</div></div></div></div></section>
 <section class="article-section scout-case-section ks-impact" aria-labelledby="outcome">
 <span class="section-no">04 OUTCOME</span>
 <h2 id="outcome" data-case-copy="impact-title" data-case-en="Turning a solo-built tool into revenue">혼자 개발한 도구를 사업 수익으로 연결</h2>
@@ -1029,5 +1110,31 @@ document.addEventListener('click',ev=>{const link=ev.target.closest('a[data-deta
 let saved;try{saved=JSON.parse(sessionStorage.getItem(key)||'null');if(saved&&saved.target===route(location)){sessionStorage.removeItem(key)}else saved=null;}catch(_){}if(saved&&Date.now()-saved.time<30000){history.scrollRestoration='manual';let cancelled=false;const cancel=()=>{cancelled=true};for(const type of ['wheel','touchstart','pointerdown','keydown'])window.addEventListener(type,cancel,{once:true,passive:true});const run=()=>{if(!cancelled)restore(saved.anchor)};requestAnimationFrame(run);if(document.fonts)document.fonts.ready.then(()=>requestAnimationFrame(run));window.addEventListener('load',()=>requestAnimationFrame(run),{once:true});}})();</script>
 
 <script id="ks2-translation">(()=>{if(document.documentElement.lang==="en")document.querySelectorAll(".ks2-visual [data-case-en]").forEach(x=>x.textContent=x.dataset.caseEn)})();</script>
-</body>
+<script id="scout-agent-visuals-script">
+(()=>{const reduced=matchMedia('(prefers-reduced-motion: reduce)'),trail=document.querySelector('#scout-agent-trail-v1'),bench=document.querySelector('#scout-agent-workbench-v1');if(!trail||!bench)return;
+const ns='http://www.w3.org/2000/svg',steps=[...trail.querySelectorAll('[data-step]')],mods=[...bench.querySelectorAll('[data-module]')],activities=[...bench.querySelectorAll('[data-activity]')];
+let test='low',tt=0,bt=0,trailIndex=4,benchIndex=3;
+const cases={low:['12 accounts','1 new','1 / 12','Switch search query','Switch'],high:['10 accounts','6 new','6 / 10','Expand related queries','Expand']};
+const done='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="var(--av-active)" stroke="none"/><path class="sat-check" d="M5 8.3 7 10.2 11 6" pathLength="1" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>';
+const active='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" stroke="currentColor" stroke-opacity=".23" fill="none"/><circle class="sat-arc" cx="8" cy="8" r="6.2" stroke="currentColor" stroke-dasharray="11 39" stroke-linecap="round" stroke-width="1.4" fill="none"/></svg>';
+const pending='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.8" stroke="var(--av-line)" stroke-width="1.1" fill="var(--av-panel)"/></svg>';
+const subdot='<svg viewBox="0 0 8 8" aria-hidden="true"><circle cx="4" cy="4" r="2.6" fill="var(--av-panel)" stroke="currentColor" stroke-width="1.2"/></svg>';
+function add(svg,tag,attrs){let el=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));svg.append(el);return el}
+function line(svg,d,kind=''){return add(svg,'path',{d,'class':kind,pathLength:'100'})}
+function port(svg,x,y,on){add(svg,'circle',{cx:x,cy:y,r:3,'class':on?'port-active':''})}
+function getRect(el,host){let r=el.getBoundingClientRect(),h=host.getBoundingClientRect();return {x:r.left-h.left,y:r.top-h.top,w:r.width,h:r.height}}
+function point(el,host){let r=getRect(el,host);return [r.x+r.w/2,r.y+r.h/2]}
+function drawTrail(){const host=trail.querySelector('.sat-body'),svg=host.querySelector('svg.sat-wire'),p=steps.map(x=>point(x.querySelector('.sat-dot'),host));svg.replaceChildren();if(!host.clientWidth)return;svg.setAttribute('viewBox','0 0 '+host.clientWidth+' '+host.clientHeight);const [a,b,c,d]=p;line(svg,'M'+a.join(' ')+' V'+d[1]);if(trailIndex>0)line(svg,'M'+a.join(' ')+' V'+(trailIndex>=3?d[1]:b[1]),'wire-done');let branch='M'+b[0]+' '+(b[1]+5)+' C'+b[0]+' '+(b[1]+13)+' '+c[0]+' '+(c[1]-11)+' '+c[0]+' '+c[1];line(svg,branch,trailIndex>2?'wire-done':'');if(trailIndex===2&&!reduced.matches)line(svg,branch,'wire-glow')}
+function drawBench(){const svg=bench.querySelector('.saw-wire'),a=getRect(bench.querySelector('.saw-agent'),bench),l=getRect(bench.querySelector('.saw-input'),bench),r=getRect(bench.querySelector('.saw-output'),bench),m=mods.map(x=>getRect(x,bench));svg.replaceChildren();if(!bench.clientWidth)return;svg.setAttribute('viewBox','0 0 '+bench.clientWidth+' '+bench.clientHeight);const mobile=getComputedStyle(bench.querySelector('.saw-bottom')).gridTemplateColumns.split(' ').length===1;
+function connect(d,p,q,on){line(svg,d);if(on&&!reduced.matches)line(svg,d,'wire-glow');port(svg,...p,on);port(svg,...q,on)}
+if(!mobile){let ay=a.y+a.h/2;let p=[l.x+l.w,l.y+l.h/2],q=[a.x,ay];connect('M'+p.join(' ')+' H'+q[0],p,q,false);p=[a.x+a.w,ay];q=[r.x,r.y+r.h/2];connect('M'+p.join(' ')+' H'+q[0],p,q,false);m.forEach((v,i)=>{let p=[a.x+a.w*[.25,.5,.75][i],a.y+a.h],q=[v.x+v.w/2,v.y],mid=(p[1]+q[1])/2,dir=Math.sign(q[0]-p[0]),rad=Math.min(9,Math.abs(q[0]-p[0])/2);let d=dir?'M'+p.join(' ')+' V'+(mid-rad)+' Q'+p[0]+' '+mid+' '+(p[0]+dir*rad)+' '+mid+' H'+(q[0]-dir*rad)+' Q'+q[0]+' '+mid+' '+q[0]+' '+(mid+rad)+' V'+q[1]:'M'+p.join(' ')+' V'+q[1];connect(d,p,q,benchIndex===i)})}
+else{[l,r].forEach((v,i)=>{let p=[v.x+v.w/2,v.y+v.h],q=[v.x+v.w/2,a.y];connect('M'+p.join(' ')+' V'+q[1],p,q,false)});let p=[a.x+a.w/2,a.y+a.h],x=m[0].x-13,y=p[1]+12;let trunk='M'+p.join(' ')+' V'+(y-5)+' Q'+p[0]+' '+y+' '+(p[0]-5)+' '+y+' H'+(x+5)+' Q'+x+' '+y+' '+x+' '+(y+5);line(svg,trunk+' V'+(m[2].y+m[2].h/2));port(svg,...p,benchIndex<3);m.forEach((v,i)=>{let q=[v.x,v.y+v.h/2];line(svg,'M'+x+' '+q[1]+' H'+q[0]);if(benchIndex===i&&!reduced.matches)line(svg,trunk+' V'+q[1]+' H'+q[0],'wire-glow');port(svg,...q,benchIndex===i)})}}
+function renderTrail(){steps.forEach((el,n)=>{const state=n<trailIndex?'done':n===trailIndex?'active':'pending';el.dataset.state=state;el.querySelector('.sat-dot').innerHTML=n===2?subdot:state==='done'?done:state==='active'?active:pending});drawTrail()}
+function runTrail(){clearTimeout(tt);const vals=cases[test];['total','new','ratio','decision','state'].forEach((k,n)=>trail.querySelector('[data-result="'+k+'"]').textContent=vals[n]);trailIndex=reduced.matches?4:0;renderTrail();function tick(){trailIndex++;renderTrail();if(trailIndex<4)tt=setTimeout(tick,trailIndex===2?1600:780)}if(trailIndex<4)tt=setTimeout(tick,780)}
+function renderBench(){const status=bench.querySelector('[data-agent-status]');status.textContent=benchIndex<3?'Working':'Done';status.dataset.state=benchIndex<3?'active':'done';bench.dataset.playing=String(benchIndex<3);activities.forEach((e,i)=>{let state=i<benchIndex?'done':i===benchIndex?'active':'pending';e.dataset.state=state;e.querySelector('.saw-mark').innerHTML=state==='done'?done:state==='active'?active:pending});mods.forEach((e,i)=>{let state=i<benchIndex?'done':i===benchIndex?'active':'pending';e.classList.toggle('is-active',state==='active');const pill=e.querySelector('[data-module-status]');pill.dataset.state=state;pill.textContent=state==='done'?'Used':state==='active'?'Calling':'Ready'});drawBench()}
+function runBench(){clearTimeout(bt);benchIndex=reduced.matches?3:0;renderBench();function tick(){benchIndex++;renderBench();if(benchIndex<3)bt=setTimeout(tick,1650)}if(benchIndex<3)bt=setTimeout(tick,1650)}
+trail.querySelectorAll('[data-case]').forEach(b=>b.addEventListener('click',()=>{test=b.dataset.case;trail.querySelectorAll('[data-case]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));runTrail()}));trail.querySelector('.sat-replay').addEventListener('click',runTrail);bench.querySelector('.sat-replay').addEventListener('click',runBench);
+renderTrail();renderBench();const ro=new ResizeObserver(()=>{drawTrail();drawBench()});ro.observe(trail);ro.observe(bench);[...bench.querySelectorAll('.saw-card')].forEach(e=>ro.observe(e));document.fonts?.ready.then(()=>{drawTrail();drawBench()});if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target===trail?runTrail():runBench();observer.unobserve(e.target)}}),{threshold:.25});observer.observe(trail);observer.observe(bench)}else{runTrail();runBench()}
+})();
+</script></body>
 </html>
