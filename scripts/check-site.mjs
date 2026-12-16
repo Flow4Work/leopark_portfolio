@@ -25,7 +25,7 @@ function checkReference(raw, base, file) {
   const url = new URL(raw.replaceAll('&amp;', '&'), base);
   if (url.origin !== origin) return;
   // This embedded demo uses client-side page switches, not real portfolio routes.
-  if (['assets/chiklink-demo.html','assets/chiklink-home-preview.html'].includes(file) && ['/my-qr', '/frens', '/frens-2', '/tasks'].includes(url.pathname)) return;
+  if (['assets/chiklink-demo.html','assets/chiklink-home-preview.html','eng/v6094/assets/chiklink-live.html','eng/v6094/case-assets/chiklink-demo.html'].includes(file) && ['/my-qr', '/frens', '/frens-2', '/tasks'].includes(url.pathname)) return;
   checked++;
   if (!existsRoute(url)) failures.push(`${file}: ${raw} resolves to missing ${url.pathname}`);
 }
@@ -68,19 +68,15 @@ const englishHome = fs.readFileSync(path.join(root, 'eng', 'index.html'), 'utf8'
 // Root is Korean; English retains its independent theme and routes.
 const rootHome=fs.readFileSync(path.join(root,'index.html'),'utf8');
 if(!/<html lang="ko"/.test(rootHome)) failures.push('Root must remain Korean');
-const boot=[...englishHome.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(m=>m[1]).find(s=>s.includes("portfolio-theme-mode")&&s.includes("Resolve the theme"));
-if(!boot) failures.push('English home theme boot missing');
-else for(const [mode,stored,dark,expected] of [[null,null,false,'light'],[null,null,true,'dark'],[null,'dark',false,'dark'],['light','dark',true,'light'],['dark','light',false,'dark'],['system','light',true,'dark']]){
- const doc={documentElement:{dataset:{}}};
- try{vm.runInNewContext(boot,{document:doc,matchMedia:()=>({matches:dark}),localStorage:{getItem:k=>k==='portfolio-theme-mode'?mode:stored,setItem(){}}});if(doc.documentElement.dataset.theme!==expected)failures.push('Theme boot regression '+[mode,stored,dark,expected]);}catch(e){failures.push('Theme boot error '+e.message)}
-}
+const englishApp=fs.readFileSync(path.join(root,'eng','v6094','app.js'),'utf8');
 const config=JSON.parse(fs.readFileSync(path.join(root,'vercel.json'),'utf8'));
 const englishRoutes=['law-project','kol-scout','instagram-card-agent','kokochizu','tonament','chiklink','ownerbe'];
-if(!/<html lang="en"/.test(englishHome)||!englishRoutes.every(n=>englishHome.includes('href="/eng/'+n+'"')))failures.push('English home route or locale regression');
+const visibleRoutes=['kol-scout','tonament','ownerbe','chiklink','instagram-card-agent','law-project'];
+if(!/<html lang="en"/.test(englishHome)||!englishHome.includes('/eng/v6094/app.js')||!englishHome.includes('/portfolio-activity.js')||!englishHome.includes('id="rail"')||!englishApp.includes(visibleRoutes.map(n=>"'"+n+"'").join(','))||!englishApp.includes('work-card-link')||!englishApp.includes('data-project')) failures.push('English home layout, order or tracking regression');
 if(/<button[^>]*(?:language-switch|languageButton)|<[^>]+class="[^"]*language-switch[^"]*"[^>]*>\s*<a/i.test(englishHome))failures.push('Visible language switch regression');
 for (const name of englishRoutes) {
   const detail = fs.readFileSync(path.join(root, 'eng', name + '.html'), 'utf8');
-  if (!detail.includes('<html lang="en"') || !(/href="\/eng(?:[/?][^"]*)?"/.test(detail))) {
+  if (!detail.includes('<html lang="en"') || !(/href="\/eng(?:[/?#][^"]*)?"/.test(detail))) {
     failures.push('English detail must be localized and navigate home under /eng: ' + name);
   }
   if (!config.rewrites.some(route => route.source === '/eng/' + name)) {

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="description" content="Influencer Scout">
+<title>Influencer Scout</title>
+<link rel="icon" type="image/png" href="/eng/v6094/assets/scout-real/scout-eagle.png">
+<link rel="preload" as="image" href="/eng/v6094/assets/scout-real/scout-eagle.png">
+
+
+
+
+<link rel="stylesheet" href="/eng/v6094/assets/scout-real/styles.css"><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src 'self' data:; object-src 'none'; base-uri 'self'"><style>html,body{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}.live-notice{display:none!important}</style></head>
+<body>
+<header class="site-header"><div class="header-inner">
+ <div class="brand-group"><a class="wordmark" href="#" aria-label="Influencer Scout home"><img class="brand-eagle" src="/eng/v6094/assets/scout-real/scout-eagle.png" alt="" width="38" height="38">Influencer Scout</a><button id="scout-preview" class="scout-preview" type="button" aria-label="Preview flight animation: 10 more Japan candidates" title="Preview Japan +10 animation">Preview <span aria-hidden="true">↗</span></button></div>
+ <span class="header-status" aria-live="polite"><i class="status-dot"></i><span id="feed-text">Connecting to data</span></span>
+</div></header>
+<main class="main" id="home">
+ <div class="three-column-layout">
+  <aside class="agent-panel" aria-label="Scout Activity">
+   <div class="agent-panel-heading">
+    <h2>Scout Activity</h2>
+    <span class="agent-sync"><i class="status-dot"></i><span id="agent-connection">Connecting</span></span>
+   </div>
+   <div class="agent-metrics">
+    <div class="agent-metric japan-metric"><div class="metric-label">Japan Candidates</div><div class="metric-count"><strong id="japan-agent-count">100</strong></div><span id="japan-agent-status" hidden>Saved data</span></div>
+    <div class="agent-metric"><div class="metric-label">Taiwan Candidates</div><div class="metric-count"><strong id="taiwan-total">100</strong></div></div>
+    <div class="agent-metric"><div class="metric-label">Recommended</div><div class="metric-count"><strong id="taiwan-pass-count">31</strong></div></div>
+    <div class="agent-metric"><div class="metric-label">New Candidates</div><div class="metric-count"><strong id="new-total">0</strong></div></div>
+    <div class="agent-metric"><div class="metric-label">Contacted</div><div class="metric-count"><strong id="contacted-total">22</strong></div></div>
+   </div>
+  </aside>
+  <section class="workspace" aria-label="Candidates by country">
+   <div class="workspace-top">
+    <div class="workspace-heading">
+     <h1 class="sr-only" id="result-title">Taiwan Candidates</h1>
+     <span id="result-count" class="sr-only">100</span>
+     <nav class="country-tabs" aria-label="Select country">
+      <button class="country-button active" type="button" data-region="core" aria-label="Taiwan Candidates" aria-pressed="true"><svg viewBox="0 0 36 24" aria-hidden="true" class="flag-svg" xmlns="http://www.w3.org/2000/svg"><rect x=".5" y=".5" width="35" height="23" rx="2" fill="#e32233"/><path d="M.5 2.5a2 2 0 0 1 2-2H18v12H.5z" fill="#002f6c"/><circle cx="9.3" cy="6.4" r="3.1" fill="#fff"/><circle cx="9.3" cy="6.4" r="2.15" fill="#002f6c"/><circle cx="9.3" cy="6.4" r="1.65" fill="#fff"/></svg><span>Taiwan</span><strong id="core-total">100</strong></button>
+      <button class="country-button" type="button" data-region="fixup" aria-label="Japan Candidates" aria-pressed="false"><svg viewBox="0 0 36 24" aria-hidden="true" class="flag-svg" xmlns="http://www.w3.org/2000/svg"><rect x=".5" y=".5" width="35" height="23" rx="2" fill="#fafafa" stroke="#d7dce2"/><circle cx="18" cy="12" r="6" fill="#bc3141"/></svg><span>Japan</span><strong id="fixup-total">100</strong></button>
+     </nav>
+    </div>
+    <div class="workspace-tools">
+     <label class="search"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input type="search" id="search" autocomplete="off" aria-label="Search candidates" placeholder="Name or Instagram ID"></label>
+    </div>
+   </div>
+   <div id="live-notice" class="live-notice" hidden aria-live="polite"></div>
+   <div class="table-container" id="table-container" tabindex="0" aria-label="Candidate table, scrollable">
+    <table><thead><tr><th class="check-column"><input type="checkbox" id="select-visible" aria-label="Select all visible candidates" title="Select all visible candidates"></th><th>Creator</th><th data-sort-col="followers" aria-sort="none"><button type="button" class="sort-trigger" data-sort-col="followers" aria-label="Sort followers ascending or descending">Followers <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th data-sort-col="recommendation" aria-sort="descending"><button type="button" class="sort-trigger active" data-sort-col="recommendation" aria-label="Sort recommendation ascending or descending">Recommendation <span class="sort-indicator" aria-hidden="true">↓</span></button></th><th class="groupbuy-heading" id="evidence-heading">Group-buy History</th><th>Category</th></tr></thead><tbody id="rows"></tbody></table>
+    <div id="empty" class="empty" hidden>No matching candidates.</div>
+   </div>
+   <div class="table-footer"><span id="table-footnote">Snapshot: Oct 23, 2026</span><span id="table-count">100 shown</span></div>
+  </section>
+  <section class="assistant-panel" aria-label="Scout Chat">
+   <div class="assistant-heading"><h2>Scout Chat</h2><span>Candidate analysis and outreach</span></div>
+   <div class="suggestions" aria-label="Example requests">
+    <button type="button" data-example="Find Japanese creators with at least 20K followers">Japan 20K+</button>
+    <button type="button" data-example="Draft a first collaboration DM for Taiwanese creators in Traditional Chinese with an English translation">Draft a DM</button>
+    <button type="button" data-example="Draft personalized DMs for the top 20 Taiwanese creators by followers">Personalized DMs</button>
+   </div>
+   <div class="chat-messages" id="chat-messages" role="log" aria-live="polite"></div>
+   <div id="selection-actions" class="selection-actions" hidden aria-live="polite">
+     <div class="selection-head"><span id="selected-count" class="selection-count">1 selected</span><button id="selection-clear" class="selection-clear" type="button">Clear</button></div>
+     <div id="selected-summary" class="selected-summary"></div>
+     <div class="selection-buttons">
+       <button id="selected-custom-dm" class="selection-primary" type="button">Draft a message <span aria-hidden="true">↗</span></button>
+       <button id="selected-distribute" class="selection-primary" type="button" title="No sending account is connected; drafts and allocation plans only" hidden>Plan account allocation <span aria-hidden="true">↗</span></button>
+     </div>
+   </div>
+   <p class="activity-note">For service testing, excerpts of requests and replies, access city and time are recorded for 30 days.</p>
+   <p id="activity-warning" class="activity-warning" role="status" hidden>Activity could not be saved. You can continue using chat.</p>
+   <form id="chat-form" class="chat-compose">
+    <div class="chat-composer-bar">
+     <div class="model-picker" id="model-picker">
+      <button id="chat-model-trigger" class="model-picker-trigger" type="button" aria-label="Select AI model" aria-haspopup="listbox" aria-expanded="false" aria-controls="chat-model-menu"><span id="chat-model-label">Auto</span><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
+      <div class="model-picker-menu" id="chat-model-menu" role="listbox" aria-label="Select AI model" hidden></div>
+     </div>
+     <span class="composer-divider" aria-hidden="true"></span>
+     <label for="chat-input" class="sr-only">Ask Scout</label>
+     <input id="chat-input" type="text" maxlength="1000" autocomplete="off" placeholder="Message Scout" required>
+     <button id="chat-send" type="submit" aria-label="Send message" title="Send message"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+    </div>
+   </form>
+  </section>
+ </div>
+</main>
+<dialog id="detail"><div class="drawer"><div class="drawer-heading"><span>Creator Details</span><button type="button" id="close-detail" aria-label="Close">×</button></div><div id="detail-content"></div></div></dialog>
+<script src="/eng/v6094/assets/scout-real/snapshot.js" defer></script><script src="/eng/v6094/assets/scout-real/app.js" defer></script><script src="/eng/v6094/assets/scout-real/replay.js" defer></script>
+</body></html>
